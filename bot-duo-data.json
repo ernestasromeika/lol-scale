@@ -8,7 +8,7 @@
     "baselineAvgWr": 51.71,
     "minDuoGames": 300,
     "metric": "synergy_delta = duo_wr - (adc_wr + support_wr - baseline_avg_wr)",
-    "fetchedAt": "2026-12-04T23:26:10.276Z"
+    "fetchedAt": "2026-12-04T23:32:34.445Z"
   },
   "adcs": [
     {
