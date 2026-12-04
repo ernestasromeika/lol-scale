@@ -17,8 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERCEL_ORG_ID: team_n7D3hHFkJvvdS5pDDjR6TnYf
-  VERCEL_PROJECT_ID: prj_uxagYW2QbGGn41x6MxOY16QFrkDE
+  VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
 
 jobs:
   deploy:
@@ -46,6 +45,12 @@ jobs:
             git commit -m "chore: refresh champion scaling data"
             git push
           fi
+
+      - name: Authenticate Vercel CLI
+        uses: vercel/authenticate-cli-action@v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
+          policy: pol_5f59cdd6-61ec-4bce-a6c2-fbb42471ba40
 
       - name: Deploy production to Vercel
         run: npx --yes vercel@latest deploy --prod --yes
