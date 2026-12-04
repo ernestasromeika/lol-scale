@@ -1,4 +1,4 @@
-name: Refresh data and deploy to S3
+name: Refresh data and deploy to Vercel
 
 on:
   push:
@@ -6,7 +6,19 @@ on:
       - main
   workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: elfpoles-production
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_n7D3hHFkJvvdS5pDDjR6TnYf
+  VERCEL_PROJECT_ID: prj_uxagYW2QbGGn41x6MxOY16QFrkDE
 
 jobs:
   deploy:
@@ -15,34 +27,25 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
       - name: Generate latest champion data
         run: node fetch-champion-scaling.js
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: us-east-1
-
-      - name: Upload static site to S3
+      - name: Save refreshed data
         run: |
-          aws s3 cp index.html s3://elfpoles.com/index.html --content-type "text/html; charset=utf-8" --cache-control "public,max-age=300"
-          aws s3 cp elfpoles.png s3://elfpoles.com/elfpoles.png --content-type "image/png" --cache-control "public,max-age=86400"
-          aws s3 cp favicon.svg s3://elfpoles.com/favicon.svg --content-type "image/svg+xml" --cache-control "public,max-age=86400"
-          aws s3 cp champion-scaling-data.json s3://elfpoles.com/champion-scaling-data.json --content-type "application/json; charset=utf-8" --cache-control "public,max-age=300"
-          aws s3 cp champion-scaling-data.js s3://elfpoles.com/champion-scaling-data.js --content-type "application/javascript; charset=utf-8" --cache-control "public,max-age=300"
-          aws s3 cp robots.txt s3://elfpoles.com/robots.txt --content-type "text/plain; charset=utf-8" --cache-control "public,max-age=86400"
-          aws s3 cp sitemap.xml s3://elfpoles.com/sitemap.xml --content-type "application/xml; charset=utf-8" --cache-control "public,max-age=3600"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add champion-scaling-data.json champion-scaling-data.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh champion scaling data"
+            git push
+          fi
 
-      # Optional CloudFront invalidation:
-      # - name: Invalidate CloudFront
-      #   if: ${{ secrets.CF_DISTRIBUTION_ID != '' }}
-      #   run: aws cloudfront create-invalidation --distribution-id "${{ secrets.CF_DISTRIBUTION_ID }}" --paths "/*"
+      - name: Deploy production to Vercel
+        run: npx --yes vercel@latest deploy --prod --yes
