@@ -3,252 +3,817 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elfpoles - LoL Champion Scaling (Win Rate vs Game Length)</title>
-  <meta name="description" content="League of Legends champion scaling by role (top, jungle, mid, adc, support). Compare win rate vs game length curves and late-game scaling patterns.">
+  <title>Elfpoles — LoL Scaling & Bot-Lane Synergies</title>
+  <meta name="description" content="League of Legends champion scaling by role and bot-lane ADC + Support duo synergies. Spot late-game curves and unusual high-delta pairings.">
   <link rel="canonical" href="https://elfpoles.com/">
-  <meta property="og:title" content="LoL Champion Scaling by Role">
-  <meta property="og:description" content="Compare League of Legends champion win rate vs game length by role.">
+  <meta property="og:title" content="Elfpoles — LoL Scaling & Bot-Lane Synergies">
+  <meta property="og:description" content="Compare League of Legends champion win rate vs game length and uncover unusual bot-lane synergies.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://elfpoles.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body {
-      height: 100%;
+  <script>
+    // Google Analytics 4 — drop in your G-XXXXXXXXXX Measurement ID to activate
+    window.GA_MEASUREMENT_ID = "";
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    if (window.GA_MEASUREMENT_ID) {
+      const gaScript = document.createElement("script");
+      gaScript.async = true;
+      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(window.GA_MEASUREMENT_ID)}`;
+      document.head.appendChild(gaScript);
+      gtag("js", new Date());
+      gtag("config", window.GA_MEASUREMENT_ID, { send_page_view: true });
     }
+    window.trackEvent = (name, params = {}) => {
+      if (window.GA_MEASUREMENT_ID && typeof gtag === "function") {
+        gtag("event", name, params);
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #090b0f;
+      --surface: #101319;
+      --surface-2: #151922;
+      --surface-hover: #1a202c;
+      --border: #1e2430;
+      --border-strong: #2d3546;
+      --text: #e6e9ef;
+      --text-muted: #8b94a6;
+      --text-dim: #5c6475;
+      --gold: #e0b44c;
+      --gold-soft: rgba(224, 180, 76, 0.14);
+      --pos: #57c98a;
+      --neg: #e06c75;
+      --blue: #4ea6ea;
+      --radius: 10px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
-      background: #0a0a0a;
-      color: #cfcfcf;
-      font-family: Segoe UI, system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 13px;
       height: 100vh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      border-bottom: 1px solid #1d1d1d;
-      padding: 18px 20px 12px;
-      background: #111;
-      text-align: center;
-    }
-    h1 { font-size: 24px; color: #efefef; }
-    #subtitle { margin-top: 6px; color: #8e8e8e; font-size: 13px; }
-    #subtitle a { color: #72b8ea; text-decoration: none; }
 
-    .layout {
+    /* Top bar */
+    .topbar {
+      height: 54px;
+      flex-shrink: 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    .meta-strip {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .meta-strip a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--border-strong);
+    }
+    .meta-strip a:hover { color: var(--text); }
+
+    /* Shared workspace shell */
+    .workspace {
       display: flex;
       flex: 1;
       min-height: 0;
       width: 100%;
-      max-width: 1400px;
+      max-width: 1520px;
       margin: 0 auto;
     }
+    .workspace.hidden { display: none; }
+
     .sidebar {
-      width: 320px;
-      border-right: 1px solid #1d1d1d;
-      background: #111;
+      width: 308px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
       display: flex;
       flex-direction: column;
       min-height: 0;
-      height: 100%;
+    }
+
+    .sidebar-section {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .roles {
-      display: flex;
-      gap: 8px;
-      padding: 12px;
-      border-bottom: 1px solid #1d1d1d;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
     }
     .role-btn {
-      width: 52px;
-      height: 52px;
-      border: 1px solid #2a2a2a;
+      height: 40px;
+      border: 1px solid var(--border);
       border-radius: 8px;
-      background: #151515;
+      background: var(--surface-2);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
     }
-    .role-btn:hover { border-color: #4a4a4a; }
-    .role-btn.active { border-color: #d4a63f; background: #252015; }
-    .role-btn img { width: 28px; height: 28px; }
+    .role-btn:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .role-btn.active {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+    .role-btn img { width: 22px; height: 22px; opacity: 0.72; transition: opacity 0.15s; }
+    .role-btn.active img, .role-btn:hover img { opacity: 1; }
 
-    .search-wrap { padding: 10px 12px; border-bottom: 1px solid #1d1d1d; }
-    #search {
+    .search-input {
       width: 100%;
-      background: #0f0f0f;
-      border: 1px solid #2a2a2a;
-      color: #d7d7d7;
-      border-radius: 6px;
-      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-family: inherit;
       font-size: 13px;
       outline: none;
+      transition: border-color 0.15s;
     }
-    #search:focus { border-color: #4a6f89; }
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus { border-color: var(--border-strong); }
 
-    .champ-list {
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 12px 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+    }
+    .list-header-right {
+      display: flex;
+      gap: 14px;
+    }
+
+    .scroll-list {
       list-style: none;
       overflow-y: auto;
       min-height: 0;
       flex: 1;
-      padding: 8px 0;
+      padding: 4px 0 10px;
       scrollbar-width: thin;
-      scrollbar-color: #2a2a2a transparent;
+      scrollbar-color: var(--border-strong) transparent;
     }
-    .champ-list::-webkit-scrollbar {
-      width: 8px;
-    }
-    .champ-list::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    .champ-list::-webkit-scrollbar-thumb {
-      background: #2a2a2a;
-      border-radius: 8px;
-      border: 2px solid transparent;
-      background-clip: padding-box;
-    }
-    .champ-list::-webkit-scrollbar-thumb:hover {
-      background: #3a3a3a;
-      background-clip: padding-box;
-    }
+    .scroll-list::-webkit-scrollbar { width: 6px; }
+    .scroll-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+
     .champ-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 7px 12px;
-      border-left: 3px solid transparent;
+      gap: 9px;
+      padding: 6px 12px;
+      border-left: 2px solid transparent;
       cursor: pointer;
       user-select: none;
+      transition: background 0.1s;
     }
-    .champ-row:hover { background: #181818; }
+    .champ-row:hover { background: var(--surface-hover); }
     .champ-row.selected {
-      background: #162330;
-      border-left-color: var(--line-color, #5da9de);
+      background: rgba(78, 166, 234, 0.09);
+      border-left-color: var(--line-color, var(--blue));
     }
     .champ-row img {
-      width: 28px;
-      height: 28px;
-      border-radius: 4px;
-      border: 1px solid #303030;
-      background: #1a1a1a;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      flex-shrink: 0;
     }
-    .champ-name { font-size: 13px; color: #d5d5d5; flex: 1; }
-    .champ-wr { font-size: 12px; font-weight: 600; }
+    .champ-name {
+      font-size: 13px;
+      color: var(--text);
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .champ-wr { width: 48px; text-align: right; font-weight: 500; }
+    .champ-slope { width: 46px; text-align: right; font-size: 11px; font-weight: 600; }
 
+    /* Main stage */
     .main {
       flex: 1;
-      padding: 16px;
       min-width: 0;
       min-height: 0;
-      height: 100%;
+      padding: 14px 18px 10px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-    .legend {
-      min-height: 32px;
+
+    .stage-bar {
+      min-height: 30px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 10px;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #b8b8b8;
-      border: 1px solid #2a2a2a;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
       border-radius: 999px;
-      padding: 3px 8px;
+      padding: 3px 9px 3px 7px;
       cursor: pointer;
-      background: #121212;
+      background: var(--surface);
+      transition: border-color 0.12s, background 0.12s;
     }
-    .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .chip:hover { border-color: var(--text-muted); background: var(--surface-2); }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .chip .x { color: var(--text-dim); font-size: 11px; margin-left: 1px; }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 5px;
+      transition: color 0.12s, background 0.12s;
+      white-space: nowrap;
+    }
+    .text-btn:hover { color: var(--text); background: var(--surface-2); }
 
     .chart-wrap {
       flex: 1;
-      min-height: 360px;
-      border: 1px solid #1d1d1d;
-      border-radius: 10px;
-      background: #101010;
-      padding: 14px;
+      min-height: 320px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 16px 16px 12px;
       position: relative;
     }
-    #hint { color: #6d6d6d; font-size: 13px; text-align: center; }
+
+    .empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .empty-hint.hidden { display: none; }
+
+    /* Bot Duos View */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .pill-toggle {
+      display: inline-flex;
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .pill-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .pill-btn:hover { color: var(--text); }
+    .pill-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+    .pill-btn.active.gem {
+      color: var(--gold);
+      box-shadow: inset 0 0 0 1px rgba(224, 180, 76, 0.45);
+      background: var(--gold-soft);
+    }
+
+    .focus-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .focus-banner.hidden { display: none; }
+    .focus-champ {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .focus-champ img {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--gold);
+    }
+    .focus-meta {
+      min-width: 0;
+    }
+    .focus-name { font-size: 13px; font-weight: 600; color: var(--text); }
+    .focus-sub { font-size: 11px; color: var(--text-muted); }
+
+    .duo-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .duo-row:hover, .duo-row.active {
+      background: var(--surface-hover);
+      border-left-color: var(--gold);
+    }
+    .duo-icons {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .duo-icons img {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+    }
+    .duo-icons img + img {
+      margin-left: -6px;
+      border-color: var(--surface);
+    }
+    .duo-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .duo-names {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .duo-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .duo-delta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .gem-dot {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 10px;
+      margin-right: 3px;
+    }
+
+    /* Duo HUD bar above matrix */
+    .duo-hud {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px;
+      flex-wrap: wrap;
+    }
+    .hud-default {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hud-scale {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .scale-bar {
+      width: 132px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #771438 0%, #b92f50 22%, #e58a4e 42%, #f2d85b 50%, #8fd3ff 58%, #42b5f5 74%, #2368b5 88%, #082a5c 100%);
+      border: 1px solid var(--border-strong);
+    }
+    .hud-legend-gem {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hud-inspect {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .hud-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .hud-pair-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      flex-wrap: wrap;
+    }
+    .hud-badge {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 180, 76, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+    .hud-link {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: border-color 0.12s, background 0.12s;
+      white-space: nowrap;
+    }
+    .hud-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Matrix container */
+    .matrix-wrap {
+      flex: 1;
+      min-height: 320px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: auto;
+      position: relative;
+      padding: 10px 12px 12px 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+    .matrix-wrap::-webkit-scrollbar { width: 7px; height: 7px; }
+    .matrix-wrap::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 6px; }
+
+    .matrix-grid {
+      display: grid;
+      gap: 2px;
+      width: max-content;
+      min-width: 100%;
+    }
+    .m-corner {
+      position: sticky;
+      top: 0;
+      left: 0;
+      z-index: 4;
+      background: var(--surface);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 0 6px 4px 0;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .m-col-head {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 2px 0 4px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.1s;
+    }
+    .m-col-head:hover, .m-col-head.hi { background: var(--surface-hover); }
+    .m-col-head.focused img { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .m-col-head img {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      display: block;
+    }
+    .m-row-head {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 7px 0 3px;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.1s;
+      white-space: nowrap;
+    }
+    .m-row-head:hover, .m-row-head.hi { background: var(--surface-hover); }
+    .m-row-head.focused { color: var(--gold); font-weight: 600; }
+    .m-row-head.focused img { border-color: var(--gold); }
+    .m-row-head img {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+    .m-row-head span {
+      font-size: 11px;
+      color: inherit;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 78px;
+    }
+
+    .m-cell {
+      height: 21px;
+      min-width: 24px;
+      border-radius: 3px;
+      position: relative;
+      cursor: pointer;
+      transition: opacity 0.12s, transform 0.08s, box-shadow 0.08s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .m-cell.empty {
+      background: rgba(255, 255, 255, 0.025);
+      cursor: default;
+    }
+    .m-cell.dimmed { opacity: 0.18; }
+    .m-cell.hi-axis:not(.empty) { filter: brightness(1.12); }
+    .m-cell.active, .m-cell:not(.empty):hover {
+      z-index: 1;
+      opacity: 1 !important;
+      box-shadow: 0 0 0 1.5px #ffffff, 0 0 8px rgba(0, 0, 0, 0.65);
+    }
+    .m-cell.unusual::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 0 1px rgba(9, 11, 15, 0.85);
+      pointer-events: none;
+    }
+
+    /* Footer */
     .footnote {
-      color: #626262;
+      color: var(--text-dim);
       font-size: 11px;
       text-align: center;
       line-height: 1.4;
-      margin-top: 2px;
+      padding: 2px 0;
+      flex-shrink: 0;
     }
-    .faint-tail {
-      opacity: 0.38;
-      filter: blur(0.45px);
-    }
+    .footnote a { color: #8aa0ae; text-decoration: none; }
+    .footnote a:hover { color: var(--text-muted); }
+    .faint-tail { opacity: 0.38; filter: blur(0.45px); }
 
-    @media (max-width: 900px) {
-      html, body {
-        height: auto;
-      }
-      body {
-        min-height: 100vh;
-        height: auto;
-        overflow: auto;
-      }
-      .layout {
-        flex-direction: column;
-        flex: none;
-        min-height: 0;
-      }
+    @media (max-width: 920px) {
+      html, body { height: auto; }
+      body { min-height: 100vh; height: auto; overflow: auto; }
+      .topbar { padding: 8px 12px; height: auto; flex-wrap: wrap; }
+      .meta-strip { display: none; }
+      .workspace { flex-direction: column; flex: none; }
       .sidebar {
         width: 100%;
         border-right: none;
-        border-bottom: 1px solid #1d1d1d;
-        max-height: 42vh;
-        height: auto;
+        border-bottom: 1px solid var(--border);
+        max-height: 40vh;
       }
-      .main {
-        height: auto;
-        min-height: 0;
-      }
-      .chart-wrap {
-        flex: none;
-        height: 44vh;
-        min-height: 260px;
-      }
+      .main { padding: 12px; }
+      .chart-wrap { flex: none; height: 46vh; min-height: 270px; }
+      .matrix-wrap { flex: none; height: 56vh; min-height: 320px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Champion Win Rate vs Game Length</h1>
-    <p id="subtitle">Loading data...</p>
+  <header class="topbar">
+    <a class="brand" href="./" id="brand-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#151922" stroke="#2d3546" stroke-width="2"/>
+        <path d="M12 50 C16 40, 22 36, 31 30 C40 24, 48 20, 54 10" fill="none" stroke="#e0b44c" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>
+      <span>elfpoles</span>
+    </a>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Views">
+      <button class="nav-tab active" data-view="scaling" role="tab" aria-selected="true">Scaling</button>
+      <button class="nav-tab" data-view="duos" role="tab" aria-selected="false">Bot Duos</button>
+    </nav>
+
+    <div class="meta-strip" id="meta-strip">Loading…</div>
   </header>
 
-  <div class="layout">
+  <!-- VIEW 1: CHAMPION SCALING -->
+  <div class="workspace" id="view-scaling">
     <aside class="sidebar">
-      <div class="roles" id="roles"></div>
-      <div class="search-wrap">
-        <input id="search" type="text" placeholder="Search champion...">
+      <div class="sidebar-section">
+        <div class="roles" id="roles"></div>
       </div>
-      <ul class="champ-list" id="champions"></ul>
+      <div class="sidebar-section">
+        <input class="search-input" id="search" type="text" placeholder="Search champion…" autocomplete="off">
+      </div>
+      <div class="list-header">
+        <span>Champion</span>
+        <span class="list-header-right"><span>WR</span><span>Late Δ</span></span>
+      </div>
+      <ul class="scroll-list" id="champions"></ul>
     </aside>
 
     <main class="main">
-      <div class="legend" id="legend"></div>
-      <div class="chart-wrap"><canvas id="chart"></canvas></div>
-      <p id="hint">Select champions from the left to compare scaling in the selected role.</p>
-      <p class="footnote">This project is independent and is not affiliated with or endorsed by Riot Games or LoLalytics. &middot; Also, not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer" style="color:#8aa0ae;text-decoration:none;">Elfpoles</a>, the game developer & graphics designer. <span class="faint-tail">ily</span></p>
+      <div class="stage-bar">
+        <div class="legend" id="legend"></div>
+        <button class="text-btn" id="clear-scaling" style="display:none">Clear</button>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+        <div class="empty-hint hidden" id="hint">Select champions on the left to compare win rate across game length.</div>
+      </div>
+      <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
+    </main>
+  </div>
+
+  <!-- VIEW 2: BOT-LANE DUO SYNERGIES -->
+  <div class="workspace hidden" id="view-duos">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <input class="search-input" id="duo-search" type="text" placeholder="Filter ADC or Support…" autocomplete="off">
+        <div class="filter-row">
+          <div class="pill-toggle" role="group" aria-label="Synergy filter">
+            <button class="pill-btn active gem" data-duo-filter="unusual" id="btn-unusual">◆ Unusual</button>
+            <button class="pill-btn" data-duo-filter="all" id="btn-all">All Duos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="focus-banner hidden" id="focus-banner">
+        <div class="focus-champ">
+          <img id="focus-img" alt="">
+          <div class="focus-meta">
+            <div class="focus-name" id="focus-name"></div>
+            <div class="focus-sub" id="focus-sub"></div>
+          </div>
+        </div>
+        <button class="text-btn" id="clear-focus">✕</button>
+      </div>
+
+      <div class="list-header" id="duo-list-header">
+        <span id="duo-list-title">Unusual Synergies</span>
+        <span>Synergy Δ</span>
+      </div>
+      <ul class="scroll-list" id="duo-list"></ul>
+    </aside>
+
+    <main class="main">
+      <div class="duo-hud" id="duo-hud"></div>
+      <div class="matrix-wrap" id="matrix-wrap">
+        <div class="matrix-grid" id="matrix-grid"></div>
+      </div>
+      <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
     </main>
   </div>
 
   <script src="./champion-scaling-data.js"></script>
+  <script src="./bot-duo-data.js"></script>
   <script>
     const ROLE_META = {
       top: { label: "Top", icon: "https://cdn5.lolalytics.com/lane54/top.webp" },
@@ -257,107 +822,58 @@
       bottom: { label: "Bottom", icon: "https://cdn5.lolalytics.com/lane54/bottom.webp" },
       support: { label: "Support", icon: "https://cdn5.lolalytics.com/lane54/support.webp" }
     };
-    const ROLE_SHORT = {
-      top: "top",
-      middle: "mid",
-      jungle: "jungle",
-      bottom: "adc",
-      support: "sup"
-    };
-
+    const ROLE_SHORT = { top: "top", middle: "mid", jungle: "jg", bottom: "adc", support: "sup" };
     const COLORS = [
-      "#e85050", "#4ea6ea", "#5dd06a", "#e4bd4d", "#c16ce3",
-      "#eb7d4a", "#4ad0cf", "#f05b98", "#8acb48", "#8f9fff"
+      "#e85d5d", "#4ea6ea", "#57c98a", "#e0b44c", "#b874e8",
+      "#eb864a", "#45c7c4", "#ec649b", "#92cc52", "#8b9cff"
     ];
-
-    const LABELS = ["15-20", "20-25", "25-30", "30-35", "35-40", "40+"];
+    const LABELS = ["15–20", "20–25", "25–30", "30–35", "35–40", "40+"];
     const STORAGE_KEY = "lolScalingSelectionV2";
     const DEFAULT_SELECTION = ["missfortune:bottom", "vayne:bottom", "kogmaw:bottom", "ezreal:bottom"];
 
+    let activeView = "scaling";
     let payload = null;
+    let duoPayload = null;
     let currentRole = "bottom";
     let selected = [];
     let searchText = "";
     const iconCache = {};
 
+    // Bot duo state
+    let duoFilter = "unusual"; // "unusual" | "all"
+    let duoSearch = "";
+    let focusedChamp = null; // { side: "adc" | "sup", key: string } | null
+    let hoveredDuo = null;
+    let pinnedDuo = null;
+    let unusualMaxGames = 2600;
+    const UNUSUAL_MIN_DELTA = 2.0;
+    const duoLookup = new Map();
+    const adcMap = new Map();
+    const supMap = new Map();
+
+    // DOM refs
+    const metaStripEl = document.getElementById("meta-strip");
+    const navTabs = document.querySelectorAll(".nav-tab");
+    const viewScalingEl = document.getElementById("view-scaling");
+    const viewDuosEl = document.getElementById("view-duos");
     const roleEl = document.getElementById("roles");
     const champsEl = document.getElementById("champions");
     const legendEl = document.getElementById("legend");
+    const clearScalingBtn = document.getElementById("clear-scaling");
     const searchEl = document.getElementById("search");
     const hintEl = document.getElementById("hint");
-    const subtitleEl = document.getElementById("subtitle");
 
-    const chart = new Chart(document.getElementById("chart").getContext("2d"), {
-      type: "line",
-      data: { labels: LABELS, datasets: [] },
-      plugins: [{
-        id: "champIcons",
-        afterDatasetsDraw(c) {
-          const ctx = c.ctx;
-          const size = 22;
-          const xOffset = 8;
-          c.data.datasets.forEach((ds, i) => {
-            const variantId = selected[i];
-            const { championKey } = parseVariantId(variantId || "");
-            if (!championKey || !iconCache[championKey]) return;
-            const meta = c.getDatasetMeta(i);
-            if (!meta || !meta.visible) return;
-            const pt = meta.data[meta.data.length - 1];
-            if (!pt) return;
-
-            const x = pt.x + xOffset;
-            const y = pt.y - size / 2;
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-            ctx.closePath();
-            ctx.clip();
-            ctx.drawImage(iconCache[championKey], x, y, size, size);
-            ctx.restore();
-
-            ctx.save();
-            ctx.beginPath();
-            ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
-            ctx.strokeStyle = ds.borderColor;
-            ctx.lineWidth = 2;
-            ctx.stroke();
-            ctx.restore();
-          });
-        }
-      }],
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        layout: { padding: { right: 40 } },
-        interaction: { mode: "index", intersect: false },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: "#1a1a1a",
-            borderColor: "#333",
-            borderWidth: 1,
-            callbacks: {
-              label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
-            }
-          }
-        },
-        scales: {
-          x: {
-            ticks: { color: "#656565" },
-            grid: { color: "#1c1c1c" },
-            title: { display: true, text: "Game Length (minutes)", color: "#6f6f6f" }
-          },
-          y: {
-            ticks: { color: "#656565", callback: (v) => v + "%" },
-            grid: { color: "#1c1c1c" },
-            title: { display: true, text: "Win Rate", color: "#6f6f6f" },
-            suggestedMin: 45,
-            suggestedMax: 57
-          }
-        }
-      }
-    });
+    const duoSearchEl = document.getElementById("duo-search");
+    const duoFilterBtns = document.querySelectorAll("[data-duo-filter]");
+    const focusBannerEl = document.getElementById("focus-banner");
+    const focusImgEl = document.getElementById("focus-img");
+    const focusNameEl = document.getElementById("focus-name");
+    const focusSubEl = document.getElementById("focus-sub");
+    const clearFocusBtn = document.getElementById("clear-focus");
+    const duoListTitleEl = document.getElementById("duo-list-title");
+    const duoListEl = document.getElementById("duo-list");
+    const duoHudEl = document.getElementById("duo-hud");
+    const matrixGridEl = document.getElementById("matrix-grid");
 
     function champIconUrl(key) {
       return `https://cdn5.lolalytics.com/champx46/${key}.webp`;
@@ -365,119 +881,221 @@
 
     function preloadIcon(key) {
       const championKey = (key || "").split(":")[0];
-      if (!championKey) return;
-      if (championKey in iconCache) return;
+      if (!championKey || championKey in iconCache) return;
       iconCache[championKey] = null;
       const img = new Image();
       img.crossOrigin = "anonymous";
       img.src = `https://cdn5.lolalytics.com/champx92/${championKey}.webp`;
-      img.onload = () => {
-        iconCache[championKey] = img;
-        chart.draw();
-      };
+      img.onload = () => { iconCache[championKey] = img; chart.draw(); };
       img.onerror = () => {
-        // If x92 is missing, fallback to x46
-        const fallback = new Image();
-        fallback.crossOrigin = "anonymous";
-        fallback.src = `https://cdn5.lolalytics.com/champx46/${championKey}.webp`;
-        fallback.onload = () => {
-          iconCache[championKey] = fallback;
-          chart.draw();
-        };
+        const fb = new Image();
+        fb.crossOrigin = "anonymous";
+        fb.src = champIconUrl(championKey);
+        fb.onload = () => { iconCache[championKey] = fb; chart.draw(); };
       };
     }
 
-    function formatDate(iso) {
+    function formatShortDate(iso) {
       const d = new Date(iso);
-      if (Number.isNaN(d.getTime())) return "Unknown";
-      return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      if (Number.isNaN(d.getTime())) return "";
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     }
 
-    function makeVariantId(championKey, role) {
-      return `${championKey}:${role}`;
+    function formatGames(n) {
+      if (n >= 10000) return `${(n / 1000).toFixed(1)}k`;
+      if (n >= 1000) return `${(n / 1000).toFixed(2).replace(/\.00$/, "")}k`;
+      return String(n);
     }
 
-    function parseVariantId(variantId) {
-      const [championKey, role] = variantId.split(":");
+    function makeVariantId(k, r) { return `${k}:${r}`; }
+    function parseVariantId(id) {
+      const [championKey, role] = (id || "").split(":");
       return { championKey, role };
     }
 
+    // Colorblind-safe diverging scale matching user's lol-duo palette
+    const COLOR_STOPS = [
+      { v: -7.0, rgb: [119, 20, 56] },
+      { v: -1.5, rgb: [185, 47, 80] },
+      { v: -0.5, rgb: [229, 138, 78] },
+      { v:  0.0, rgb: [242, 216, 91] },
+      { v:  0.5, rgb: [143, 211, 255] },
+      { v:  1.5, rgb: [66, 181, 245] },
+      { v:  3.25, rgb: [35, 104, 181] },
+      { v:  5.0, rgb: [8, 42, 92] }
+    ];
+
+    function deltaToBg(delta) {
+      const v = Math.max(-7, Math.min(5, delta));
+      for (let i = 0; i < COLOR_STOPS.length - 1; i++) {
+        const a = COLOR_STOPS[i];
+        const b = COLOR_STOPS[i + 1];
+        if (v >= a.v && v <= b.v) {
+          const t = (v - a.v) / (b.v - a.v);
+          const r = Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * t);
+          const g = Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * t);
+          const bl = Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * t);
+          return `rgb(${r},${g},${bl})`;
+        }
+      }
+      return "rgb(8,42,92)";
+    }
+
+    function deltaTextColor(delta) {
+      if (delta >= 2.0) return "#6ec3ff";
+      if (delta >= 0.5) return "#9ad6ff";
+      if (delta <= -1.5) return "#e87889";
+      if (delta <= -0.5) return "#e8a572";
+      return "#c8ccd6";
+    }
+
+    function isUnusualDuo(duo) {
+      return duo && duo.n <= unusualMaxGames && duo.d >= UNUSUAL_MIN_DELTA;
+    }
+
+    // Chart.js setup with 50% reference line & de-collided endpoint icons
+    const chart = new Chart(document.getElementById("chart").getContext("2d"), {
+      type: "line",
+      data: { labels: LABELS, datasets: [] },
+      plugins: [
+        {
+          id: "baseline50",
+          beforeDatasetsDraw(c) {
+            const { ctx, chartArea, scales } = c;
+            if (!chartArea || !scales.y) return;
+            const y50 = scales.y.getPixelForValue(50);
+            if (y50 < chartArea.top || y50 > chartArea.bottom) return;
+            ctx.save();
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 4]);
+            ctx.beginPath();
+            ctx.moveTo(chartArea.left, y50);
+            ctx.lineTo(chartArea.right, y50);
+            ctx.stroke();
+            ctx.restore();
+          }
+        },
+        {
+          id: "champIcons",
+          afterDatasetsDraw(c) {
+            const ctx = c.ctx;
+            const size = 22;
+            const minGap = 24;
+            const xOffset = 10;
+            const items = [];
+
+            c.data.datasets.forEach((ds, i) => {
+              const variantId = selected[i];
+              const { championKey } = parseVariantId(variantId || "");
+              if (!championKey || !iconCache[championKey]) return;
+              const meta = c.getDatasetMeta(i);
+              if (!meta || !meta.visible) return;
+              const pt = meta.data[meta.data.length - 1];
+              if (!pt) return;
+              items.push({ x: pt.x + xOffset, y: pt.y, rawY: pt.y, img: iconCache[championKey], color: ds.borderColor });
+            });
+
+            // Gentle vertical de-collision so endpoint portraits stay legible
+            items.sort((a, b) => a.y - b.y);
+            for (let i = 1; i < items.length; i++) {
+              if (items[i].y - items[i - 1].y < minGap) {
+                items[i].y = items[i - 1].y + minGap;
+              }
+            }
+
+            items.forEach((it) => {
+              const top = it.y - size / 2;
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(it.x + size / 2, top + size / 2, size / 2, 0, Math.PI * 2);
+              ctx.closePath();
+              ctx.clip();
+              ctx.drawImage(it.img, it.x, top, size, size);
+              ctx.restore();
+
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(it.x + size / 2, top + size / 2, size / 2, 0, Math.PI * 2);
+              ctx.strokeStyle = it.color;
+              ctx.lineWidth = 2;
+              ctx.stroke();
+              ctx.restore();
+            });
+          }
+        }
+      ],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: { right: 42, top: 8 } },
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#141821",
+            borderColor: "#2d3546",
+            borderWidth: 1,
+            titleColor: "#e6e9ef",
+            bodyColor: "#cfd5e2",
+            padding: 10,
+            cornerRadius: 8,
+            callbacks: {
+              title: (items) => `${items[0]?.label || ""} min`,
+              label: (ctx) => ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { color: "#768096", font: { size: 12 } },
+            grid: { color: "rgba(255,255,255,0.04)" },
+            border: { color: "#1e2430" },
+            title: { display: true, text: "Game Length (minutes)", color: "#687185", font: { size: 11 } }
+          },
+          y: {
+            ticks: { color: "#768096", font: { size: 12 }, callback: (v) => v + "%" },
+            grid: { color: "rgba(255,255,255,0.045)" },
+            border: { color: "#1e2430" },
+            suggestedMin: 45,
+            suggestedMax: 57
+          }
+        }
+      }
+    });
+
+    // State persistence & shareable URLs
     function saveSelection() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          role: currentRole,
-          selected
-        }));
-      } catch {
-        // Ignore storage errors
-      }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ role: currentRole, selected }));
+      } catch {}
     }
 
     function loadSelection() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        const parsed = JSON.parse(raw);
+        const parsed = raw ? JSON.parse(raw) : null;
         return parsed && typeof parsed === "object" ? parsed : null;
       } catch {
         return null;
       }
     }
 
-    function championKeyFromQuery(value) {
-      const normalized = (value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      if (!normalized) return null;
-      return Object.keys(payload.champions).find((key) => {
-        const champion = payload.champions[key];
-        return key.toLowerCase() === normalized ||
-          champion.name.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized;
-      }) || null;
-    }
-
-    function loadSelectionFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-      const hasRole = params.has("role");
-      const hasChampions = params.has("champions");
-      if (!hasRole && !hasChampions) return false;
-
-      const requestedRole = (params.get("role") || "").toLowerCase();
-      if (payload.metadata.roles.includes(requestedRole)) {
-        currentRole = requestedRole;
-      }
-
-      if (hasChampions) {
-        const seen = new Set();
-        selected = (params.get("champions") || "")
-          .split(",")
-          .map((value) => value.trim())
-          .filter(Boolean)
-          .map((value) => {
-            const separator = value.lastIndexOf(":");
-            const championValue = separator >= 0 ? value.slice(0, separator) : value;
-            const requestedVariantRole = separator >= 0 ? value.slice(separator + 1).toLowerCase() : currentRole;
-            const championKey = championKeyFromQuery(championValue);
-            if (!championKey || !payload.metadata.roles.includes(requestedVariantRole)) return null;
-            if (!payload.champions[championKey].roles?.[requestedVariantRole]) return null;
-            return makeVariantId(championKey, requestedVariantRole);
-          })
-          .filter((variantId) => {
-            if (!variantId || seen.has(variantId)) return false;
-            seen.add(variantId);
-            return true;
-          })
-          .slice(0, 10);
-      }
-
-      return true;
-    }
-
     function syncUrl() {
-      const championValues = selected.map((variantId) => {
-        const { championKey, role } = parseVariantId(variantId);
-        return role === currentRole ? championKey : `${championKey}:${role}`;
-      });
-      const query = `role=${encodeURIComponent(currentRole)}&champions=${championValues.map(encodeURIComponent).join(",")}`;
-      history.replaceState(null, "", `${window.location.pathname}?${query}${window.location.hash}`);
+      const params = new URLSearchParams();
+      if (activeView === "duos") {
+        params.set("view", "duos");
+        if (focusedChamp) params.set(focusedChamp.side, focusedChamp.key);
+        else if (duoFilter === "all") params.set("filter", "all");
+      } else {
+        params.set("role", currentRole);
+        const championValues = selected.map((variantId) => {
+          const { championKey, role } = parseVariantId(variantId);
+          return role === currentRole ? championKey : `${championKey}:${role}`;
+        });
+        params.set("champions", championValues.join(","));
+      }
+      history.replaceState(null, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
     }
 
     function persistSelection() {
@@ -485,6 +1103,82 @@
       syncUrl();
     }
 
+    function championKeyFromQuery(value) {
+      const norm = (value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (!norm || !payload) return null;
+      return Object.keys(payload.champions).find((k) => {
+        const c = payload.champions[k];
+        return k.toLowerCase() === norm || c.name.toLowerCase().replace(/[^a-z0-9]/g, "") === norm;
+      }) || null;
+    }
+
+    function loadFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("view") === "duos") {
+        activeView = "duos";
+        if (params.get("filter") === "all") duoFilter = "all";
+        const adcQ = params.get("adc");
+        const supQ = params.get("sup");
+        if (adcQ && adcMap.has(adcQ)) focusedChamp = { side: "adc", key: adcQ };
+        else if (supQ && supMap.has(supQ)) focusedChamp = { side: "sup", key: supQ };
+      }
+
+      const hasRole = params.has("role");
+      const hasChampions = params.has("champions");
+      if (!hasRole && !hasChampions) return false;
+
+      const requestedRole = (params.get("role") || "").toLowerCase();
+      if (payload.metadata.roles.includes(requestedRole)) currentRole = requestedRole;
+
+      if (hasChampions) {
+        const seen = new Set();
+        selected = (params.get("champions") || "")
+          .split(",")
+          .map((v) => v.trim())
+          .filter(Boolean)
+          .map((v) => {
+            const sep = v.lastIndexOf(":");
+            const champVal = sep >= 0 ? v.slice(0, sep) : v;
+            const roleVal = sep >= 0 ? v.slice(sep + 1).toLowerCase() : currentRole;
+            const champKey = championKeyFromQuery(champVal);
+            if (!champKey || !payload.metadata.roles.includes(roleVal)) return null;
+            if (!payload.champions[champKey].roles?.[roleVal]) return null;
+            return makeVariantId(champKey, roleVal);
+          })
+          .filter((id) => {
+            if (!id || seen.has(id)) return false;
+            seen.add(id);
+            return true;
+          })
+          .slice(0, 10);
+      }
+      return true;
+    }
+
+    // View switching
+    function setView(view) {
+      activeView = view;
+      navTabs.forEach((t) => {
+        const on = t.dataset.view === view;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      viewScalingEl.classList.toggle("hidden", view !== "scaling");
+      viewDuosEl.classList.toggle("hidden", view !== "duos");
+      if (view === "scaling") {
+        chart.resize();
+      } else if (duoPayload) {
+        renderDuoView();
+      }
+      syncUrl();
+    }
+
+    navTabs.forEach((tab) => tab.addEventListener("click", () => {
+      setView(tab.dataset.view);
+      window.trackEvent("switch_view", { view: tab.dataset.view });
+    }));
+
+    // --- SCALING RENDERERS ---
     function listForRole(role) {
       return Object.entries(payload.champions)
         .filter(([, c]) => c.roles && c.roles[role])
@@ -513,31 +1207,31 @@
     function renderChampions() {
       const rows = listForRole(currentRole);
       champsEl.innerHTML = rows.map(([key, c]) => {
-        const roleStats = c.roles[currentRole];
+        const rs = c.roles[currentRole];
         const variantId = makeVariantId(key, currentRole);
         const i = selected.indexOf(variantId);
-        const selectedClass = i >= 0 ? "selected" : "";
         const color = i >= 0 ? COLORS[i % COLORS.length] : "transparent";
-        const wrColor = roleStats.overallWinRate >= 52 ? "#6dcc84" : roleStats.overallWinRate >= 50 ? "#c4c4c4" : "#d07b7b";
-        return `<li class="champ-row ${selectedClass}" data-key="${key}" data-role="${currentRole}" style="--line-color:${color}">
+        const wrColor = rs.overallWinRate >= 52 ? "var(--pos)" : rs.overallWinRate >= 50 ? "var(--text)" : "var(--neg)";
+        const slope = rs.wr[rs.wr.length - 1] - rs.wr[0];
+        const slopeStr = `${slope >= 0 ? "+" : ""}${slope.toFixed(1)}`;
+        const slopeColor = slope >= 2 ? "var(--pos)" : slope <= -2 ? "var(--neg)" : "var(--text-dim)";
+        return `<li class="champ-row ${i >= 0 ? "selected" : ""}" data-key="${key}" data-role="${currentRole}" style="--line-color:${color}">
           <img src="${champIconUrl(key)}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'">
           <span class="champ-name">${c.name}</span>
-          <span class="champ-wr" style="color:${wrColor}">${roleStats.overallWinRate.toFixed(2)}%</span>
+          <span class="num champ-wr" style="color:${wrColor}">${rs.overallWinRate.toFixed(1)}%</span>
+          <span class="num champ-slope" style="color:${slopeColor}" title="40+ min WR minus 15–20 min WR">${slopeStr}</span>
         </li>`;
       }).join("");
 
       champsEl.querySelectorAll(".champ-row").forEach((row) => {
         row.addEventListener("click", () => {
-          const key = row.dataset.key;
-          const role = row.dataset.role;
-          const variantId = makeVariantId(key, role);
+          const variantId = makeVariantId(row.dataset.key, row.dataset.role);
           const idx = selected.indexOf(variantId);
-          if (idx >= 0) {
-            selected.splice(idx, 1);
-          } else {
+          if (idx >= 0) selected.splice(idx, 1);
+          else {
             if (selected.length >= 10) return;
             selected.push(variantId);
-            preloadIcon(key);
+            preloadIcon(row.dataset.key);
           }
           persistSelection();
           renderChampions();
@@ -550,16 +1244,17 @@
       legendEl.innerHTML = selected.map((key, i) => {
         const { championKey, role } = parseVariantId(key);
         const c = payload.champions[championKey];
-        if (!c || !c.roles || !c.roles[role]) return "";
+        if (!c || !c.roles?.[role]) return "";
         const color = COLORS[i % COLORS.length];
         const roleSuffix = role === c.primaryRole ? "" : ` (${ROLE_SHORT[role] || role})`;
-        return `<span class="chip" data-key="${key}"><span class="dot" style="background:${color}"></span>${c.name}${roleSuffix} x</span>`;
+        return `<span class="chip" data-key="${key}"><span class="dot" style="background:${color}"></span>${c.name}${roleSuffix}<span class="x">×</span></span>`;
       }).join("");
+
+      clearScalingBtn.style.display = selected.length > 1 ? "" : "none";
 
       legendEl.querySelectorAll(".chip").forEach((chip) => {
         chip.addEventListener("click", () => {
-          const key = chip.dataset.key;
-          selected = selected.filter((k) => k !== key);
+          selected = selected.filter((k) => k !== chip.dataset.key);
           persistSelection();
           renderChampions();
           renderChart();
@@ -571,92 +1266,417 @@
       const datasets = selected.map((key, i) => {
         const { championKey, role } = parseVariantId(key);
         const c = payload.champions[championKey];
-        if (!c || !c.roles || !c.roles[role]) return null;
-        const roleStats = c.roles[role];
+        if (!c || !c.roles?.[role]) return null;
+        const rs = c.roles[role];
         const roleSuffix = role === c.primaryRole ? "" : ` (${ROLE_SHORT[role] || role})`;
         return {
           label: `${c.name}${roleSuffix}`,
-          data: roleStats.wr,
+          data: rs.wr,
           borderColor: COLORS[i % COLORS.length],
           pointBackgroundColor: COLORS[i % COLORS.length],
-          pointRadius: 4,
+          pointBorderColor: "#101319",
+          pointBorderWidth: 1.5,
+          pointRadius: 3.5,
           pointHoverRadius: 6,
-          borderWidth: 2.5,
+          borderWidth: 2.4,
           tension: 0.28
         };
       }).filter(Boolean);
 
       chart.data.datasets = datasets;
       if (datasets.length) {
-        const values = datasets.flatMap((d) => d.data);
-        const min = Math.min(...values);
-        const max = Math.max(...values);
-        chart.options.scales.y.suggestedMin = Math.floor(min - 2);
-        chart.options.scales.y.suggestedMax = Math.ceil(max + 2);
+        const vals = datasets.flatMap((d) => d.data);
+        chart.options.scales.y.suggestedMin = Math.floor(Math.min(...vals, 49) - 1.5);
+        chart.options.scales.y.suggestedMax = Math.ceil(Math.max(...vals, 51) + 1.5);
       }
       chart.update();
       renderLegend();
-      hintEl.textContent = datasets.length ? "" : "Select champions from the left to compare scaling in the selected role.";
+      hintEl.classList.toggle("hidden", datasets.length > 0);
     }
 
+    clearScalingBtn.addEventListener("click", () => {
+      selected = [];
+      persistSelection();
+      renderChampions();
+      renderChart();
+    });
+
+    // --- BOT DUOS RENDERERS ---
+    function initDuoIndex() {
+      if (!duoPayload) return;
+      duoLookup.clear();
+      adcMap.clear();
+      supMap.clear();
+      duoPayload.adcs.forEach((a) => adcMap.set(a.key, a));
+      duoPayload.supports.forEach((s) => supMap.set(s.key, s));
+      duoPayload.duos.forEach((d) => duoLookup.set(`${d.a}:${d.s}`, d));
+
+      const sortedN = duoPayload.duos.map((d) => d.n).sort((a, b) => a - b);
+      unusualMaxGames = sortedN[Math.floor(sortedN.length * 0.25)] || 2500;
+    }
+
+    function compareDuoInScaling(adcKey, supKey) {
+      const next = [];
+      if (payload?.champions?.[adcKey]?.roles?.bottom) next.push(makeVariantId(adcKey, "bottom"));
+      if (payload?.champions?.[supKey]?.roles?.support) next.push(makeVariantId(supKey, "support"));
+      if (!next.length) return;
+      currentRole = "bottom";
+      selected = next;
+      selected.forEach((v) => preloadIcon(parseVariantId(v).championKey));
+      persistSelection();
+      renderRoles();
+      renderChampions();
+      renderChart();
+      setView("scaling");
+    }
+
+    function renderDuoHud() {
+      const active = hoveredDuo || pinnedDuo;
+      if (!active) {
+        const unusualCount = duoPayload.duos.filter(isUnusualDuo).length;
+        duoHudEl.innerHTML = `
+          <div class="hud-default">
+            <div class="hud-scale">
+              <span>Synergy Δ</span>
+              <span class="num">-5%</span>
+              <span class="scale-bar"></span>
+              <span class="num">+5%</span>
+            </div>
+            <div class="hud-legend-gem">
+              <span class="gem-dot">◆</span>
+              <span>Unusual (${unusualCount}): ≤ ${formatGames(unusualMaxGames)} games &amp; +${UNUSUAL_MIN_DELTA.toFixed(1)}% Δ</span>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const adc = adcMap.get(active.a);
+      const sup = supMap.get(active.s);
+      const deltaStr = `${active.d >= 0 ? "+" : ""}${active.d.toFixed(2)}%`;
+      const unusualTag = isUnusualDuo(active) ? `<span class="hud-badge">◆ Unusual</span>` : "";
+      const canCompare = payload?.champions?.[active.a]?.roles?.bottom || payload?.champions?.[active.s]?.roles?.support;
+
+      duoHudEl.innerHTML = `
+        <div class="hud-inspect">
+          <div class="hud-pair">
+            <div class="duo-icons">
+              <img src="${champIconUrl(active.a)}" alt="${adc?.name || active.a}">
+              <img src="${champIconUrl(active.s)}" alt="${sup?.name || active.s}">
+            </div>
+            <span class="hud-pair-title">${adc?.name || active.a} + ${sup?.name || active.s}</span>
+            ${unusualTag}
+          </div>
+          <div class="hud-stats">
+            <span style="color:${deltaTextColor(active.d)};font-weight:600">${deltaStr} Δ</span>
+            <span>${active.wr.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${active.exp.toFixed(1)}%)</span></span>
+            <span style="color:var(--text-muted)">n=${active.n.toLocaleString()}</span>
+            ${canCompare ? `<button class="hud-link" id="hud-compare">Compare scaling →</button>` : ""}
+          </div>
+        </div>`;
+
+      const compareBtn = document.getElementById("hud-compare");
+      if (compareBtn) {
+        compareBtn.addEventListener("click", () => {
+          window.trackEvent("compare_duo_scaling", { adc: active.a, support: active.s, unusual: isUnusualDuo(active) });
+          compareDuoInScaling(active.a, active.s);
+        });
+      }
+    }
+
+    function renderDuoSidebar() {
+      const q = duoSearch.trim().toLowerCase();
+
+      if (focusedChamp) {
+        const meta = focusedChamp.side === "adc" ? adcMap.get(focusedChamp.key) : supMap.get(focusedChamp.key);
+        focusBannerEl.classList.remove("hidden");
+        focusImgEl.src = champIconUrl(focusedChamp.key);
+        focusNameEl.textContent = meta?.name || focusedChamp.key;
+        focusSubEl.textContent = `${focusedChamp.side === "adc" ? "Bottom" : "Support"} · ${meta?.wr.toFixed(1)}% WR`;
+        duoListTitleEl.textContent = duoFilter === "unusual" ? "Unusual Partners" : "Best Partners";
+      } else {
+        focusBannerEl.classList.add("hidden");
+        duoListTitleEl.textContent = duoFilter === "unusual" ? "Unusual Synergies" : "Top Synergies";
+      }
+
+      let rows = duoPayload.duos.filter((d) => {
+        if (focusedChamp) {
+          if (focusedChamp.side === "adc" && d.a !== focusedChamp.key) return false;
+          if (focusedChamp.side === "sup" && d.s !== focusedChamp.key) return false;
+        }
+        if (duoFilter === "unusual" && !isUnusualDuo(d)) return false;
+        if (q) {
+          const an = (adcMap.get(d.a)?.name || d.a).toLowerCase();
+          const sn = (supMap.get(d.s)?.name || d.s).toLowerCase();
+          if (!an.includes(q) && !sn.includes(q)) return false;
+        }
+        return true;
+      });
+
+      rows.sort((a, b) => b.d - a.d);
+      if (!focusedChamp) rows = rows.slice(0, 60);
+
+      if (!rows.length) {
+        duoListEl.innerHTML = `<li style="padding:18px 12px;color:var(--text-dim);font-size:12px;text-align:center">No matching duos. Try switching to All Duos.</li>`;
+        return;
+      }
+
+      duoListEl.innerHTML = rows.map((d) => {
+        const adc = adcMap.get(d.a);
+        const sup = supMap.get(d.s);
+        const isPinned = pinnedDuo && pinnedDuo.a === d.a && pinnedDuo.s === d.s;
+        const gem = isUnusualDuo(d) ? `<span class="gem-dot" title="Unusual synergy">◆</span>` : "";
+        return `<li class="duo-row ${isPinned ? "active" : ""}" data-a="${d.a}" data-s="${d.s}">
+          <div class="duo-icons">
+            <img src="${champIconUrl(d.a)}" alt="${adc?.name || d.a}" loading="lazy">
+            <img src="${champIconUrl(d.s)}" alt="${sup?.name || d.s}" loading="lazy">
+          </div>
+          <div class="duo-info">
+            <div class="duo-names">${gem}${adc?.name || d.a} + ${sup?.name || d.s}</div>
+            <div class="duo-sub">${d.wr.toFixed(1)}% WR · ${formatGames(d.n)} games</div>
+          </div>
+          <span class="duo-delta" style="color:${deltaTextColor(d.d)}">${d.d >= 0 ? "+" : ""}${d.d.toFixed(2)}%</span>
+        </li>`;
+      }).join("");
+
+      duoListEl.querySelectorAll(".duo-row").forEach((el) => {
+        const key = `${el.dataset.a}:${el.dataset.s}`;
+        const d = duoLookup.get(key);
+        el.addEventListener("mouseenter", () => {
+          hoveredDuo = d;
+          highlightMatrixCell(d.a, d.s);
+          renderDuoHud();
+        });
+        el.addEventListener("mouseleave", () => {
+          hoveredDuo = null;
+          clearMatrixHighlight();
+          renderDuoHud();
+        });
+        el.addEventListener("click", () => {
+          pinnedDuo = (pinnedDuo && pinnedDuo.a === d.a && pinnedDuo.s === d.s) ? null : d;
+          renderDuoSidebar();
+          renderDuoHud();
+          syncMatrixActive();
+        });
+      });
+    }
+
+    let matrixBuilt = false;
+    function buildMatrixOnce() {
+      if (matrixBuilt || !duoPayload) return;
+      matrixBuilt = true;
+      const adcs = duoPayload.adcs;
+      const sups = duoPayload.supports;
+
+      matrixGridEl.style.gridTemplateColumns = `112px repeat(${sups.length}, minmax(26px, 1fr))`;
+
+      const frag = document.createDocumentFragment();
+      const corner = document.createElement("div");
+      corner.className = "m-corner";
+      corner.textContent = "ADC \\ SUP";
+      frag.appendChild(corner);
+
+      sups.forEach((s) => {
+        const col = document.createElement("div");
+        col.className = "m-col-head";
+        col.dataset.sup = s.key;
+        col.title = `${s.name} Support (${s.wr.toFixed(1)}% WR) — click to focus`;
+        col.innerHTML = `<img src="${champIconUrl(s.key)}" alt="${s.name}" loading="lazy">`;
+        col.addEventListener("click", () => toggleFocus("sup", s.key));
+        frag.appendChild(col);
+      });
+
+      adcs.forEach((a) => {
+        const row = document.createElement("div");
+        row.className = "m-row-head";
+        row.dataset.adc = a.key;
+        row.title = `${a.name} Bottom (${a.wr.toFixed(1)}% WR) — click to focus`;
+        row.innerHTML = `<img src="${champIconUrl(a.key)}" alt="${a.name}" loading="lazy"><span>${a.name}</span>`;
+        row.addEventListener("click", () => toggleFocus("adc", a.key));
+        frag.appendChild(row);
+
+        sups.forEach((s) => {
+          const d = duoLookup.get(`${a.key}:${s.key}`);
+          const cell = document.createElement("div");
+          cell.dataset.a = a.key;
+          cell.dataset.s = s.key;
+          if (!d) {
+            cell.className = "m-cell empty";
+          } else {
+            cell.className = `m-cell${isUnusualDuo(d) ? " unusual" : ""}`;
+            cell.style.background = deltaToBg(d.d);
+            cell.addEventListener("mouseenter", () => {
+              hoveredDuo = d;
+              highlightMatrixCell(d.a, d.s);
+              renderDuoHud();
+            });
+            cell.addEventListener("mouseleave", () => {
+              hoveredDuo = null;
+              clearMatrixHighlight();
+              renderDuoHud();
+            });
+            cell.addEventListener("click", () => {
+              pinnedDuo = (pinnedDuo && pinnedDuo.a === d.a && pinnedDuo.s === d.s) ? null : d;
+              renderDuoSidebar();
+              renderDuoHud();
+              syncMatrixActive();
+            });
+          }
+          frag.appendChild(cell);
+        });
+      });
+
+      matrixGridEl.innerHTML = "";
+      matrixGridEl.appendChild(frag);
+    }
+
+    function toggleFocus(side, key) {
+      if (focusedChamp && focusedChamp.side === side && focusedChamp.key === key) {
+        focusedChamp = null;
+      } else {
+        focusedChamp = { side, key };
+      }
+      renderDuoView();
+      syncUrl();
+    }
+
+    function syncMatrixActive() {
+      const q = duoSearch.trim().toLowerCase();
+      matrixGridEl.querySelectorAll(".m-col-head").forEach((el) => {
+        const isFocused = focusedChamp?.side === "sup" && focusedChamp.key === el.dataset.sup;
+        const isPinned = pinnedDuo && pinnedDuo.s === el.dataset.sup;
+        el.classList.toggle("focused", Boolean(isFocused || isPinned));
+      });
+      matrixGridEl.querySelectorAll(".m-row-head").forEach((el) => {
+        const isFocused = focusedChamp?.side === "adc" && focusedChamp.key === el.dataset.adc;
+        const isPinned = pinnedDuo && pinnedDuo.a === el.dataset.adc;
+        el.classList.toggle("focused", Boolean(isFocused || isPinned));
+      });
+      matrixGridEl.querySelectorAll(".m-cell:not(.empty)").forEach((cell) => {
+        const a = cell.dataset.a;
+        const s = cell.dataset.s;
+        const d = duoLookup.get(`${a}:${s}`);
+        const matchesFocus = !focusedChamp ||
+          (focusedChamp.side === "adc" && a === focusedChamp.key) ||
+          (focusedChamp.side === "sup" && s === focusedChamp.key);
+        const matchesFilter = duoFilter === "all" || isUnusualDuo(d);
+        const matchesSearch = !q ||
+          (adcMap.get(a)?.name || a).toLowerCase().includes(q) ||
+          (supMap.get(s)?.name || s).toLowerCase().includes(q);
+
+        cell.classList.toggle("dimmed", !(matchesFocus && matchesFilter && matchesSearch));
+        cell.classList.toggle("active", Boolean(pinnedDuo && pinnedDuo.a === a && pinnedDuo.s === s));
+      });
+    }
+
+    function highlightMatrixCell(a, s) {
+      matrixGridEl.querySelectorAll(".hi, .hi-axis").forEach((el) => el.classList.remove("hi", "hi-axis"));
+      const rHead = matrixGridEl.querySelector(`.m-row-head[data-adc="${a}"]`);
+      const cHead = matrixGridEl.querySelector(`.m-col-head[data-sup="${s}"]`);
+      if (rHead) rHead.classList.add("hi");
+      if (cHead) cHead.classList.add("hi");
+      const cell = matrixGridEl.querySelector(`.m-cell[data-a="${a}"][data-s="${s}"]`);
+      if (cell) cell.classList.add("hi-axis");
+    }
+
+    function clearMatrixHighlight() {
+      matrixGridEl.querySelectorAll(".hi, .hi-axis").forEach((el) => el.classList.remove("hi", "hi-axis"));
+    }
+
+    function renderDuoView() {
+      buildMatrixOnce();
+      duoFilterBtns.forEach((b) => b.classList.toggle("active", b.dataset.duoFilter === duoFilter));
+      renderDuoSidebar();
+      renderDuoHud();
+      syncMatrixActive();
+    }
+
+    duoFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        duoFilter = btn.dataset.duoFilter;
+        renderDuoView();
+        syncUrl();
+      });
+    });
+
+    duoSearchEl.addEventListener("input", () => {
+      duoSearch = duoSearchEl.value;
+      renderDuoSidebar();
+      syncMatrixActive();
+    });
+
+    clearFocusBtn.addEventListener("click", () => {
+      focusedChamp = null;
+      renderDuoView();
+      syncUrl();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeView === "duos") {
+        pinnedDuo = null;
+        focusedChamp = null;
+        renderDuoView();
+        syncUrl();
+      }
+    });
+
+    // --- INIT ---
     async function init() {
       payload = window.__CHAMPION_SCALING_DATA__ || null;
-
       if (!payload) {
         try {
-          const response = await fetch("./champion-scaling-data.json", { cache: "no-cache" });
-          payload = await response.json();
+          payload = await (await fetch("./champion-scaling-data.json", { cache: "no-cache" })).json();
         } catch {
-          subtitleEl.textContent = "Failed to load data (need champion-scaling-data.js or champion-scaling-data.json in same folder).";
+          metaStripEl.textContent = "Failed to load scaling data.";
           return;
         }
       }
 
-      subtitleEl.innerHTML = `Source: <a href="https://lolalytics.com">lolalytics.com</a> &middot; Last 30 Days &middot; Emerald+ &middot; Ranked Solo/Duo &middot; Last updated: ${formatDate(payload.metadata.fetchedAt)}`;
+      duoPayload = window.__BOT_DUO_DATA__ || null;
+      if (!duoPayload) {
+        try {
+          duoPayload = await (await fetch("./bot-duo-data.json", { cache: "no-cache" })).json();
+        } catch {
+          duoPayload = null;
+        }
+      }
+      if (duoPayload) initDuoIndex();
+
+      metaStripEl.innerHTML = `<a href="https://lolalytics.com" target="_blank" rel="noopener noreferrer">Lolalytics</a> &middot; Emerald+ &middot; 30d &middot; ${formatShortDate(payload.metadata.fetchedAt)}`;
 
       searchEl.addEventListener("input", () => {
         searchText = searchEl.value.trim().toLowerCase();
         renderChampions();
       });
 
-      if (!payload.metadata.roles.includes(currentRole)) {
-        currentRole = payload.metadata.roles[0];
-      }
+      if (!payload.metadata.roles.includes(currentRole)) currentRole = payload.metadata.roles[0];
 
-      const loadedFromUrl = loadSelectionFromUrl();
+      const loadedFromUrl = loadFromUrl();
       if (!loadedFromUrl) {
         const saved = loadSelection();
-        if (saved && payload.metadata.roles.includes(saved.role)) {
-          currentRole = saved.role;
-        }
-
+        if (saved && payload.metadata.roles.includes(saved.role)) currentRole = saved.role;
         if (saved && Array.isArray(saved.selected)) {
           selected = saved.selected
-            .filter((variantId) => {
-              const { championKey, role } = parseVariantId(variantId);
-              return payload.champions[championKey] && payload.champions[championKey].roles && payload.champions[championKey].roles[role];
+            .filter((id) => {
+              const { championKey, role } = parseVariantId(id);
+              return payload.champions[championKey]?.roles?.[role];
             })
             .slice(0, 10);
         }
       }
 
       if (!selected.length) {
-        selected = DEFAULT_SELECTION.filter((variantId) => {
-          const { championKey, role } = parseVariantId(variantId);
-          return payload.champions[championKey] && payload.champions[championKey].roles && payload.champions[championKey].roles[role];
+        selected = DEFAULT_SELECTION.filter((id) => {
+          const { championKey, role } = parseVariantId(id);
+          return payload.champions[championKey]?.roles?.[role];
         });
       }
 
-      selected.forEach((variantId) => {
-        const { championKey } = parseVariantId(variantId);
-        preloadIcon(championKey);
-      });
-
-      persistSelection();
+      selected.forEach((id) => preloadIcon(parseVariantId(id).championKey));
 
       renderRoles();
       renderChampions();
       renderChart();
+      setView(activeView);
     }
 
     init();

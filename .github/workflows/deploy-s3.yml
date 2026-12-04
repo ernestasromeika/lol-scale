@@ -34,15 +34,17 @@ jobs:
           node-version: "22"
 
       - name: Generate latest champion data
-        run: node fetch-champion-scaling.js
+        run: |
+          node fetch-champion-scaling.js
+          node fetch-bot-duos.js
 
       - name: Save refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add champion-scaling-data.json champion-scaling-data.js
+          git add champion-scaling-data.json champion-scaling-data.js bot-duo-data.json bot-duo-data.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh champion scaling data"
+            git commit -m "chore: refresh scaling and bot-duo data"
             git push
           fi
 
