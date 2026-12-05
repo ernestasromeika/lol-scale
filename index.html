@@ -12,23 +12,14 @@
   <meta property="og:url" content="https://elfpoles.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNFNGNLGGE"></script>
   <script>
-    // Google Analytics 4 — drop in your G-XXXXXXXXXX Measurement ID to activate
-    window.GA_MEASUREMENT_ID = "";
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
-    if (window.GA_MEASUREMENT_ID) {
-      const gaScript = document.createElement("script");
-      gaScript.async = true;
-      gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(window.GA_MEASUREMENT_ID)}`;
-      document.head.appendChild(gaScript);
-      gtag("js", new Date());
-      gtag("config", window.GA_MEASUREMENT_ID, { send_page_view: true });
-    }
+    gtag("js", new Date());
+    gtag("config", "G-KNFNGNLGGE");
     window.trackEvent = (name, params = {}) => {
-      if (window.GA_MEASUREMENT_ID && typeof gtag === "function") {
-        gtag("event", name, params);
-      }
+      if (typeof gtag === "function") gtag("event", name, params);
     };
   </script>
   <style>
@@ -43,7 +34,6 @@
       --text-muted: #8b94a6;
       --text-dim: #5c6475;
       --gold: #e0b44c;
-      --gold-soft: rgba(224, 180, 76, 0.14);
       --pos: #57c98a;
       --neg: #e06c75;
       --blue: #4ea6ea;
@@ -166,20 +156,21 @@
       gap: 6px;
     }
     .role-btn {
-      height: 40px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface-2);
+      height: 38px;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      border-radius: 4px;
+      background: transparent;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+      transition: background 0.15s, border-color 0.15s;
     }
-    .role-btn:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+    .role-btn:hover { background: var(--surface-2); }
     .role-btn.active {
-      border-color: var(--gold);
-      background: var(--gold-soft);
+      background: var(--surface-2);
+      border-bottom-color: var(--gold);
     }
     .role-btn img { width: 22px; height: 22px; opacity: 0.72; transition: opacity 0.15s; }
     .role-btn.active img, .role-btn:hover img { opacity: 1; }
@@ -299,11 +290,11 @@
       gap: 6px;
       font-size: 12px;
       color: var(--text);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 3px 9px 3px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px 3px 7px;
       cursor: pointer;
-      background: var(--surface);
+      background: var(--surface-2);
       transition: border-color 0.12s, background 0.12s;
     }
     .chip:hover { border-color: var(--text-muted); background: var(--surface-2); }
@@ -380,12 +371,9 @@
     .pill-btn.active {
       background: var(--surface-2);
       color: var(--text);
-      box-shadow: inset 0 0 0 1px var(--border-strong);
     }
     .pill-btn.active.gem {
       color: var(--gold);
-      box-shadow: inset 0 0 0 1px rgba(224, 180, 76, 0.45);
-      background: var(--gold-soft);
     }
 
     .focus-banner {
@@ -551,24 +539,7 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--gold);
-      background: var(--gold-soft);
-      border: 1px solid rgba(224, 180, 76, 0.4);
-      border-radius: 999px;
-      padding: 2px 8px;
     }
-    .hud-link {
-      border: 1px solid var(--border-strong);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: border-color 0.12s, background 0.12s;
-      white-space: nowrap;
-    }
-    .hud-link:hover { border-color: var(--gold); color: var(--gold); }
 
     /* Matrix container */
     .matrix-wrap {
@@ -1315,21 +1286,6 @@
       unusualMaxGames = sortedN[Math.floor(sortedN.length * 0.25)] || 2500;
     }
 
-    function compareDuoInScaling(adcKey, supKey) {
-      const next = [];
-      if (payload?.champions?.[adcKey]?.roles?.bottom) next.push(makeVariantId(adcKey, "bottom"));
-      if (payload?.champions?.[supKey]?.roles?.support) next.push(makeVariantId(supKey, "support"));
-      if (!next.length) return;
-      currentRole = "bottom";
-      selected = next;
-      selected.forEach((v) => preloadIcon(parseVariantId(v).championKey));
-      persistSelection();
-      renderRoles();
-      renderChampions();
-      renderChart();
-      setView("scaling");
-    }
-
     function renderDuoHud() {
       const active = hoveredDuo || pinnedDuo;
       if (!active) {
@@ -1354,7 +1310,6 @@
       const sup = supMap.get(active.s);
       const deltaStr = `${active.d >= 0 ? "+" : ""}${active.d.toFixed(2)}%`;
       const unusualTag = isUnusualDuo(active) ? `<span class="hud-badge">◆ Unusual</span>` : "";
-      const canCompare = payload?.champions?.[active.a]?.roles?.bottom || payload?.champions?.[active.s]?.roles?.support;
 
       duoHudEl.innerHTML = `
         <div class="hud-inspect">
@@ -1370,17 +1325,8 @@
             <span style="color:${deltaTextColor(active.d)};font-weight:600">${deltaStr} Δ</span>
             <span>${active.wr.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${active.exp.toFixed(1)}%)</span></span>
             <span style="color:var(--text-muted)">n=${active.n.toLocaleString()}</span>
-            ${canCompare ? `<button class="hud-link" id="hud-compare">Compare scaling →</button>` : ""}
           </div>
         </div>`;
-
-      const compareBtn = document.getElementById("hud-compare");
-      if (compareBtn) {
-        compareBtn.addEventListener("click", () => {
-          window.trackEvent("compare_duo_scaling", { adc: active.a, support: active.s, unusual: isUnusualDuo(active) });
-          compareDuoInScaling(active.a, active.s);
-        });
-      }
     }
 
     function renderDuoSidebar() {
