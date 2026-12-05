@@ -558,6 +558,8 @@
       overflow: auto;
       position: relative;
       padding: 10px 12px 12px 10px;
+      display: flex;
+      flex-direction: column;
       scrollbar-width: thin;
       scrollbar-color: var(--border-strong) transparent;
     }
@@ -569,6 +571,7 @@
       gap: 2px;
       width: max-content;
       min-width: 100%;
+      flex: 1 0 auto;
     }
     .m-corner {
       position: sticky;
@@ -641,7 +644,7 @@
     }
 
     .m-cell {
-      height: 21px;
+      min-height: 21px;
       min-width: 24px;
       border-radius: 3px;
       position: relative;
@@ -1652,6 +1655,7 @@
       const sups = duoPayload.supports;
 
       matrixGridEl.style.gridTemplateColumns = `112px repeat(${sups.length}, minmax(26px, 1fr))`;
+      matrixGridEl.style.gridTemplateRows = `auto repeat(${adcs.length}, minmax(21px, 1fr))`;
 
       const frag = document.createDocumentFragment();
       const corner = document.createElement("div");
