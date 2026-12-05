@@ -3,42 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elfpoles - LoL Champion Scaling &amp; Bot Lane Synergy Stats</title>
-  <meta name="description" content="Compare League of Legends champion scaling (win rate by game length) across every role and explore the ADC + Support bot-lane synergy matrix. Updated daily.">
-  <meta name="keywords" content="League of Legends, LoL champion scaling, win rate vs game length, late game champions, early game champions, bot lane synergy, ADC support duos, bot lane duo matrix, LoL stats">
+  <title>elfpoles - League of Legends Scaling &amp; Bot Duos</title>
+  <meta name="description" content="League of Legends champion win rates by game length for every role, plus an ADC and Support duo synergy matrix.">
+  <meta name="keywords" content="League of Legends, LoL scaling, champion win rate by game length, late game champions, bot lane synergy, ADC support duos">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#090b0f">
   <link rel="canonical" href="https://elfpoles.com/">
-  <meta property="og:site_name" content="Elfpoles">
-  <meta property="og:title" content="Elfpoles - LoL Champion Scaling &amp; Bot Lane Synergy Stats">
-  <meta property="og:description" content="Compare League of Legends champion win rates by game length (15-40+ min) across all roles and inspect ADC + Support synergy deltas. Updated daily from Emerald+ data.">
+  <meta property="og:site_name" content="elfpoles">
+  <meta property="og:title" content="elfpoles - League of Legends Scaling &amp; Bot Duos">
+  <meta property="og:description" content="League of Legends champion win rates by game length for every role, plus an ADC and Support duo synergy matrix.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://elfpoles.com/">
   <meta property="og:image" content="https://elfpoles.com/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Elfpoles League of Legends champion scaling chart and bot-lane synergy matrix">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Elfpoles - LoL Champion Scaling &amp; Bot Lane Synergy Stats">
-  <meta name="twitter:description" content="Compare LoL champion win rates by game length across all roles and explore the ADC + Support bot-lane synergy matrix. Updated daily.">
+  <meta name="twitter:title" content="elfpoles - League of Legends Scaling &amp; Bot Duos">
+  <meta name="twitter:description" content="League of Legends champion win rates by game length for every role, plus an ADC and Support duo synergy matrix.">
   <meta name="twitter:image" content="https://elfpoles.com/og-image.png">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Elfpoles",
+      "@type": "WebSite",
+      "name": "elfpoles",
       "url": "https://elfpoles.com/",
-      "description": "Interactive League of Legends analytics tool for comparing champion scaling (win rate vs game length across every role) and exploring ADC + Support bot-lane synergy deltas.",
-      "applicationCategory": "GameApplication",
-      "operatingSystem": "Any",
-      "isAccessibleForFree": true,
-      "image": "https://elfpoles.com/og-image.png",
-      "featureList": [
-        "Champion win rate vs game length curves (15-40+ min) by role",
-        "Interactive ADC + Support bot-lane synergy delta matrix",
-        "Statistically validated sleeper bot-lane duo detection",
-        "Daily Emerald+ ranked data updates"
-      ]
+      "description": "League of Legends champion win rates by game length for every role, plus an ADC and Support duo synergy matrix."
     }
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -1270,12 +1259,9 @@
       if (activeView === "duos") {
         if (focusedChamp) {
           const meta = focusedChamp.side === "adc" ? adcMap.get(focusedChamp.key) : supMap.get(focusedChamp.key);
-          const name = meta?.name || focusedChamp.key;
-          document.title = focusedChamp.side === "adc"
-            ? `Best Supports for ${name} (Bot Lane Synergy) | Elfpoles`
-            : `Best ADCs for ${name} (Bot Lane Synergy) | Elfpoles`;
+          document.title = `${meta?.name || focusedChamp.key} Bot Duos - elfpoles`;
         } else {
-          document.title = "LoL Bot Lane Synergy Matrix (ADC + Support Duos) | Elfpoles";
+          document.title = "Bot Duos - elfpoles";
         }
         return;
       }
@@ -1284,9 +1270,9 @@
           const { championKey } = parseVariantId(id);
           return payload.champions[championKey]?.name || championKey;
         });
-        document.title = `${names.join(" vs ")} Scaling (Win Rate by Game Length) | Elfpoles`;
+        document.title = `${names.join(" vs ")} - elfpoles`;
       } else {
-        document.title = "Elfpoles - LoL Champion Scaling & Bot Lane Synergy Stats";
+        document.title = "elfpoles - League of Legends Scaling & Bot Duos";
       }
     }
 
