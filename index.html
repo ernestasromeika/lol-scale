@@ -665,22 +665,13 @@
     .mobile-mode-btn:hover { background: var(--surface-hover); }
 
     /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 6px 18px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-    }
     .footnote {
       color: var(--text-dim);
       font-size: 11px;
       text-align: center;
-      line-height: 1.5;
+      line-height: 1.4;
+      padding: 2px 0;
+      flex-shrink: 0;
     }
     .footnote a { color: #8aa0ae; text-decoration: none; }
     .footnote a:hover { color: var(--text-muted); }
@@ -698,16 +689,19 @@
     }
 
     .site-duck {
-      width: 28px;
+      position: fixed;
+      right: 16px;
+      bottom: 12px;
+      width: 68px;
       height: auto;
-      opacity: 0.32;
+      opacity: 0.26;
       pointer-events: auto;
-      flex-shrink: 0;
+      z-index: 10;
       transition: opacity 0.35s ease, filter 0.35s ease;
     }
     body.duck-peek .site-duck {
-      opacity: 0.65;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
+      opacity: 0.5555;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
     }
 
     @media (max-width: 920px) {
@@ -820,17 +814,13 @@
         -webkit-overflow-scrolling: touch;
       }
 
-      .site-footer {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        padding: 14px 14px 20px;
+      .footnote {
+        padding: 12px 14px 18px;
       }
       .site-duck {
-        position: static;
-        width: 44px;
-        opacity: 0.32;
+        width: 48px;
+        right: 10px;
+        bottom: 8px;
       }
     }
   </style>
@@ -914,10 +904,8 @@
     </main>
   </div>
 
-  <footer class="site-footer">
-    <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
-    <img class="site-duck" src="./duck.png" alt="" aria-hidden="true">
-  </footer>
+  <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
+  <img class="site-duck" src="./duck.png" alt="" aria-hidden="true">
 
   <script src="./champion-scaling-data.js"></script>
   <script src="./bot-duo-data.js"></script>
