@@ -20,6 +20,9 @@ const TRADITIONAL_ADC_SLUGS = [
   "varus", "vayne", "xayah", "yunara", "zeri"
 ];
 
+// Always include these supports in the main matrix columns even if outside top-N by games
+const REQUIRED_MATRIX_SUPPORT_SLUGS = ["brand"];
+
 const KEY_OVERRIDES = {
   MonkeyKing: "wukong"
 };
@@ -122,11 +125,22 @@ function selectAdcs(tierlist, champMap) {
   return selected.sort((a, b) => a.name.localeCompare(b.name));
 }
 
-function selectSupports(tierlist, champMap) {
-  return parseTierlist(tierlist, champMap)
+function selectMatrixSupports(allSupportRows) {
+  const byKey = new Map(allSupportRows.map((r) => [r.key, r]));
+  const top = [...allSupportRows]
     .sort((a, b) => b.games - a.games)
-    .slice(0, TOP_N)
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .slice(0, TOP_N);
+
+  const topIds = new Set(top.map((r) => r.id));
+  for (const slug of REQUIRED_MATRIX_SUPPORT_SLUGS) {
+    const req = byKey.get(slug);
+    if (req && !topIds.has(req.id)) {
+      top.push(req);
+      topIds.add(req.id);
+    }
+  }
+
+  return top.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 async function fetchSupportDuosFor(adc) {
@@ -155,8 +169,11 @@ async function main() {
 
   const baselineAvgWr = Math.round(Number(bottomList.avgWr) * 100) / 100;
   const adcs = selectAdcs(bottomList, champMap);
-  const supports = selectSupports(supportList, champMap);
-  console.log(`Selected ${adcs.length} ADCs x ${supports.length} Supports (baseline avgWr=${baselineAvgWr}%)`);
+  const allSupportRows = parseTierlist(supportList, champMap);
+  const matrixSupports = selectMatrixSupports(allSupportRows);
+  const matrixSupportKeys = new Set(matrixSupports.map((s) => s.key));
+
+  console.log(`Selected ${adcs.length} ADCs x ${matrixSupports.length} Matrix Supports (${allSupportRows.length} total searchable supports, baseline avgWr=${baselineAvgWr}%)`);
 
   const duoByAdcId = new Map();
   let idx = 0;
@@ -179,12 +196,16 @@ async function main() {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
+  // Include ALL supports that have at least one >= MIN_DUO_GAMES pairing with any ADC
   const duos = [];
+  const usedSupportIds = new Set(matrixSupports.map((s) => s.id));
+
   for (const adc of adcs) {
     const supMap = duoByAdcId.get(adc.id) || new Map();
-    for (const sup of supports) {
+    for (const sup of allSupportRows) {
       const duo = supMap.get(sup.id);
       if (!duo || duo.games < MIN_DUO_GAMES) continue;
+      usedSupportIds.add(sup.id);
       const expectedWr = adc.wr + sup.wr - baselineAvgWr;
       const delta = duo.wr - expectedWr;
       duos.push({
@@ -197,6 +218,10 @@ async function main() {
       });
     }
   }
+
+  const allSupports = allSupportRows
+    .filter((s) => usedSupportIds.has(s.id))
+    .sort((a, b) => a.name.localeCompare(b.name));
 
   const stripApiSlug = ({ id, key, name, games, wr, pr }) => ({ id, key, name, games, wr, pr });
 
@@ -213,13 +238,14 @@ async function main() {
       fetchedAt: new Date().toISOString()
     },
     adcs: adcs.map(stripApiSlug),
-    supports: supports.map(stripApiSlug),
+    supports: matrixSupports.map(stripApiSlug),
+    allSupports: allSupports.map(stripApiSlug),
     duos
   };
 
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(payload, null, 2));
   fs.writeFileSync(OUTPUT_JS_FILE, `window.__BOT_DUO_DATA__ = ${JSON.stringify(payload)};\n`);
-  console.log(`Done. Saved ${duos.length} bot-lane duos to ${OUTPUT_FILE} & ${OUTPUT_JS_FILE}`);
+  console.log(`Done. Saved ${duos.length} bot-lane duos across ${allSupports.length} supports (${matrixSupports.length} in matrix, brand included=${matrixSupportKeys.has("brand")}).`);
 }
 
 main().catch((err) => {
