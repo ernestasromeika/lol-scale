@@ -19,7 +19,7 @@
       "bottom",
       "support"
     ],
-    "fetchedAt": "2026-12-05T12:23:10.777Z",
+    "fetchedAt": "2026-12-05T12:39:38.632Z",
     "secondaryRoleThreshold": 0.3
   },
   "champions": {
@@ -2190,10 +2190,10 @@
       "name": "Wukong",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8666,
+        "jungle": 0.8668,
         "top": 0.1123,
         "support": 0.0097,
-        "middle": 0.0094,
+        "middle": 0.0091,
         "bottom": 0.0021
       },
       "roles": {
@@ -3245,22 +3245,21 @@
       "name": "Smolder",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.874,
-        "middle": 0.0803,
-        "top": 0.0442,
-        "support": 0.0014
+        "bottom": 0.8753,
+        "middle": 0.0804,
+        "top": 0.0444
       },
       "roles": {
         "bottom": {
-          "totalGames": 334608,
-          "overallWinRate": 53.17,
+          "totalGames": 327851,
+          "overallWinRate": 53.16,
           "wr": [
-            52.46,
-            47.23,
-            51.29,
-            54.9,
+            52.39,
+            47.17,
+            51.27,
+            54.93,
             57.02,
-            59.21
+            59.09
           ]
         }
       }
