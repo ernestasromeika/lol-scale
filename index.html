@@ -79,12 +79,18 @@
       color: var(--text);
       font-family: "Bricolage Grotesque", var(--font-sans);
       font-weight: 700;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: -0.035em;
       line-height: 1;
       white-space: nowrap;
     }
-    .brand svg { width: 30px; height: 26px; flex-shrink: 0; display: block; }
+    .brand svg {
+      width: 26px;
+      height: 22px;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 0 0.55px rgba(224, 180, 76, 0.55));
+    }
     .brand-word { transform: translateY(0.5px); }
     .brand-e { color: var(--gold); }
 
@@ -830,7 +836,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./" id="brand-link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 40 202 176" shape-rendering="geometricPrecision" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="26 40 202 176" aria-hidden="true">
         <path fill="#e0b44c" fill-rule="evenodd" d="M 150 42 C 178 42, 198 60, 198 84 C 210 86, 224 90, 226 98 C 228 107, 214 114, 194 115 C 202 138, 198 166, 182 186 C 166 206, 142 214, 114 214 C 66 214, 32 182, 28 138 C 27 131, 33 128, 42 131 C 58 136, 74 142, 86 142 C 100 142, 106 132, 106 116 C 106 72, 122 42, 150 42 Z M 164 69 A 11 11 0 1 0 164 91 A 11 11 0 1 0 164 69 Z"/>
       </svg>
       <span class="brand-word"><span class="brand-e">e</span>lfpol<span class="brand-e">e</span>s</span>
