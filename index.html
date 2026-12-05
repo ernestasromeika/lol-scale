@@ -636,14 +636,45 @@
       pointer-events: none;
     }
 
+    /* Mobile-only list/grid toggle (hidden on desktop) */
+    .mobile-duo-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-mode-btn {
+      display: none;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mobile-mode-btn:hover { background: var(--surface-hover); }
+
     /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg);
+      padding: 6px 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
     .footnote {
       color: var(--text-dim);
       font-size: 11px;
       text-align: center;
-      line-height: 1.4;
-      padding: 2px 0;
-      flex-shrink: 0;
+      line-height: 1.5;
     }
     .footnote a { color: #8aa0ae; text-decoration: none; }
     .footnote a:hover { color: var(--text-muted); }
@@ -661,37 +692,140 @@
     }
 
     .site-duck {
-      position: fixed;
-      right: 16px;
-      bottom: 12px;
-      width: 68px;
+      width: 28px;
       height: auto;
-      opacity: 0.26;
+      opacity: 0.32;
       pointer-events: auto;
-      z-index: 10;
+      flex-shrink: 0;
       transition: opacity 0.35s ease, filter 0.35s ease;
     }
     body.duck-peek .site-duck {
-      opacity: 0.5555;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
+      opacity: 0.65;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.25));
     }
 
     @media (max-width: 920px) {
-      .site-duck { width: 48px; right: 10px; bottom: 8px; }
       html, body { height: auto; }
-      body { min-height: 100vh; height: auto; overflow: auto; }
-      .topbar { padding: 8px 12px; height: auto; flex-wrap: wrap; }
+      body { min-height: 100vh; height: auto; overflow-x: hidden; overflow-y: auto; }
+
+      .topbar {
+        height: 52px;
+        padding: 0 12px;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 30;
+      }
+      .brand { font-size: 14px; gap: 7px; }
+      .nav-tab { padding: 5px 11px; font-size: 12.5px; }
       .meta-strip { display: none; }
-      .workspace { flex-direction: column; flex: none; }
+
+      .workspace {
+        flex-direction: column;
+        flex: 1 0 auto;
+        min-height: 0;
+      }
+
+      /* Scaling on mobile: Chart FIRST, natural full-page champion list below */
+      #view-scaling .main {
+        order: -1;
+        padding: 10px 12px 12px;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      #view-scaling .chart-wrap {
+        flex: none;
+        height: 270px;
+        min-height: 250px;
+        padding: 10px 8px 8px;
+      }
+      .stage-bar { min-height: 26px; gap: 6px; }
+      .legend { gap: 5px; }
+      .chip { font-size: 11.5px; padding: 3px 7px; }
+
       .sidebar {
         width: 100%;
         border-right: none;
-        border-bottom: 1px solid var(--border);
-        max-height: 40vh;
+        background: var(--bg);
+        max-height: none;
+        overflow: visible;
       }
-      .main { padding: 12px; }
-      .chart-wrap { flex: none; height: 46vh; min-height: 270px; }
-      .matrix-wrap { flex: none; height: 56vh; min-height: 320px; }
+      .sidebar-section {
+        padding: 10px 12px;
+        background: var(--surface);
+      }
+      .search-input {
+        font-size: 16px;
+        padding: 9px 11px;
+      }
+      .role-btn { height: 44px; }
+      .scroll-list {
+        overflow: visible;
+        max-height: none;
+        padding: 4px 0 12px;
+      }
+      .champ-row, .duo-row {
+        padding: 10px 14px;
+        min-height: 46px;
+      }
+
+      /* Bot Duos on mobile: default to clean full-width List, optional Grid toggle */
+      .mobile-mode-btn { display: inline-flex; align-items: center; }
+      #view-duos .main {
+        padding: 0;
+        gap: 0;
+      }
+      #view-duos .duo-hud {
+        padding: 10px 12px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      #view-duos .hud-inspect {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      #view-duos .hud-stats {
+        gap: 10px;
+        font-size: 12px;
+      }
+      #view-duos .hud-default {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      /* By default on mobile, show HUD + clean scrollable list (hide 31-col grid until toggled) */
+      #view-duos:not(.mobile-grid) .main {
+        order: -1;
+      }
+      #view-duos:not(.mobile-grid) .matrix-wrap {
+        display: none;
+      }
+      #view-duos.mobile-grid .scroll-list {
+        display: none;
+      }
+      #view-duos.mobile-grid .matrix-wrap {
+        display: block;
+        border: none;
+        border-radius: 0;
+        height: 68vh;
+        min-height: 360px;
+        padding: 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .site-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 14px 20px;
+      }
+      .site-duck {
+        position: static;
+        width: 44px;
+        opacity: 0.32;
+      }
     }
   </style>
 </head>
@@ -738,7 +872,6 @@
         <canvas id="chart"></canvas>
         <div class="empty-hint hidden" id="hint">Select champions on the left to compare win rate across game length.</div>
       </div>
-      <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
     </main>
   </div>
 
@@ -746,7 +879,10 @@
   <div class="workspace hidden" id="view-duos">
     <aside class="sidebar">
       <div class="sidebar-section">
-        <input class="search-input" id="duo-search" type="text" placeholder="Search any ADC or Support…" autocomplete="off">
+        <div class="mobile-duo-controls">
+          <input class="search-input" id="duo-search" type="text" placeholder="Search any ADC or Support…" autocomplete="off">
+          <button class="mobile-mode-btn" id="mobile-grid-toggle" type="button">Grid</button>
+        </div>
       </div>
 
       <div class="focus-banner hidden" id="focus-banner">
@@ -770,11 +906,13 @@
       <div class="matrix-wrap" id="matrix-wrap">
         <div class="matrix-grid" id="matrix-grid"></div>
       </div>
-      <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
     </main>
   </div>
 
-  <img class="site-duck" src="./duck.png" alt="" aria-hidden="true">
+  <footer class="site-footer">
+    <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
+    <img class="site-duck" src="./duck.png" alt="" aria-hidden="true">
+  </footer>
 
   <script src="./champion-scaling-data.js"></script>
   <script src="./bot-duo-data.js"></script>
@@ -1610,6 +1748,14 @@
       renderChampions();
       renderChart();
       setView(activeView);
+    }
+
+    const mobileGridToggleBtn = document.getElementById("mobile-grid-toggle");
+    if (mobileGridToggleBtn) {
+      mobileGridToggleBtn.addEventListener("click", () => {
+        const isGrid = viewDuosEl.classList.toggle("mobile-grid");
+        mobileGridToggleBtn.textContent = isGrid ? "List" : "Grid";
+      });
     }
 
     init();
