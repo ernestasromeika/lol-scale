@@ -206,14 +206,15 @@ async function main() {
       const duo = supMap.get(sup.id);
       if (!duo || duo.games < MIN_DUO_GAMES) continue;
       usedSupportIds.add(sup.id);
-      const expectedWr = adc.wr + sup.wr - baselineAvgWr;
-      const delta = duo.wr - expectedWr;
+      const wrRounded = Math.round(duo.wr * 100) / 100;
+      const expRounded = Math.round((adc.wr + sup.wr - baselineAvgWr) * 100) / 100;
+      const deltaRounded = Math.round((wrRounded - expRounded) * 100) / 100;
       duos.push({
         a: adc.key,
         s: sup.key,
-        wr: Math.round(duo.wr * 100) / 100,
-        exp: Math.round(expectedWr * 100) / 100,
-        d: Math.round(delta * 100) / 100,
+        wr: wrRounded,
+        exp: expRounded,
+        d: deltaRounded,
         n: Math.round(duo.games)
       });
     }

@@ -1446,7 +1446,7 @@
             </div>
             <div class="hud-legend-gem">
               ${GEM_SVG}
-              <span>Sleeper: underpicked pairing, +${SLEEPER_MIN_DELTA.toFixed(1)}% above expected</span>
+              <span>Sleeper pick: good synergy, low pickrate</span>
             </div>
           </div>`;
         return;
@@ -1454,10 +1454,13 @@
 
       const adc = adcMap.get(active.a);
       const sup = supMap.get(active.s);
-      const deltaStr = `${active.d >= 0 ? "+" : ""}${active.d.toFixed(2)}%`;
+      const wrDisp = Number(active.wr.toFixed(2));
+      const expDisp = Number(active.exp.toFixed(2));
+      const deltaDisp = Math.round((wrDisp - expDisp) * 100) / 100;
+      const deltaStr = `${deltaDisp >= 0 ? "+" : ""}${deltaDisp.toFixed(2)}%`;
       const lift = duoCoPickLift(active);
       const sleeperTag = isSleeperDuo(active)
-        ? `<span class="hud-badge" title="Picked at ${Math.round(lift * 100)}% of expected co-pick rate">${GEM_SVG} Sleeper</span>`
+        ? `<span class="hud-badge" title="Picked at ${Math.round(lift * 100)}% of expected co-pick rate">${GEM_SVG} Sleeper pick</span>`
         : "";
 
       duoHudEl.innerHTML = `
@@ -1471,8 +1474,8 @@
             ${sleeperTag}
           </div>
           <div class="hud-stats">
-            <span style="color:${deltaTextColor(active.d)};font-weight:600">${deltaStr}</span>
-            <span>${active.wr.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${active.exp.toFixed(1)}%)</span></span>
+            <span style="color:${deltaTextColor(deltaDisp)};font-weight:600">${deltaStr}</span>
+            <span>${wrDisp.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${expDisp.toFixed(2)}%)</span></span>
             <span style="color:var(--text-muted)">${active.n.toLocaleString()} games</span>
           </div>
         </div>`;
@@ -1520,6 +1523,7 @@
         const sup = supMap.get(d.s);
         const isPinned = pinnedDuo && pinnedDuo.a === d.a && pinnedDuo.s === d.s;
         const gem = isSleeperDuo(d) ? `${GEM_SVG} ` : "";
+        const dDisp = Math.round((Number(d.wr.toFixed(2)) - Number(d.exp.toFixed(2))) * 100) / 100;
         return `<li class="duo-row ${isPinned ? "active" : ""}" data-a="${d.a}" data-s="${d.s}">
           <div class="duo-icons">
             <img src="${champIconUrl(d.a)}" alt="${adc?.name || d.a}" loading="lazy">
@@ -1527,9 +1531,9 @@
           </div>
           <div class="duo-info">
             <div class="duo-names">${gem}${adc?.name || d.a} + ${sup?.name || d.s}</div>
-            <div class="duo-sub">${d.wr.toFixed(1)}% WR · ${formatGames(d.n)} games</div>
+            <div class="duo-sub">${d.wr.toFixed(2)}% WR · ${formatGames(d.n)} games</div>
           </div>
-          <span class="duo-delta" style="color:${deltaTextColor(d.d)}">${d.d >= 0 ? "+" : ""}${d.d.toFixed(2)}%</span>
+          <span class="duo-delta" style="color:${deltaTextColor(dDisp)}">${dDisp >= 0 ? "+" : ""}${dDisp.toFixed(2)}%</span>
         </li>`;
       }).join("");
 
