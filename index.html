@@ -11,6 +11,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://elfpoles.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KNFNGNLGGE"></script>
   <script>
@@ -71,15 +74,18 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       text-decoration: none;
       color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      letter-spacing: -0.02em;
+      font-family: "Plus Jakarta Sans", var(--font-sans);
+      font-weight: 700;
+      font-size: 16.5px;
+      letter-spacing: -0.035em;
+      line-height: 1;
       white-space: nowrap;
     }
-    .brand svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .brand svg { width: 24px; height: 24px; flex-shrink: 0; }
+    .brand span { transform: translateY(0.5px); }
 
     .nav-tabs {
       display: inline-flex;
@@ -832,9 +838,8 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./" id="brand-link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="14" fill="#151922" stroke="#2d3546" stroke-width="2"/>
-        <path d="M12 50 C16 40, 22 36, 31 30 C40 24, 48 20, 54 10" fill="none" stroke="#e0b44c" stroke-width="4.5" stroke-linecap="round"/>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true">
+        <path fill="#e0b44c" fill-rule="evenodd" d="M 152 44 C 178 44, 196 60, 198 84 L 228 92 C 228 106, 214 114, 194 114 C 198 134, 200 156, 188 180 C 174 204, 148 214, 114 214 C 66 214, 34 184, 28 134 C 44 134, 62 142, 80 144 C 98 146, 110 134, 110 116 C 110 98, 108 86, 112 72 C 118 54, 134 44, 152 44 Z M 164 70 A 10 10 0 1 0 164 90 A 10 10 0 1 0 164 70 Z"/>
       </svg>
       <span>elfpoles</span>
     </a>
