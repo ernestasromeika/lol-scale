@@ -676,7 +676,18 @@
     }
     .footnote a { color: #8aa0ae; text-decoration: none; }
     .footnote a:hover { color: var(--text-muted); }
-    .faint-tail { opacity: 0.38; filter: blur(0.45px); cursor: default; }
+    .faint-tail {
+      opacity: 0.38;
+      filter: blur(0.45px);
+      cursor: default;
+      transition: opacity 0.35s ease, filter 0.35s ease, text-shadow 0.35s ease, color 0.35s ease;
+    }
+    body.duck-peek .faint-tail {
+      opacity: 0.78;
+      filter: blur(0px);
+      color: var(--text);
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.28);
+    }
 
     .site-duck {
       position: fixed;
@@ -684,12 +695,15 @@
       bottom: 12px;
       width: 68px;
       height: auto;
-      opacity: 0.14;
-      pointer-events: none;
+      opacity: 0.26;
+      pointer-events: auto;
       z-index: 10;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.35s ease, filter 0.35s ease;
     }
-    body.duck-peek .site-duck { opacity: 0.5555; }
+    body.duck-peek .site-duck {
+      opacity: 0.5555;
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.22));
+    }
 
     @media (max-width: 920px) {
       .site-duck { width: 48px; right: 10px; bottom: 8px; }
@@ -1643,7 +1657,7 @@
 
     init();
 
-    document.querySelectorAll(".faint-tail").forEach((el) => {
+    document.querySelectorAll(".faint-tail, .site-duck").forEach((el) => {
       el.addEventListener("mouseenter", () => document.body.classList.add("duck-peek"));
       el.addEventListener("mouseleave", () => document.body.classList.remove("duck-peek"));
     });
