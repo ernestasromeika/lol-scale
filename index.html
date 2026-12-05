@@ -946,9 +946,10 @@
     let focusedChamp = null; // { side: "adc" | "sup", key: string } | null
     let hoveredDuo = null;
     let pinnedDuo = null;
-    let totalBotPool = 13000000;
-    const SLEEPER_MIN_DELTA = 2.0;
-    const SLEEPER_MAX_LIFT = 0.90;
+    let synergyPriorVar = 1.75; // Computed dynamically via Method of Moments in initDuoIndex
+    const SLEEPER_MIN_EB_DELTA = 1.0; // Empirical Bayes shrunken synergy >= +1.0% WR
+    const SLEEPER_MIN_Z = 1.96; // 95% two-sided / 97.5% one-sided statistical confidence
+    const SLEEPER_MAX_LIFT = 0.80; // Drafted <= 80% as often as independent pickrates predict
     const duoLookup = new Map();
     const adcMap = new Map();
     const supMap = new Map();
@@ -1053,17 +1054,40 @@
       return "#c8ccd6";
     }
 
+    // Exact population independence: sum(pr)=200% across 2 teams/match, so P(sup on same team) = sup.pr / 200
     function duoCoPickLift(duo) {
       if (!duo) return Infinity;
       const a = adcMap.get(duo.a);
       const s = supMap.get(duo.s);
-      if (!a || !s || !a.games || !s.games || !totalBotPool) return Infinity;
-      const expectedN = (a.games * s.games) / totalBotPool;
+      if (!a || !s || !a.games || !s.pr) return Infinity;
+      const expectedN = a.games * (s.pr / 200);
       return expectedN > 0 ? duo.n / expectedN : Infinity;
     }
 
+    function duoStandardErrorSq(duo) {
+      if (!duo || !duo.n) return Infinity;
+      const p = Math.min(0.99, Math.max(0.01, duo.exp / 100));
+      return ((p * (1 - p)) / duo.n) * 10000;
+    }
+
+    function duoEmpiricalBayesDelta(duo) {
+      const se2 = duoStandardErrorSq(duo);
+      if (!Number.isFinite(se2) || se2 <= 0) return 0;
+      return duo.d * (synergyPriorVar / (synergyPriorVar + se2));
+    }
+
+    function duoZScore(duo) {
+      const se2 = duoStandardErrorSq(duo);
+      return Number.isFinite(se2) && se2 > 0 ? duo.d / Math.sqrt(se2) : 0;
+    }
+
     function isSleeperDuo(duo) {
-      return Boolean(duo && duo.d >= SLEEPER_MIN_DELTA && duoCoPickLift(duo) <= SLEEPER_MAX_LIFT);
+      return Boolean(
+        duo &&
+        duoEmpiricalBayesDelta(duo) >= SLEEPER_MIN_EB_DELTA &&
+        duoZScore(duo) >= SLEEPER_MIN_Z &&
+        duoCoPickLift(duo) <= SLEEPER_MAX_LIFT
+      );
     }
 
     // Chart.js setup with 50% reference line & de-collided endpoint icons
@@ -1427,16 +1451,14 @@
       (duoPayload.allSupports || duoPayload.supports).forEach((s) => supMap.set(s.key, s));
       duoPayload.duos.forEach((d) => duoLookup.set(`${d.a}:${d.s}`, d));
 
-      const poolEstimates = duoPayload.duos
-        .filter((d) => matrixSupKeys.has(d.s))
-        .map((d) => {
-          const a = adcMap.get(d.a);
-          const s = supMap.get(d.s);
-          return a && s && a.games && s.games && d.n ? (a.games * s.games) / d.n : null;
-        })
-        .filter(Boolean)
-        .sort((a, b) => a - b);
-      totalBotPool = poolEstimates[Math.floor(poolEstimates.length * 0.5)] || 13000000;
+      // Method-of-moments prior synergy variance tau^2 = Var(d) - Mean(SE^2) across matrix pairs
+      const matDuos = duoPayload.duos.filter((d) => matrixSupKeys.has(d.s) && d.n > 0);
+      if (matDuos.length > 1) {
+        const meanD = matDuos.reduce((acc, d) => acc + d.d, 0) / matDuos.length;
+        const varD = matDuos.reduce((acc, d) => acc + (d.d - meanD) ** 2, 0) / (matDuos.length - 1);
+        const meanSe2 = matDuos.reduce((acc, d) => acc + duoStandardErrorSq(d), 0) / matDuos.length;
+        synergyPriorVar = Math.max(0.25, varD - meanSe2);
+      }
     }
 
     function renderDuoHud() {
