@@ -676,9 +676,23 @@
     }
     .footnote a { color: #8aa0ae; text-decoration: none; }
     .footnote a:hover { color: var(--text-muted); }
-    .faint-tail { opacity: 0.38; filter: blur(0.45px); }
+    .faint-tail { opacity: 0.38; filter: blur(0.45px); cursor: default; }
+
+    .site-duck {
+      position: fixed;
+      right: 16px;
+      bottom: 12px;
+      width: 68px;
+      height: auto;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    body.duck-peek .site-duck { opacity: 0.5555; }
 
     @media (max-width: 920px) {
+      .site-duck { width: 48px; right: 10px; bottom: 8px; }
       html, body { height: auto; }
       body { min-height: 100vh; height: auto; overflow: auto; }
       .topbar { padding: 8px 12px; height: auto; flex-wrap: wrap; }
@@ -782,6 +796,8 @@
       <p class="footnote">Independent project, not affiliated with Riot Games or LoLalytics. &middot; Also not affiliated with <a href="https://vgen.co/elfpoles" target="_blank" rel="noopener noreferrer">Elfpoles</a>, the game developer &amp; graphics designer. <span class="faint-tail">ily</span></p>
     </main>
   </div>
+
+  <img class="site-duck" src="./duck.png" alt="" aria-hidden="true">
 
   <script src="./champion-scaling-data.js"></script>
   <script src="./bot-duo-data.js"></script>
@@ -1626,6 +1642,11 @@
     }
 
     init();
+
+    document.querySelectorAll(".faint-tail").forEach((el) => {
+      el.addEventListener("mouseenter", () => document.body.classList.add("duck-peek"));
+      el.addEventListener("mouseleave", () => document.body.classList.remove("duck-peek"));
+    });
   </script>
 </body>
 </html>
