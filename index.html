@@ -469,54 +469,52 @@
     /* Duo HUD bar above matrix */
     .duo-hud {
       min-height: 36px;
-      display: flex;
+      display: grid;
+      grid-template-columns: minmax(auto, 1fr) auto minmax(auto, 1fr);
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       padding: 0 2px;
-      flex-wrap: wrap;
-    }
-    .hud-default {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 12px;
-      flex-wrap: wrap;
     }
     .hud-scale {
+      justify-self: start;
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 12px;
       color: var(--text-muted);
+      white-space: nowrap;
     }
     .scale-bar {
-      width: 132px;
+      width: 120px;
       height: 8px;
       border-radius: 999px;
       background: linear-gradient(90deg, #771438 0%, #b92f50 22%, #e58a4e 42%, #f2d85b 50%, #8fd3ff 58%, #42b5f5 74%, #2368b5 88%, #082a5c 100%);
       border: 1px solid var(--border-strong);
     }
     .hud-legend-gem {
+      justify-self: end;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       font-size: 12px;
       color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .hud-center {
+      justify-self: center;
+      min-width: 0;
     }
     .hud-inspect {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      gap: 12px;
+      justify-content: center;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .hud-pair {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
     .hud-pair-title {
@@ -528,11 +526,11 @@
     .hud-stats {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 12.5px;
-      flex-wrap: wrap;
+      white-space: nowrap;
     }
     .hud-badge {
       display: inline-flex;
@@ -542,6 +540,12 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--gold);
+      white-space: nowrap;
+    }
+    @media (max-width: 1280px) {
+      .duo-hud.has-selection .hud-legend-gem { display: none; }
+      .duo-hud.has-selection { grid-template-columns: auto 1fr; }
+      .duo-hud.has-selection .hud-center { justify-self: center; }
     }
 
     /* Matrix container */
@@ -803,23 +807,31 @@
         gap: 0;
       }
       #view-duos .duo-hud {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
         padding: 10px 12px;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
       }
+      #view-duos .hud-center {
+        width: 100%;
+        justify-self: stretch;
+      }
       #view-duos .hud-inspect {
         flex-direction: column;
         align-items: flex-start;
+        justify-content: flex-start;
         gap: 6px;
       }
       #view-duos .hud-stats {
         gap: 10px;
         font-size: 12px;
+        flex-wrap: wrap;
       }
-      #view-duos .hud-default {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+      #view-duos .duo-hud.has-selection .hud-legend-gem {
+        display: none;
       }
       /* By default on mobile, show HUD + clean scrollable list (hide 31-col grid until toggled) */
       #view-duos:not(.mobile-grid) .main {
@@ -1505,49 +1517,53 @@
 
     function renderDuoHud() {
       const active = hoveredDuo || pinnedDuo;
-      if (!active) {
-        duoHudEl.innerHTML = `
-          <div class="hud-default">
-            <div class="hud-scale">
-              <span class="num">-5%</span>
-              <span class="scale-bar"></span>
-              <span class="num">+5%</span>
+      duoHudEl.classList.toggle("has-selection", Boolean(active));
+
+      const scaleHtml = `
+        <div class="hud-scale">
+          <span class="num">-5%</span>
+          <span class="scale-bar"></span>
+          <span class="num">+5%</span>
+        </div>`;
+
+      const legendHtml = `
+        <div class="hud-legend-gem">
+          ${GEM_SVG}
+          <span>Sleeper pick: good synergy, low pickrate</span>
+        </div>`;
+
+      let centerHtml = "";
+      if (active) {
+        const adc = adcMap.get(active.a);
+        const sup = supMap.get(active.s);
+        const wrDisp = Number(active.wr.toFixed(2));
+        const expDisp = Number(active.exp.toFixed(2));
+        const deltaDisp = Math.round((wrDisp - expDisp) * 100) / 100;
+        const deltaStr = `${deltaDisp >= 0 ? "+" : ""}${deltaDisp.toFixed(2)}%`;
+        const lift = duoCoPickLift(active);
+        const sleeperTag = isSleeperDuo(active)
+          ? `<span class="hud-badge" title="Picked at ${Math.round(lift * 100)}% of expected co-pick rate">${GEM_SVG} Sleeper pick</span>`
+          : "";
+
+        centerHtml = `
+          <div class="hud-inspect">
+            <div class="hud-pair">
+              <div class="duo-icons">
+                <img src="${champIconUrl(active.a)}" alt="${adc?.name || active.a}">
+                <img src="${champIconUrl(active.s)}" alt="${sup?.name || active.s}">
+              </div>
+              <span class="hud-pair-title">${adc?.name || active.a} + ${sup?.name || active.s}</span>
+              ${sleeperTag}
             </div>
-            <div class="hud-legend-gem">
-              ${GEM_SVG}
-              <span>Sleeper pick: good synergy, low pickrate</span>
+            <div class="hud-stats">
+              <span style="color:${deltaTextColor(deltaDisp)};font-weight:600">${deltaStr}</span>
+              <span>${wrDisp.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${expDisp.toFixed(2)}%)</span></span>
+              <span style="color:var(--text-muted)">${active.n.toLocaleString()} games</span>
             </div>
           </div>`;
-        return;
       }
 
-      const adc = adcMap.get(active.a);
-      const sup = supMap.get(active.s);
-      const wrDisp = Number(active.wr.toFixed(2));
-      const expDisp = Number(active.exp.toFixed(2));
-      const deltaDisp = Math.round((wrDisp - expDisp) * 100) / 100;
-      const deltaStr = `${deltaDisp >= 0 ? "+" : ""}${deltaDisp.toFixed(2)}%`;
-      const lift = duoCoPickLift(active);
-      const sleeperTag = isSleeperDuo(active)
-        ? `<span class="hud-badge" title="Picked at ${Math.round(lift * 100)}% of expected co-pick rate">${GEM_SVG} Sleeper pick</span>`
-        : "";
-
-      duoHudEl.innerHTML = `
-        <div class="hud-inspect">
-          <div class="hud-pair">
-            <div class="duo-icons">
-              <img src="${champIconUrl(active.a)}" alt="${adc?.name || active.a}">
-              <img src="${champIconUrl(active.s)}" alt="${sup?.name || active.s}">
-            </div>
-            <span class="hud-pair-title">${adc?.name || active.a} + ${sup?.name || active.s}</span>
-            ${sleeperTag}
-          </div>
-          <div class="hud-stats">
-            <span style="color:${deltaTextColor(deltaDisp)};font-weight:600">${deltaStr}</span>
-            <span>${wrDisp.toFixed(2)}% WR <span style="color:var(--text-dim)">(exp ${expDisp.toFixed(2)}%)</span></span>
-            <span style="color:var(--text-muted)">${active.n.toLocaleString()} games</span>
-          </div>
-        </div>`;
+      duoHudEl.innerHTML = `${scaleHtml}<div class="hud-center">${centerHtml}</div>${legendHtml}`;
     }
 
     function renderDuoSidebar() {
