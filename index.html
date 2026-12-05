@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Elfpoles — LoL Scaling & Bot-Lane Synergies</title>
-  <meta name="description" content="League of Legends champion scaling by role and bot-lane ADC + Support duo synergies. Spot late-game curves and unusual high-delta pairings.">
+  <meta name="description" content="League of Legends champion scaling by role and bot-lane ADC + Support duo synergies. Spot late-game curves and sleeper bot-lane pairings.">
   <link rel="canonical" href="https://elfpoles.com/">
   <meta property="og:title" content="Elfpoles — LoL Scaling & Bot-Lane Synergies">
-  <meta property="og:description" content="Compare League of Legends champion win rate vs game length and uncover unusual bot-lane synergies.">
+  <meta property="og:description" content="Compare League of Legends champion win rate vs game length and uncover sleeper bot-lane synergies.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://elfpoles.com/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
@@ -633,7 +633,7 @@
       opacity: 1 !important;
       box-shadow: 0 0 0 1.5px #ffffff, 0 0 8px rgba(0, 0, 0, 0.65);
     }
-    .m-cell.unusual::after {
+    .m-cell.sleeper::after {
       content: "";
       width: 6px;
       height: 6px;
@@ -941,8 +941,9 @@
     let focusedChamp = null; // { side: "adc" | "sup", key: string } | null
     let hoveredDuo = null;
     let pinnedDuo = null;
-    let unusualMaxGames = 2600;
-    const UNUSUAL_MIN_DELTA = 2.0;
+    let totalBotPool = 13000000;
+    const SLEEPER_MIN_DELTA = 2.0;
+    const SLEEPER_MAX_LIFT = 0.90;
     const duoLookup = new Map();
     const adcMap = new Map();
     const supMap = new Map();
@@ -1047,8 +1048,17 @@
       return "#c8ccd6";
     }
 
-    function isUnusualDuo(duo) {
-      return duo && duo.n <= unusualMaxGames && duo.d >= UNUSUAL_MIN_DELTA;
+    function duoCoPickLift(duo) {
+      if (!duo) return Infinity;
+      const a = adcMap.get(duo.a);
+      const s = supMap.get(duo.s);
+      if (!a || !s || !a.games || !s.games || !totalBotPool) return Infinity;
+      const expectedN = (a.games * s.games) / totalBotPool;
+      return expectedN > 0 ? duo.n / expectedN : Infinity;
+    }
+
+    function isSleeperDuo(duo) {
+      return Boolean(duo && duo.d >= SLEEPER_MIN_DELTA && duoCoPickLift(duo) <= SLEEPER_MAX_LIFT);
     }
 
     // Chart.js setup with 50% reference line & de-collided endpoint icons
@@ -1412,11 +1422,16 @@
       (duoPayload.allSupports || duoPayload.supports).forEach((s) => supMap.set(s.key, s));
       duoPayload.duos.forEach((d) => duoLookup.set(`${d.a}:${d.s}`, d));
 
-      const matrixN = duoPayload.duos
+      const poolEstimates = duoPayload.duos
         .filter((d) => matrixSupKeys.has(d.s))
-        .map((d) => d.n)
+        .map((d) => {
+          const a = adcMap.get(d.a);
+          const s = supMap.get(d.s);
+          return a && s && a.games && s.games && d.n ? (a.games * s.games) / d.n : null;
+        })
+        .filter(Boolean)
         .sort((a, b) => a - b);
-      unusualMaxGames = matrixN[Math.floor(matrixN.length * 0.25)] || 2500;
+      totalBotPool = poolEstimates[Math.floor(poolEstimates.length * 0.5)] || 13000000;
     }
 
     function renderDuoHud() {
@@ -1431,7 +1446,7 @@
             </div>
             <div class="hud-legend-gem">
               ${GEM_SVG}
-              <span>Unusual: under ${formatGames(unusualMaxGames)} games &amp; +${UNUSUAL_MIN_DELTA.toFixed(1)}% above expected</span>
+              <span>Sleeper: underpicked pairing, +${SLEEPER_MIN_DELTA.toFixed(1)}% above expected</span>
             </div>
           </div>`;
         return;
@@ -1440,7 +1455,10 @@
       const adc = adcMap.get(active.a);
       const sup = supMap.get(active.s);
       const deltaStr = `${active.d >= 0 ? "+" : ""}${active.d.toFixed(2)}%`;
-      const unusualTag = isUnusualDuo(active) ? `<span class="hud-badge">${GEM_SVG} Unusual</span>` : "";
+      const lift = duoCoPickLift(active);
+      const sleeperTag = isSleeperDuo(active)
+        ? `<span class="hud-badge" title="Picked at ${Math.round(lift * 100)}% of expected co-pick rate">${GEM_SVG} Sleeper</span>`
+        : "";
 
       duoHudEl.innerHTML = `
         <div class="hud-inspect">
@@ -1450,7 +1468,7 @@
               <img src="${champIconUrl(active.s)}" alt="${sup?.name || active.s}">
             </div>
             <span class="hud-pair-title">${adc?.name || active.a} + ${sup?.name || active.s}</span>
-            ${unusualTag}
+            ${sleeperTag}
           </div>
           <div class="hud-stats">
             <span style="color:${deltaTextColor(active.d)};font-weight:600">${deltaStr}</span>
@@ -1501,7 +1519,7 @@
         const adc = adcMap.get(d.a);
         const sup = supMap.get(d.s);
         const isPinned = pinnedDuo && pinnedDuo.a === d.a && pinnedDuo.s === d.s;
-        const gem = isUnusualDuo(d) ? `${GEM_SVG} ` : "";
+        const gem = isSleeperDuo(d) ? `${GEM_SVG} ` : "";
         return `<li class="duo-row ${isPinned ? "active" : ""}" data-a="${d.a}" data-s="${d.s}">
           <div class="duo-icons">
             <img src="${champIconUrl(d.a)}" alt="${adc?.name || d.a}" loading="lazy">
@@ -1579,7 +1597,7 @@
           if (!d) {
             cell.className = "m-cell empty";
           } else {
-            cell.className = `m-cell${isUnusualDuo(d) ? " unusual" : ""}`;
+            cell.className = `m-cell${isSleeperDuo(d) ? " sleeper" : ""}`;
             cell.style.background = deltaToBg(d.d);
             cell.addEventListener("mouseenter", () => {
               hoveredDuo = d;
