@@ -19,7 +19,7 @@
       "bottom",
       "support"
     ],
-    "fetchedAt": "2026-12-28T11:37:46.785Z",
+    "fetchedAt": "2026-12-29T11:05:04.567Z",
     "secondaryRoleThreshold": 0.3
   },
   "champions": {
@@ -27,23 +27,23 @@
       "name": "Aatrox",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8388,
-        "jungle": 0.1322,
+        "top": 0.838,
+        "jungle": 0.133,
         "middle": 0.0195,
-        "support": 0.0077,
+        "support": 0.0078,
         "bottom": 0.0018
       },
       "roles": {
         "top": {
-          "totalGames": 373490,
-          "overallWinRate": 51.44,
+          "totalGames": 370635,
+          "overallWinRate": 51.42,
           "wr": [
-            54.15,
-            52.07,
+            54.01,
+            52.04,
             51.24,
-            50.76,
-            50.4,
-            50.35
+            50.71,
+            50.51,
+            50.28
           ]
         }
       }
@@ -52,22 +52,22 @@
       "name": "Ahri",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.9563,
-        "top": 0.0261,
-        "support": 0.0097,
+        "middle": 0.9561,
+        "top": 0.0262,
+        "support": 0.0098,
         "bottom": 0.0079
       },
       "roles": {
         "middle": {
-          "totalGames": 624641,
-          "overallWinRate": 53.01,
+          "totalGames": 620414,
+          "overallWinRate": 52.99,
           "wr": [
-            50.59,
-            52.98,
-            53.7,
-            53.23,
+            50.52,
+            53.02,
+            53.64,
+            53.22,
             52.64,
-            52.1
+            51.92
           ]
         }
       }
@@ -76,35 +76,35 @@
       "name": "Akali",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6781,
-        "top": 0.3173,
+        "middle": 0.6783,
+        "top": 0.3171,
         "bottom": 0.0023,
-        "support": 0.002,
+        "support": 0.0021,
         "jungle": 0.0002
       },
       "roles": {
         "middle": {
-          "totalGames": 393947,
-          "overallWinRate": 51.05,
+          "totalGames": 389574,
+          "overallWinRate": 51.04,
           "wr": [
-            55.6,
-            50.97,
-            50.75,
-            50.61,
-            49.75,
-            50.07
+            55.72,
+            50.96,
+            50.72,
+            50.62,
+            49.66,
+            50.24
           ]
         },
         "top": {
-          "totalGames": 184355,
-          "overallWinRate": 51.17,
+          "totalGames": 182133,
+          "overallWinRate": 51.21,
           "wr": [
-            55.81,
-            51.69,
-            50.92,
-            50.64,
-            49.43,
-            49.36
+            55.85,
+            51.74,
+            51,
+            50.68,
+            49.46,
+            49.16
           ]
         }
       }
@@ -113,23 +113,23 @@
       "name": "Akshan",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8542,
-        "top": 0.0763,
-        "bottom": 0.0541,
-        "support": 0.0122,
+        "middle": 0.8536,
+        "top": 0.0764,
+        "bottom": 0.0545,
+        "support": 0.0123,
         "jungle": 0.0031
       },
       "roles": {
         "middle": {
-          "totalGames": 176180,
-          "overallWinRate": 51.77,
+          "totalGames": 177226,
+          "overallWinRate": 51.79,
           "wr": [
-            55.58,
-            50.84,
-            50.78,
-            51.76,
-            52.79,
-            53.21
+            55.6,
+            50.92,
+            50.76,
+            51.83,
+            52.77,
+            53.12
           ]
         }
       }
@@ -138,7 +138,7 @@
       "name": "Alistar",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9858,
+        "support": 0.9857,
         "top": 0.009,
         "middle": 0.0042,
         "bottom": 0.0006,
@@ -146,15 +146,15 @@
       },
       "roles": {
         "support": {
-          "totalGames": 396045,
+          "totalGames": 393089,
           "overallWinRate": 52.67,
           "wr": [
-            50.48,
-            52.85,
+            50.49,
+            52.84,
+            52.79,
+            53.24,
             52.76,
-            53.29,
-            52.68,
-            53.23
+            53.21
           ]
         }
       }
@@ -163,23 +163,23 @@
       "name": "Ambessa",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8,
-        "jungle": 0.1451,
-        "middle": 0.0503,
-        "bottom": 0.0024,
+        "top": 0.7998,
+        "jungle": 0.1449,
+        "middle": 0.0506,
+        "bottom": 0.0025,
         "support": 0.0022
       },
       "roles": {
         "top": {
-          "totalGames": 231004,
-          "overallWinRate": 49.66,
+          "totalGames": 228700,
+          "overallWinRate": 49.67,
           "wr": [
-            50.22,
-            48.39,
-            49.25,
             50.12,
-            50.81,
-            50.41
+            48.43,
+            49.29,
+            50.11,
+            50.92,
+            50.1
           ]
         }
       }
@@ -188,23 +188,22 @@
       "name": "Amumu",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7205,
-        "support": 0.2725,
+        "jungle": 0.7195,
+        "support": 0.2741,
         "top": 0.0051,
-        "middle": 0.0014,
-        "bottom": 0.0005
+        "middle": 0.0014
       },
       "roles": {
         "jungle": {
-          "totalGames": 109969,
-          "overallWinRate": 52.73,
+          "totalGames": 109808,
+          "overallWinRate": 52.71,
           "wr": [
-            50.47,
-            51.98,
-            52.41,
-            53.16,
-            54.15,
-            53.93
+            50.35,
+            52.12,
+            52.44,
+            53.04,
+            54.11,
+            53.82
           ]
         }
       }
@@ -213,22 +212,22 @@
       "name": "Anivia",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6218,
-        "top": 0.2075,
-        "support": 0.1406,
-        "bottom": 0.0301
+        "middle": 0.6216,
+        "top": 0.208,
+        "support": 0.1401,
+        "bottom": 0.0303
       },
       "roles": {
         "middle": {
-          "totalGames": 121390,
-          "overallWinRate": 52.2,
+          "totalGames": 120832,
+          "overallWinRate": 52.19,
           "wr": [
-            52.9,
-            54.3,
-            52.62,
-            51.5,
-            50.19,
-            49.34
+            53.1,
+            54.12,
+            52.64,
+            51.45,
+            50.24,
+            49.39
           ]
         }
       }
@@ -237,22 +236,22 @@
       "name": "Annie",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8398,
-        "support": 0.0962,
-        "top": 0.0468,
+        "middle": 0.8395,
+        "support": 0.0961,
+        "top": 0.0472,
         "bottom": 0.0172
       },
       "roles": {
         "middle": {
-          "totalGames": 175747,
-          "overallWinRate": 54.04,
+          "totalGames": 174051,
+          "overallWinRate": 54.01,
           "wr": [
-            45.43,
-            51.06,
-            54.73,
-            56.26,
-            56.54,
-            54.46
+            45.35,
+            51,
+            54.66,
+            56.28,
+            56.37,
+            54.83
           ]
         }
       }
@@ -261,22 +260,22 @@
       "name": "Aphelios",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9863,
-        "middle": 0.0065,
+        "bottom": 0.9862,
+        "middle": 0.0066,
         "top": 0.0065,
         "support": 0.0006
       },
       "roles": {
         "bottom": {
-          "totalGames": 327036,
-          "overallWinRate": 51.36,
+          "totalGames": 323025,
+          "overallWinRate": 51.34,
           "wr": [
-            47.26,
-            48.6,
-            50.87,
-            53.51,
-            54.93,
-            54.92
+            47.07,
+            48.62,
+            50.88,
+            53.5,
+            54.9,
+            54.68
           ]
         }
       }
@@ -285,22 +284,22 @@
       "name": "Ashe",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.8556,
-        "support": 0.1211,
+        "bottom": 0.8558,
+        "support": 0.1209,
         "top": 0.0117,
         "middle": 0.0116
       },
       "roles": {
         "bottom": {
-          "totalGames": 318246,
-          "overallWinRate": 51.78,
+          "totalGames": 315013,
+          "overallWinRate": 51.79,
           "wr": [
-            47.73,
-            51.6,
-            52.1,
-            52.44,
-            52.36,
-            52.63
+            47.75,
+            51.57,
+            52.15,
+            52.38,
+            52.35,
+            52.75
           ]
         }
       }
@@ -309,23 +308,23 @@
       "name": "Aurelion Sol",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6283,
-        "bottom": 0.259,
-        "top": 0.0607,
-        "jungle": 0.0311,
-        "support": 0.0209
+        "middle": 0.6278,
+        "bottom": 0.2589,
+        "top": 0.0614,
+        "jungle": 0.031,
+        "support": 0.021
       },
       "roles": {
         "middle": {
-          "totalGames": 102035,
-          "overallWinRate": 53.02,
+          "totalGames": 101557,
+          "overallWinRate": 52.94,
           "wr": [
-            44.5,
-            44.21,
-            52.21,
-            57.05,
-            59.48,
-            59.2
+            44.67,
+            44.07,
+            52.09,
+            56.94,
+            59.37,
+            59.28
           ]
         }
       }
@@ -334,23 +333,23 @@
       "name": "Aurora",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.7705,
-        "top": 0.1968,
-        "bottom": 0.0247,
-        "support": 0.0074,
+        "middle": 0.7707,
+        "top": 0.1964,
+        "bottom": 0.0249,
+        "support": 0.0075,
         "jungle": 0.0006
       },
       "roles": {
         "middle": {
-          "totalGames": 152197,
-          "overallWinRate": 52.4,
+          "totalGames": 151489,
+          "overallWinRate": 52.42,
           "wr": [
-            52.94,
-            51.99,
-            52.29,
-            52.33,
-            52.4,
-            54.35
+            52.85,
+            52.15,
+            52.21,
+            52.43,
+            52.48,
+            54.15
           ]
         }
       }
@@ -359,22 +358,22 @@
       "name": "Azir",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.874,
-        "top": 0.0973,
-        "bottom": 0.0245,
-        "support": 0.0042
+        "middle": 0.8731,
+        "top": 0.098,
+        "bottom": 0.0248,
+        "support": 0.0041
       },
       "roles": {
         "middle": {
-          "totalGames": 131192,
-          "overallWinRate": 49.65,
+          "totalGames": 129433,
+          "overallWinRate": 49.62,
           "wr": [
-            42.53,
-            47.08,
-            49.99,
-            51.12,
-            52.82,
-            53.93
+            42.54,
+            47.26,
+            49.92,
+            51.08,
+            52.65,
+            53.77
           ]
         }
       }
@@ -384,20 +383,20 @@
       "primaryRole": "support",
       "roleShares": {
         "support": 0.9972,
-        "top": 0.0017,
-        "middle": 0.0012
+        "top": 0.0016,
+        "middle": 0.0011
       },
       "roles": {
         "support": {
-          "totalGames": 256624,
-          "overallWinRate": 51,
+          "totalGames": 255291,
+          "overallWinRate": 50.99,
           "wr": [
-            51.53,
-            51.77,
-            51.39,
-            50.91,
-            49.57,
-            48.52
+            51.49,
+            51.72,
+            51.34,
+            50.95,
+            49.6,
+            48.54
           ]
         }
       }
@@ -406,22 +405,22 @@
       "name": "Bel'Veth",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9841,
+        "jungle": 0.9842,
         "middle": 0.0072,
-        "top": 0.0062,
-        "support": 0.0024
+        "top": 0.0061,
+        "support": 0.0025
       },
       "roles": {
         "jungle": {
-          "totalGames": 172724,
-          "overallWinRate": 53.36,
+          "totalGames": 172178,
+          "overallWinRate": 53.38,
           "wr": [
-            38.13,
-            50.33,
-            53.29,
-            58.59,
-            60.74,
-            61.17
+            38.19,
+            50.42,
+            53.28,
+            58.55,
+            60.67,
+            61.26
           ]
         }
       }
@@ -430,23 +429,23 @@
       "name": "Blitzcrank",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9931,
+        "support": 0.993,
         "middle": 0.0027,
-        "top": 0.0026,
+        "top": 0.0027,
         "jungle": 0.0009,
         "bottom": 0.0008
       },
       "roles": {
         "support": {
-          "totalGames": 452349,
+          "totalGames": 449045,
           "overallWinRate": 52.81,
           "wr": [
-            53.82,
-            52.83,
-            52.82,
-            52.73,
-            52.77,
-            51.3
+            53.89,
+            52.84,
+            52.8,
+            52.72,
+            52.79,
+            51.23
           ]
         }
       }
@@ -455,23 +454,23 @@
       "name": "Brand",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5763,
+        "support": 0.5765,
         "middle": 0.1567,
-        "bottom": 0.133,
-        "top": 0.0709,
-        "jungle": 0.0631
+        "bottom": 0.1333,
+        "top": 0.0707,
+        "jungle": 0.0629
       },
       "roles": {
         "support": {
-          "totalGames": 117642,
-          "overallWinRate": 51.35,
+          "totalGames": 117064,
+          "overallWinRate": 51.36,
           "wr": [
-            49.35,
-            53.73,
-            52.3,
-            50.62,
-            50.22,
-            50.44
+            49.23,
+            53.75,
+            52.25,
+            50.72,
+            50.19,
+            50.51
           ]
         }
       }
@@ -485,14 +484,14 @@
       },
       "roles": {
         "support": {
-          "totalGames": 288274,
+          "totalGames": 286572,
           "overallWinRate": 53.48,
           "wr": [
-            48.88,
-            51.22,
-            53.49,
-            55.51,
-            55.71,
+            48.84,
+            51.23,
+            53.53,
+            55.49,
+            55.63,
             55.19
           ]
         }
@@ -502,22 +501,22 @@
       "name": "Briar",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8881,
-        "top": 0.0525,
-        "middle": 0.0415,
+        "jungle": 0.8887,
+        "top": 0.0521,
+        "middle": 0.0414,
         "support": 0.0123,
         "bottom": 0.0055
       },
       "roles": {
         "jungle": {
-          "totalGames": 215203,
-          "overallWinRate": 52.92,
+          "totalGames": 212462,
+          "overallWinRate": 52.87,
           "wr": [
-            55.14,
-            52.29,
+            54.89,
+            52.23,
             52.87,
-            52.79,
-            52.54,
+            52.73,
+            52.48,
             52.65
           ]
         }
@@ -528,21 +527,21 @@
       "primaryRole": "bottom",
       "roleShares": {
         "bottom": 0.9845,
-        "middle": 0.0068,
+        "middle": 0.0067,
         "top": 0.0059,
         "support": 0.0029
       },
       "roles": {
         "bottom": {
-          "totalGames": 656785,
-          "overallWinRate": 50.43,
+          "totalGames": 652043,
+          "overallWinRate": 50.45,
           "wr": [
-            48.45,
+            48.55,
             51.05,
             49.91,
-            50.39,
-            50.96,
-            53.82
+            50.44,
+            50.98,
+            53.68
           ]
         }
       }
@@ -551,23 +550,23 @@
       "name": "Camille",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7516,
-        "support": 0.2112,
-        "jungle": 0.0202,
-        "middle": 0.0152,
-        "bottom": 0.0017
+        "top": 0.7515,
+        "support": 0.2111,
+        "jungle": 0.0203,
+        "middle": 0.0154,
+        "bottom": 0.0018
       },
       "roles": {
         "top": {
-          "totalGames": 272693,
-          "overallWinRate": 52.27,
+          "totalGames": 270379,
+          "overallWinRate": 52.3,
           "wr": [
-            51.75,
-            52.66,
-            52.69,
-            51.88,
+            51.68,
+            52.76,
+            52.74,
+            51.86,
             51.89,
-            52.49
+            52.57
           ]
         }
       }
@@ -576,23 +575,23 @@
       "name": "Cassiopeia",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6364,
-        "top": 0.2133,
-        "bottom": 0.141,
+        "middle": 0.6355,
+        "top": 0.2138,
+        "bottom": 0.1415,
         "support": 0.0084,
-        "jungle": 0.0008
+        "jungle": 0.0009
       },
       "roles": {
         "middle": {
-          "totalGames": 70465,
-          "overallWinRate": 49.52,
+          "totalGames": 69842,
+          "overallWinRate": 49.54,
           "wr": [
-            44.71,
-            46.46,
-            50.22,
-            51.48,
-            51.37,
-            50.16
+            44.42,
+            46.69,
+            50.23,
+            51.53,
+            51.25,
+            50.35
           ]
         }
       }
@@ -601,35 +600,35 @@
       "name": "Cho'Gath",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.5698,
-        "top": 0.3412,
-        "middle": 0.0602,
+        "jungle": 0.5682,
+        "top": 0.3422,
+        "middle": 0.0606,
         "support": 0.0187,
-        "bottom": 0.0101
+        "bottom": 0.0102
       },
       "roles": {
         "jungle": {
-          "totalGames": 264391,
-          "overallWinRate": 53.41,
+          "totalGames": 261161,
+          "overallWinRate": 53.39,
           "wr": [
-            50.01,
-            49.91,
-            52.57,
-            55.24,
-            56.17,
-            57.14
+            49.93,
+            49.95,
+            52.46,
+            55.25,
+            56.24,
+            57.11
           ]
         },
         "top": {
-          "totalGames": 158322,
-          "overallWinRate": 52.32,
+          "totalGames": 157268,
+          "overallWinRate": 52.31,
           "wr": [
-            49.62,
-            49.04,
-            51.78,
-            53.95,
-            54.31,
-            55.22
+            49.73,
+            48.98,
+            51.7,
+            54.11,
+            54.13,
+            55
           ]
         }
       }
@@ -638,23 +637,23 @@
       "name": "Corki",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9047,
-        "middle": 0.0556,
-        "top": 0.0368,
+        "bottom": 0.9066,
+        "middle": 0.0546,
+        "top": 0.0357,
         "jungle": 0.002,
         "support": 0.001
       },
       "roles": {
         "bottom": {
-          "totalGames": 409070,
-          "overallWinRate": 51.7,
+          "totalGames": 411112,
+          "overallWinRate": 51.72,
           "wr": [
-            53.56,
-            53.44,
-            51.22,
-            50.66,
-            51.28,
-            51.65
+            53.63,
+            53.31,
+            51.24,
+            50.69,
+            51.37,
+            51.77
           ]
         }
       }
@@ -663,23 +662,23 @@
       "name": "Darius",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8581,
-        "jungle": 0.1225,
+        "top": 0.8584,
+        "jungle": 0.1221,
         "middle": 0.0108,
         "support": 0.0056,
         "bottom": 0.003
       },
       "roles": {
         "top": {
-          "totalGames": 406679,
-          "overallWinRate": 52.08,
+          "totalGames": 403107,
+          "overallWinRate": 52.04,
           "wr": [
-            53.04,
-            52.25,
-            51.83,
-            52.07,
-            51.98,
-            52.14
+            52.83,
+            52.32,
+            51.75,
+            52.03,
+            51.99,
+            52.15
           ]
         }
       }
@@ -688,35 +687,35 @@
       "name": "Diana",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.5123,
-        "jungle": 0.4587,
-        "top": 0.023,
+        "middle": 0.5127,
+        "jungle": 0.4583,
+        "top": 0.0229,
         "bottom": 0.0032,
         "support": 0.0028
       },
       "roles": {
         "middle": {
-          "totalGames": 203287,
-          "overallWinRate": 52.84,
+          "totalGames": 202374,
+          "overallWinRate": 52.78,
           "wr": [
-            58.5,
-            57.52,
-            52.62,
-            49.57,
-            49.86,
-            50.04
+            58.41,
+            57.32,
+            52.6,
+            49.53,
+            49.87,
+            50.2
           ]
         },
         "jungle": {
-          "totalGames": 182026,
-          "overallWinRate": 51.35,
+          "totalGames": 180899,
+          "overallWinRate": 51.39,
           "wr": [
-            51.58,
-            55.92,
-            52.06,
-            48.71,
-            47.78,
-            49.95
+            51.6,
+            56.03,
+            52.05,
+            48.74,
+            47.8,
+            50.2
           ]
         }
       }
@@ -725,23 +724,23 @@
       "name": "Draven",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9585,
-        "top": 0.0241,
+        "bottom": 0.9588,
+        "top": 0.0238,
         "middle": 0.014,
         "jungle": 0.0025,
         "support": 0.0009
       },
       "roles": {
         "bottom": {
-          "totalGames": 232400,
-          "overallWinRate": 51.64,
+          "totalGames": 231825,
+          "overallWinRate": 51.62,
           "wr": [
-            54.21,
-            53.29,
-            50.99,
-            50.92,
+            54.12,
+            53.26,
             50.96,
-            50.27
+            50.89,
+            51.02,
+            50.38
           ]
         }
       }
@@ -750,23 +749,23 @@
       "name": "Dr. Mundo",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7663,
-        "jungle": 0.2014,
-        "middle": 0.0199,
+        "top": 0.7675,
+        "jungle": 0.2001,
+        "middle": 0.0201,
         "support": 0.0087,
         "bottom": 0.0037
       },
       "roles": {
         "top": {
-          "totalGames": 205408,
-          "overallWinRate": 51.88,
+          "totalGames": 203997,
+          "overallWinRate": 51.83,
           "wr": [
             48.5,
-            49.32,
-            52.25,
-            52.98,
-            54.04,
-            54.45
+            49.2,
+            52.18,
+            53.02,
+            53.91,
+            54.51
           ]
         }
       }
@@ -775,35 +774,35 @@
       "name": "Ekko",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.53,
-        "jungle": 0.4244,
-        "top": 0.0267,
-        "bottom": 0.0106,
+        "middle": 0.5293,
+        "jungle": 0.4248,
+        "top": 0.0268,
+        "bottom": 0.0107,
         "support": 0.0083
       },
       "roles": {
         "middle": {
-          "totalGames": 313207,
-          "overallWinRate": 53.4,
+          "totalGames": 310636,
+          "overallWinRate": 53.38,
           "wr": [
-            55.4,
-            55.69,
-            53.52,
-            52.26,
-            51.63,
-            51.86
+            55.26,
+            55.67,
+            53.49,
+            52.29,
+            51.62,
+            51.72
           ]
         },
         "jungle": {
-          "totalGames": 250830,
-          "overallWinRate": 51.92,
+          "totalGames": 249301,
+          "overallWinRate": 51.95,
           "wr": [
-            51.86,
-            54.26,
-            52.44,
-            50.78,
-            49.81,
-            52.3
+            51.78,
+            54.29,
+            52.45,
+            50.85,
+            49.91,
+            52.31
           ]
         }
       }
@@ -812,23 +811,23 @@
       "name": "Elise",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7456,
-        "support": 0.2054,
-        "top": 0.0358,
+        "jungle": 0.746,
+        "support": 0.2051,
+        "top": 0.0356,
         "middle": 0.0119,
-        "bottom": 0.0013
+        "bottom": 0.0014
       },
       "roles": {
         "jungle": {
-          "totalGames": 165605,
-          "overallWinRate": 52.46,
+          "totalGames": 165068,
+          "overallWinRate": 52.44,
           "wr": [
-            55.88,
-            54.99,
-            51.99,
-            50.6,
-            51.44,
-            51.55
+            55.81,
+            54.85,
+            52.01,
+            50.58,
+            51.61,
+            51.53
           ]
         }
       }
@@ -837,22 +836,22 @@
       "name": "Evelynn",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9683,
-        "support": 0.0159,
-        "top": 0.0095,
-        "middle": 0.0063
+        "jungle": 0.9678,
+        "support": 0.0161,
+        "top": 0.0096,
+        "middle": 0.0064
       },
       "roles": {
         "jungle": {
-          "totalGames": 163960,
+          "totalGames": 161511,
           "overallWinRate": 52.22,
           "wr": [
-            57.13,
-            49.32,
-            50.12,
-            53.05,
-            54.5,
-            55.87
+            57.1,
+            49.31,
+            50.21,
+            53,
+            54.43,
+            55.78
           ]
         }
       }
@@ -861,23 +860,23 @@
       "name": "Ezreal",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.7378,
-        "middle": 0.2274,
-        "support": 0.0213,
-        "top": 0.0114,
+        "bottom": 0.7409,
+        "middle": 0.2248,
+        "support": 0.0212,
+        "top": 0.011,
         "jungle": 0.0021
       },
       "roles": {
         "bottom": {
-          "totalGames": 942132,
+          "totalGames": 933005,
           "overallWinRate": 48.58,
           "wr": [
-            48.26,
-            51.18,
-            49.98,
-            47.1,
-            45.46,
-            46.03
+            48.23,
+            51.22,
+            49.97,
+            47.11,
+            45.44,
+            46.01
           ]
         }
       }
@@ -886,22 +885,22 @@
       "name": "Fiddlesticks",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7037,
-        "support": 0.1642,
-        "top": 0.1018,
+        "jungle": 0.7038,
+        "support": 0.1639,
+        "top": 0.102,
         "middle": 0.0303
       },
       "roles": {
         "jungle": {
-          "totalGames": 105889,
-          "overallWinRate": 52.37,
+          "totalGames": 105444,
+          "overallWinRate": 52.42,
           "wr": [
-            52.49,
-            52.62,
-            52.13,
-            52.1,
-            52.87,
-            53.03
+            52.65,
+            52.6,
+            52.2,
+            52.08,
+            53.03,
+            53.14
           ]
         }
       }
@@ -910,22 +909,22 @@
       "name": "Fiora",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9656,
+        "top": 0.9655,
         "middle": 0.0201,
-        "bottom": 0.0085,
-        "support": 0.0059
+        "bottom": 0.0084,
+        "support": 0.006
       },
       "roles": {
         "top": {
-          "totalGames": 270109,
-          "overallWinRate": 52.32,
+          "totalGames": 270221,
+          "overallWinRate": 52.29,
           "wr": [
-            52.06,
-            52.82,
-            52.05,
-            51.74,
-            53.02,
-            55.51
+            51.99,
+            52.77,
+            52.04,
+            51.71,
+            53.08,
+            55.29
           ]
         }
       }
@@ -934,23 +933,23 @@
       "name": "Fizz",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.843,
-        "jungle": 0.1126,
-        "top": 0.0273,
-        "support": 0.0113,
-        "bottom": 0.0058
+        "middle": 0.8434,
+        "jungle": 0.1124,
+        "top": 0.0271,
+        "support": 0.0112,
+        "bottom": 0.0059
       },
       "roles": {
         "middle": {
-          "totalGames": 293415,
+          "totalGames": 293126,
           "overallWinRate": 53.67,
           "wr": [
-            57.83,
-            54.65,
-            53.6,
-            52.3,
-            52.8,
-            53.31
+            57.86,
+            54.74,
+            53.68,
+            52.19,
+            52.7,
+            53.39
           ]
         }
       }
@@ -959,23 +958,23 @@
       "name": "Galio",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.7075,
-        "support": 0.2269,
-        "top": 0.0611,
+        "middle": 0.7063,
+        "support": 0.2279,
+        "top": 0.0613,
         "bottom": 0.0027,
         "jungle": 0.0018
       },
       "roles": {
         "middle": {
-          "totalGames": 267237,
-          "overallWinRate": 52.25,
+          "totalGames": 265042,
+          "overallWinRate": 52.28,
           "wr": [
-            49.15,
-            49.44,
-            52.52,
-            53.85,
-            54.27,
-            54.6
+            49.17,
+            49.45,
+            52.51,
+            53.82,
+            54.54,
+            54.81
           ]
         }
       }
@@ -984,22 +983,22 @@
       "name": "Gangplank",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9264,
-        "middle": 0.0701,
+        "top": 0.9266,
+        "middle": 0.0699,
         "bottom": 0.0022,
         "support": 0.0013
       },
       "roles": {
         "top": {
-          "totalGames": 300564,
+          "totalGames": 298724,
           "overallWinRate": 52.23,
           "wr": [
-            51.35,
-            52.19,
-            51.98,
-            52.31,
-            53.01,
-            52.94
+            51.28,
+            52.25,
+            52.03,
+            52.27,
+            52.94,
+            52.95
           ]
         }
       }
@@ -1015,15 +1014,15 @@
       },
       "roles": {
         "top": {
-          "totalGames": 435086,
-          "overallWinRate": 52.63,
+          "totalGames": 432391,
+          "overallWinRate": 52.64,
           "wr": [
-            52.15,
-            54.01,
-            52.91,
             52.17,
+            53.97,
+            52.9,
+            52.2,
             51.92,
-            51.7
+            51.71
           ]
         }
       }
@@ -1033,21 +1032,21 @@
       "primaryRole": "top",
       "roleShares": {
         "top": 0.9862,
-        "middle": 0.0074,
-        "jungle": 0.0043,
+        "middle": 0.0073,
+        "jungle": 0.0044,
         "support": 0.0021
       },
       "roles": {
         "top": {
-          "totalGames": 232343,
-          "overallWinRate": 50.82,
+          "totalGames": 229682,
+          "overallWinRate": 50.83,
           "wr": [
-            50.34,
-            50.86,
-            51.08,
-            50.69,
-            50.8,
-            50.5
+            50.29,
+            50.99,
+            51.11,
+            50.71,
+            50.66,
+            50.37
           ]
         }
       }
@@ -1056,23 +1055,23 @@
       "name": "Gragas",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.6099,
-        "jungle": 0.2059,
-        "middle": 0.1291,
-        "support": 0.0523,
+        "top": 0.6084,
+        "jungle": 0.2062,
+        "middle": 0.1302,
+        "support": 0.0524,
         "bottom": 0.0028
       },
       "roles": {
         "top": {
-          "totalGames": 141269,
-          "overallWinRate": 51.41,
+          "totalGames": 140120,
+          "overallWinRate": 51.37,
           "wr": [
-            49.94,
-            51.68,
-            51.74,
-            51.78,
-            51.1,
-            49.25
+            50.06,
+            51.66,
+            51.67,
+            51.72,
+            51.09,
+            49.06
           ]
         }
       }
@@ -1081,23 +1080,23 @@
       "name": "Graves",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9778,
+        "jungle": 0.9777,
         "top": 0.0129,
         "middle": 0.0058,
         "bottom": 0.0026,
-        "support": 0.0009
+        "support": 0.001
       },
       "roles": {
         "jungle": {
-          "totalGames": 446662,
-          "overallWinRate": 51.23,
+          "totalGames": 444648,
+          "overallWinRate": 51.22,
           "wr": [
-            49.05,
-            49.76,
-            51.2,
-            52.52,
-            52.02,
-            51.68
+            49.18,
+            49.7,
+            51.16,
+            52.56,
+            51.96,
+            51.61
           ]
         }
       }
@@ -1106,22 +1105,22 @@
       "name": "Gwen",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.6329,
+        "top": 0.6303,
         "jungle": 0.2385,
-        "middle": 0.1209,
+        "middle": 0.1233,
         "bottom": 0.0078
       },
       "roles": {
         "top": {
-          "totalGames": 165579,
-          "overallWinRate": 51.81,
+          "totalGames": 163994,
+          "overallWinRate": 51.82,
           "wr": [
-            49.06,
-            50.24,
-            51.03,
-            52.54,
-            55.56,
-            56.31
+            48.98,
+            50.35,
+            51.09,
+            52.49,
+            55.43,
+            56.19
           ]
         }
       }
@@ -1136,15 +1135,15 @@
       },
       "roles": {
         "jungle": {
-          "totalGames": 296451,
-          "overallWinRate": 51.14,
+          "totalGames": 294705,
+          "overallWinRate": 51.16,
           "wr": [
-            58.06,
-            52.53,
-            50.89,
-            49.19,
-            48.04,
-            46.07
+            58.1,
+            52.6,
+            50.88,
+            49.18,
+            48.09,
+            46.29
           ]
         }
       }
@@ -1153,22 +1152,22 @@
       "name": "Heimerdinger",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.6781,
-        "middle": 0.1544,
-        "support": 0.0862,
-        "bottom": 0.074,
-        "jungle": 0.0073
+        "top": 0.6778,
+        "middle": 0.1552,
+        "support": 0.0861,
+        "bottom": 0.0735,
+        "jungle": 0.0074
       },
       "roles": {
         "top": {
-          "totalGames": 66277,
-          "overallWinRate": 51.59,
+          "totalGames": 65750,
+          "overallWinRate": 51.56,
           "wr": [
-            54.53,
-            53.26,
-            50.45,
+            54.46,
+            53.34,
+            50.36,
             50.29,
-            51.91,
+            51.86,
             53.93
           ]
         }
@@ -1178,23 +1177,23 @@
       "name": "Hwei",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6712,
-        "bottom": 0.1962,
-        "support": 0.1124,
+        "middle": 0.6699,
+        "bottom": 0.1977,
+        "support": 0.1122,
         "top": 0.0198,
         "jungle": 0.0005
       },
       "roles": {
         "middle": {
-          "totalGames": 215507,
+          "totalGames": 214587,
           "overallWinRate": 52.57,
           "wr": [
-            49.88,
-            54.57,
-            53.42,
-            52,
-            51.62,
-            51.95
+            49.84,
+            54.42,
+            53.4,
+            52.07,
+            51.72,
+            51.88
           ]
         }
       }
@@ -1203,23 +1202,23 @@
       "name": "Illaoi",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9673,
-        "middle": 0.0253,
-        "support": 0.0042,
+        "top": 0.967,
+        "middle": 0.0255,
+        "support": 0.0043,
         "jungle": 0.0022,
-        "bottom": 0.001
+        "bottom": 0.0011
       },
       "roles": {
         "top": {
-          "totalGames": 146259,
-          "overallWinRate": 52.36,
+          "totalGames": 145284,
+          "overallWinRate": 52.41,
           "wr": [
-            59.55,
-            57.89,
-            52.15,
-            48.93,
-            49.12,
-            51.04
+            59.58,
+            58.06,
+            52.26,
+            48.86,
+            49.07,
+            51.25
           ]
         }
       }
@@ -1228,34 +1227,34 @@
       "name": "Irelia",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.6115,
-        "middle": 0.3697,
-        "bottom": 0.0179,
+        "top": 0.6113,
+        "middle": 0.3698,
+        "bottom": 0.0181,
         "support": 0.0009
       },
       "roles": {
         "top": {
-          "totalGames": 256494,
-          "overallWinRate": 51.96,
+          "totalGames": 254926,
+          "overallWinRate": 51.95,
           "wr": [
-            58.13,
-            58.27,
-            51.4,
-            47.65,
-            47.58,
-            47.75
+            58.18,
+            58.26,
+            51.37,
+            47.68,
+            47.52,
+            47.73
           ]
         },
         "middle": {
-          "totalGames": 155067,
-          "overallWinRate": 50.47,
+          "totalGames": 154188,
+          "overallWinRate": 50.46,
           "wr": [
-            56.93,
-            56.8,
+            56.84,
+            56.88,
             49.91,
-            45.93,
-            45.32,
-            47.62
+            45.84,
+            45.41,
+            47.55
           ]
         }
       }
@@ -1264,23 +1263,23 @@
       "name": "Ivern",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7582,
-        "support": 0.1253,
-        "top": 0.0834,
-        "middle": 0.0302,
-        "bottom": 0.0029
+        "jungle": 0.7564,
+        "support": 0.1248,
+        "top": 0.0848,
+        "middle": 0.0308,
+        "bottom": 0.0032
       },
       "roles": {
         "jungle": {
-          "totalGames": 68469,
-          "overallWinRate": 52.79,
+          "totalGames": 68656,
+          "overallWinRate": 52.85,
           "wr": [
-            52.32,
-            52.15,
-            53.46,
-            52.58,
-            53.35,
-            50.36
+            52.33,
+            52.19,
+            53.55,
+            52.63,
+            53.41,
+            50.64
           ]
         }
       }
@@ -1289,22 +1288,22 @@
       "name": "Janna",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9885,
-        "top": 0.0086,
+        "support": 0.9883,
+        "top": 0.0088,
         "middle": 0.0022,
         "bottom": 0.0007
       },
       "roles": {
         "support": {
-          "totalGames": 258812,
-          "overallWinRate": 52.85,
+          "totalGames": 258963,
+          "overallWinRate": 52.89,
           "wr": [
-            52.47,
-            53.39,
-            52.75,
-            52.71,
-            53.02,
-            53.38
+            52.66,
+            53.48,
+            52.72,
+            52.74,
+            53.11,
+            53.36
           ]
         }
       }
@@ -1316,20 +1315,20 @@
         "jungle": 0.9459,
         "support": 0.0388,
         "top": 0.0069,
-        "middle": 0.0064,
-        "bottom": 0.002
+        "middle": 0.0065,
+        "bottom": 0.0019
       },
       "roles": {
         "jungle": {
-          "totalGames": 473221,
-          "overallWinRate": 52.04,
+          "totalGames": 471166,
+          "overallWinRate": 52.02,
           "wr": [
             50.92,
-            52.32,
-            52.45,
-            51.95,
-            51.8,
-            50.95
+            52.2,
+            52.39,
+            52,
+            51.86,
+            51
           ]
         }
       }
@@ -1338,23 +1337,23 @@
       "name": "Jax",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8653,
-        "jungle": 0.1075,
+        "top": 0.8652,
+        "jungle": 0.1076,
         "middle": 0.0126,
-        "support": 0.0121,
+        "support": 0.012,
         "bottom": 0.0026
       },
       "roles": {
         "top": {
-          "totalGames": 364952,
-          "overallWinRate": 50.95,
+          "totalGames": 361721,
+          "overallWinRate": 50.97,
           "wr": [
-            51.11,
-            51.41,
+            51.17,
+            51.43,
             51.04,
-            50.54,
-            50.64,
-            51.35
+            50.49,
+            50.72,
+            51.58
           ]
         }
       }
@@ -1363,35 +1362,35 @@
       "name": "Jayce",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.5224,
-        "jungle": 0.4042,
-        "middle": 0.0659,
-        "bottom": 0.004,
+        "top": 0.5235,
+        "jungle": 0.4026,
+        "middle": 0.0665,
+        "bottom": 0.0041,
         "support": 0.0034
       },
       "roles": {
         "top": {
-          "totalGames": 311697,
-          "overallWinRate": 49.17,
+          "totalGames": 308750,
+          "overallWinRate": 49.12,
           "wr": [
-            49.1,
+            49.18,
             51.2,
-            49.55,
-            48.1,
-            47.72,
-            48.39
+            49.5,
+            48.04,
+            47.6,
+            48.2
           ]
         },
         "jungle": {
-          "totalGames": 241199,
-          "overallWinRate": 46.98,
+          "totalGames": 237418,
+          "overallWinRate": 47,
           "wr": [
-            42.69,
-            45.44,
-            47.28,
-            48.08,
-            48.8,
-            47.87
+            42.75,
+            45.31,
+            47.33,
+            48.06,
+            48.89,
+            47.99
           ]
         }
       }
@@ -1408,15 +1407,15 @@
       },
       "roles": {
         "bottom": {
-          "totalGames": 1145250,
-          "overallWinRate": 51.83,
+          "totalGames": 1137140,
+          "overallWinRate": 51.82,
           "wr": [
-            52.94,
-            50.73,
-            51.37,
+            52.95,
+            50.7,
+            51.35,
             51.7,
-            53,
-            53.63
+            52.98,
+            53.64
           ]
         }
       }
@@ -1425,7 +1424,7 @@
       "name": "Jinx",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9963,
+        "bottom": 0.9962,
         "middle": 0.002,
         "top": 0.0008,
         "support": 0.0007,
@@ -1433,15 +1432,15 @@
       },
       "roles": {
         "bottom": {
-          "totalGames": 574992,
-          "overallWinRate": 52.79,
+          "totalGames": 571082,
+          "overallWinRate": 52.8,
           "wr": [
-            50.05,
-            53.79,
-            52.49,
-            52.72,
-            54.24,
-            54.38
+            50,
+            53.83,
+            52.5,
+            52.73,
+            54.26,
+            54.35
           ]
         }
       }
@@ -1450,23 +1449,23 @@
       "name": "Kai'Sa",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9735,
-        "middle": 0.0124,
+        "bottom": 0.9736,
+        "middle": 0.0123,
         "top": 0.0076,
         "jungle": 0.0044,
         "support": 0.0021
       },
       "roles": {
         "bottom": {
-          "totalGames": 1076141,
-          "overallWinRate": 50.99,
+          "totalGames": 1056001,
+          "overallWinRate": 50.93,
           "wr": [
-            49.88,
-            51.32,
-            52.03,
-            51.01,
-            49.05,
-            48
+            49.87,
+            51.23,
+            51.97,
+            50.97,
+            49,
+            47.86
           ]
         }
       }
@@ -1475,22 +1474,22 @@
       "name": "Kalista",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9054,
-        "top": 0.0672,
+        "bottom": 0.9057,
+        "top": 0.067,
         "middle": 0.0245,
-        "support": 0.0028
+        "support": 0.0029
       },
       "roles": {
         "bottom": {
-          "totalGames": 206344,
-          "overallWinRate": 50.89,
+          "totalGames": 204664,
+          "overallWinRate": 50.9,
           "wr": [
-            51.63,
-            54.49,
-            51.32,
-            48.85,
-            47.27,
-            47.2
+            51.77,
+            54.51,
+            51.34,
+            48.9,
+            46.97,
+            47.21
           ]
         }
       }
@@ -1499,22 +1498,22 @@
       "name": "Karma",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9535,
+        "support": 0.9532,
         "top": 0.0249,
-        "middle": 0.02,
+        "middle": 0.0203,
         "bottom": 0.0016
       },
       "roles": {
         "support": {
-          "totalGames": 442268,
-          "overallWinRate": 50.17,
+          "totalGames": 439170,
+          "overallWinRate": 50.12,
           "wr": [
-            51.21,
-            51.52,
-            50.02,
-            49.46,
-            49.48,
-            49.32
+            51.03,
+            51.5,
+            49.97,
+            49.42,
+            49.44,
+            49.39
           ]
         }
       }
@@ -1523,23 +1522,23 @@
       "name": "Karthus",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.5984,
-        "bottom": 0.2801,
-        "middle": 0.0651,
-        "top": 0.0405,
-        "support": 0.0159
+        "jungle": 0.5974,
+        "bottom": 0.2804,
+        "middle": 0.0657,
+        "top": 0.0406,
+        "support": 0.0158
       },
       "roles": {
         "jungle": {
-          "totalGames": 81315,
-          "overallWinRate": 50.24,
+          "totalGames": 80897,
+          "overallWinRate": 50.18,
           "wr": [
             52.51,
-            49.6,
-            48.47,
-            49.45,
-            52.76,
-            55.3
+            49.59,
+            48.4,
+            49.28,
+            52.67,
+            55.56
           ]
         }
       }
@@ -1548,21 +1547,21 @@
       "name": "Kassadin",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.9416,
-        "top": 0.055,
-        "bottom": 0.0034
+        "middle": 0.9412,
+        "top": 0.0553,
+        "bottom": 0.0035
       },
       "roles": {
         "middle": {
-          "totalGames": 198530,
+          "totalGames": 197664,
           "overallWinRate": 51.91,
           "wr": [
-            50.94,
-            43.9,
-            51.89,
-            56.18,
-            55.58,
-            54.16
+            50.87,
+            43.88,
+            51.88,
+            56.19,
+            55.59,
+            54.43
           ]
         }
       }
@@ -1571,23 +1570,23 @@
       "name": "Katarina",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8444,
-        "bottom": 0.1271,
-        "top": 0.0197,
+        "middle": 0.8432,
+        "bottom": 0.1283,
+        "top": 0.0198,
         "support": 0.0071,
         "jungle": 0.0016
       },
       "roles": {
         "middle": {
-          "totalGames": 368034,
-          "overallWinRate": 52.72,
+          "totalGames": 367400,
+          "overallWinRate": 52.71,
           "wr": [
-            61.19,
-            53.86,
-            51.98,
+            61.14,
+            53.9,
+            51.95,
             51.01,
-            50.78,
-            50.99
+            50.79,
+            50.93
           ]
         }
       }
@@ -1596,23 +1595,23 @@
       "name": "Kayle",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8006,
-        "middle": 0.171,
+        "top": 0.8001,
+        "middle": 0.1719,
         "support": 0.0121,
-        "jungle": 0.0087,
+        "jungle": 0.0083,
         "bottom": 0.0076
       },
       "roles": {
         "top": {
-          "totalGames": 152331,
-          "overallWinRate": 53.71,
+          "totalGames": 151007,
+          "overallWinRate": 53.67,
           "wr": [
-            46.53,
-            42.44,
-            52.73,
-            59.24,
-            61.23,
-            61.31
+            46.57,
+            42.42,
+            52.69,
+            59.13,
+            61.32,
+            61.26
           ]
         }
       }
@@ -1621,21 +1620,21 @@
       "name": "Kayn",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9521,
-        "top": 0.0437,
+        "jungle": 0.952,
+        "top": 0.0438,
         "middle": 0.0042
       },
       "roles": {
         "jungle": {
-          "totalGames": 355045,
-          "overallWinRate": 51.86,
+          "totalGames": 352657,
+          "overallWinRate": 51.81,
           "wr": [
-            49.54,
-            49.93,
-            51.93,
-            52.96,
-            53.01,
-            52.17
+            49.36,
+            49.83,
+            51.87,
+            53,
+            52.88,
+            52.21
           ]
         }
       }
@@ -1644,23 +1643,23 @@
       "name": "Kennen",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7114,
-        "bottom": 0.1345,
-        "middle": 0.125,
-        "support": 0.028,
+        "top": 0.7088,
+        "bottom": 0.1375,
+        "middle": 0.1248,
+        "support": 0.0278,
         "jungle": 0.0011
       },
       "roles": {
         "top": {
-          "totalGames": 130447,
-          "overallWinRate": 51.8,
+          "totalGames": 130933,
+          "overallWinRate": 51.83,
           "wr": [
-            52.39,
-            51.37,
+            52.42,
+            51.44,
             51.41,
-            51.9,
-            52.84,
-            50.83
+            52.01,
+            52.75,
+            50.81
           ]
         }
       }
@@ -1669,23 +1668,23 @@
       "name": "Kha'Zix",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9947,
+        "jungle": 0.9946,
         "middle": 0.0019,
         "top": 0.0016,
         "support": 0.0011,
-        "bottom": 0.0007
+        "bottom": 0.0008
       },
       "roles": {
         "jungle": {
-          "totalGames": 327805,
-          "overallWinRate": 51.16,
+          "totalGames": 325748,
+          "overallWinRate": 51.18,
           "wr": [
-            49.45,
-            47.65,
-            51.01,
-            52.74,
-            52.58,
-            52.56
+            49.58,
+            47.57,
+            51.05,
+            52.79,
+            52.55,
+            52.57
           ]
         }
       }
@@ -1694,23 +1693,23 @@
       "name": "Kindred",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9724,
-        "bottom": 0.0149,
-        "middle": 0.0075,
+        "jungle": 0.9719,
+        "bottom": 0.0152,
+        "middle": 0.0076,
         "top": 0.0038,
         "support": 0.0014
       },
       "roles": {
         "jungle": {
-          "totalGames": 167133,
-          "overallWinRate": 52.51,
+          "totalGames": 166240,
+          "overallWinRate": 52.52,
           "wr": [
-            54.39,
-            53.14,
-            51.62,
-            51.83,
-            53.18,
-            55.16
+            54.46,
+            53.19,
+            51.58,
+            51.87,
+            53.09,
+            55.03
           ]
         }
       }
@@ -1719,23 +1718,23 @@
       "name": "Kled",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9159,
-        "middle": 0.0556,
-        "support": 0.0171,
-        "bottom": 0.0073,
-        "jungle": 0.0041
+        "top": 0.9161,
+        "middle": 0.0554,
+        "support": 0.017,
+        "bottom": 0.0075,
+        "jungle": 0.004
       },
       "roles": {
         "top": {
-          "totalGames": 100950,
-          "overallWinRate": 52.75,
+          "totalGames": 100354,
+          "overallWinRate": 52.73,
           "wr": [
-            58.01,
-            58.27,
-            52.81,
-            48.75,
-            48.55,
-            50.18
+            57.9,
+            58.15,
+            52.8,
+            48.76,
+            48.57,
+            50.34
           ]
         }
       }
@@ -1744,23 +1743,23 @@
       "name": "Kog'Maw",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.7888,
-        "middle": 0.1521,
-        "top": 0.0405,
+        "bottom": 0.7878,
+        "middle": 0.153,
+        "top": 0.0406,
         "support": 0.0151,
-        "jungle": 0.0035
+        "jungle": 0.0034
       },
       "roles": {
         "bottom": {
-          "totalGames": 147978,
-          "overallWinRate": 54.26,
+          "totalGames": 147759,
+          "overallWinRate": 54.25,
           "wr": [
-            58.11,
-            55.73,
-            54.52,
-            53.33,
-            52.89,
-            52.17
+            57.88,
+            55.75,
+            54.5,
+            53.29,
+            53.05,
+            52.26
           ]
         }
       }
@@ -1769,23 +1768,23 @@
       "name": "K'Sante",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9505,
-        "middle": 0.0291,
-        "support": 0.0165,
-        "bottom": 0.0025,
+        "top": 0.9502,
+        "middle": 0.0294,
+        "support": 0.0163,
+        "bottom": 0.0026,
         "jungle": 0.0015
       },
       "roles": {
         "top": {
-          "totalGames": 223265,
-          "overallWinRate": 48.38,
+          "totalGames": 220162,
+          "overallWinRate": 48.4,
           "wr": [
-            53.15,
-            48.11,
-            47.48,
-            47.61,
-            48.37,
-            48.4
+            53.18,
+            48.18,
+            47.5,
+            47.6,
+            48.42,
+            48.54
           ]
         }
       }
@@ -1794,22 +1793,22 @@
       "name": "LeBlanc",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.839,
-        "support": 0.1304,
-        "top": 0.0263,
+        "middle": 0.8392,
+        "support": 0.1301,
+        "top": 0.0264,
         "bottom": 0.0044
       },
       "roles": {
         "middle": {
-          "totalGames": 259355,
-          "overallWinRate": 51.63,
+          "totalGames": 257304,
+          "overallWinRate": 51.62,
           "wr": [
-            58.42,
-            51.88,
-            50.56,
-            51.18,
-            50.6,
-            49.67
+            58.4,
+            51.9,
+            50.5,
+            51.14,
+            50.68,
+            49.8
           ]
         }
       }
@@ -1818,23 +1817,23 @@
       "name": "Lee Sin",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9598,
-        "support": 0.0151,
-        "top": 0.0148,
-        "middle": 0.0092,
+        "jungle": 0.9595,
+        "top": 0.0151,
+        "support": 0.015,
+        "middle": 0.0093,
         "bottom": 0.0011
       },
       "roles": {
         "jungle": {
-          "totalGames": 739976,
-          "overallWinRate": 50.28,
+          "totalGames": 734860,
+          "overallWinRate": 50.27,
           "wr": [
-            52.96,
-            52,
-            50.27,
-            48.86,
-            48.38,
-            49.18
+            52.95,
+            52.04,
+            50.26,
+            48.89,
+            48.32,
+            49.03
           ]
         }
       }
@@ -1845,21 +1844,21 @@
       "roleShares": {
         "support": 0.9961,
         "top": 0.0023,
-        "bottom": 0.0005,
         "middle": 0.0005,
-        "jungle": 0.0005
+        "jungle": 0.0005,
+        "bottom": 0.0005
       },
       "roles": {
         "support": {
-          "totalGames": 445476,
-          "overallWinRate": 53.11,
+          "totalGames": 440621,
+          "overallWinRate": 53.1,
           "wr": [
-            53.34,
-            53.89,
-            53.24,
-            53.07,
-            52.27,
-            51.08
+            53.28,
+            53.87,
+            53.25,
+            53.08,
+            52.24,
+            50.88
           ]
         }
       }
@@ -1869,21 +1868,21 @@
       "primaryRole": "jungle",
       "roleShares": {
         "jungle": 0.9892,
-        "top": 0.0086,
+        "top": 0.0087,
         "middle": 0.0014,
-        "support": 0.0008
+        "support": 0.0007
       },
       "roles": {
         "jungle": {
-          "totalGames": 284697,
-          "overallWinRate": 53.62,
+          "totalGames": 283075,
+          "overallWinRate": 53.58,
           "wr": [
             53.73,
-            54.62,
-            53.88,
-            53.24,
-            52.8,
-            52.83
+            54.64,
+            53.86,
+            53.1,
+            52.78,
+            52.94
           ]
         }
       }
@@ -1892,23 +1891,23 @@
       "name": "Lissandra",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8729,
-        "top": 0.0876,
-        "support": 0.0312,
-        "bottom": 0.0076,
+        "middle": 0.8727,
+        "top": 0.0878,
+        "support": 0.0311,
+        "bottom": 0.0077,
         "jungle": 0.0006
       },
       "roles": {
         "middle": {
-          "totalGames": 299867,
+          "totalGames": 297237,
           "overallWinRate": 52.42,
           "wr": [
-            53.64,
-            53.94,
-            52.48,
-            51.66,
-            51.18,
-            51.71
+            53.76,
+            53.79,
+            52.51,
+            51.68,
+            51.19,
+            51.59
           ]
         }
       }
@@ -1917,23 +1916,23 @@
       "name": "Locke",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8231,
-        "jungle": 0.1245,
-        "top": 0.0248,
+        "middle": 0.8228,
+        "jungle": 0.1246,
+        "top": 0.0249,
         "support": 0.0149,
-        "bottom": 0.0127
+        "bottom": 0.0128
       },
       "roles": {
         "middle": {
-          "totalGames": 272834,
-          "overallWinRate": 50.97,
+          "totalGames": 270724,
+          "overallWinRate": 50.95,
           "wr": [
-            60.37,
-            51.62,
-            49.72,
-            48.96,
-            49.54,
-            50.35
+            60.29,
+            51.76,
+            49.69,
+            48.97,
+            49.4,
+            50.22
           ]
         }
       }
@@ -1942,22 +1941,22 @@
       "name": "Lucian",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9497,
-        "middle": 0.0351,
+        "bottom": 0.9499,
+        "middle": 0.0349,
         "top": 0.0143,
         "support": 0.0008
       },
       "roles": {
         "bottom": {
-          "totalGames": 453178,
+          "totalGames": 448292,
           "overallWinRate": 50.72,
           "wr": [
-            53.26,
-            49.78,
-            50.02,
-            50.82,
-            51.24,
-            51.68
+            53.2,
+            49.76,
+            50.04,
+            50.87,
+            51.21,
+            51.51
           ]
         }
       }
@@ -1966,22 +1965,22 @@
       "name": "Lulu",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9933,
+        "support": 0.9932,
         "top": 0.0039,
         "middle": 0.0024,
         "bottom": 0.0005
       },
       "roles": {
         "support": {
-          "totalGames": 681765,
-          "overallWinRate": 51.3,
+          "totalGames": 678013,
+          "overallWinRate": 51.29,
           "wr": [
-            50.34,
-            49.33,
-            50.57,
-            52.63,
-            54.23,
-            53.81
+            50.36,
+            49.37,
+            50.54,
+            52.6,
+            54.27,
+            53.59
           ]
         }
       }
@@ -1990,34 +1989,34 @@
       "name": "Lux",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5545,
-        "middle": 0.3657,
-        "bottom": 0.0741,
+        "support": 0.5536,
+        "middle": 0.3661,
+        "bottom": 0.0746,
         "top": 0.0057
       },
       "roles": {
         "support": {
-          "totalGames": 336566,
-          "overallWinRate": 51.13,
+          "totalGames": 333647,
+          "overallWinRate": 51.16,
           "wr": [
-            56.37,
-            56.34,
-            51.24,
-            48.34,
-            48.49,
-            51.25
+            56.36,
+            56.31,
+            51.29,
+            48.38,
+            48.59,
+            51.16
           ]
         },
         "middle": {
-          "totalGames": 221977,
+          "totalGames": 220662,
           "overallWinRate": 52.63,
           "wr": [
-            52.69,
-            53.91,
-            52.32,
-            52.23,
-            52.56,
-            53.12
+            52.65,
+            53.85,
+            52.33,
+            52.26,
+            52.6,
+            53.08
           ]
         }
       }
@@ -2026,23 +2025,23 @@
       "name": "Malphite",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7986,
-        "jungle": 0.0845,
+        "top": 0.798,
+        "jungle": 0.085,
         "middle": 0.0819,
-        "support": 0.0332,
+        "support": 0.0333,
         "bottom": 0.0018
       },
       "roles": {
         "top": {
-          "totalGames": 402855,
-          "overallWinRate": 53.11,
+          "totalGames": 400812,
+          "overallWinRate": 53.09,
           "wr": [
-            54.02,
-            53.25,
-            53.19,
-            53.26,
-            52.38,
-            51.28
+            53.96,
+            53.17,
+            53.18,
+            53.27,
+            52.33,
+            51.22
           ]
         }
       }
@@ -2051,23 +2050,23 @@
       "name": "Malzahar",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8608,
-        "top": 0.0918,
-        "bottom": 0.0328,
+        "middle": 0.8606,
+        "top": 0.0919,
+        "bottom": 0.0329,
         "support": 0.0127,
         "jungle": 0.0019
       },
       "roles": {
         "middle": {
-          "totalGames": 277709,
-          "overallWinRate": 51.89,
+          "totalGames": 276293,
+          "overallWinRate": 51.92,
           "wr": [
-            43.34,
-            52.35,
-            52.7,
-            52.67,
-            52.38,
-            51.87
+            43.24,
+            52.36,
+            52.71,
+            52.72,
+            52.5,
+            51.89
           ]
         }
       }
@@ -2076,23 +2075,23 @@
       "name": "Maokai",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.6264,
-        "top": 0.1934,
-        "jungle": 0.1729,
+        "support": 0.6271,
+        "top": 0.1933,
+        "jungle": 0.1722,
         "middle": 0.0066,
         "bottom": 0.0008
       },
       "roles": {
         "support": {
-          "totalGames": 103026,
-          "overallWinRate": 53.1,
+          "totalGames": 102240,
+          "overallWinRate": 53.06,
           "wr": [
-            50.1,
-            52.09,
-            53.2,
-            54.2,
-            54.1,
-            52.42
+            50.12,
+            52.17,
+            53.12,
+            54.15,
+            54,
+            52.35
           ]
         }
       }
@@ -2101,23 +2100,23 @@
       "name": "Master Yi",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8842,
-        "top": 0.0735,
+        "jungle": 0.8839,
+        "top": 0.0737,
         "middle": 0.016,
-        "bottom": 0.0145,
-        "support": 0.0118
+        "bottom": 0.0144,
+        "support": 0.012
       },
       "roles": {
         "jungle": {
-          "totalGames": 282824,
-          "overallWinRate": 51.89,
+          "totalGames": 280885,
+          "overallWinRate": 51.87,
           "wr": [
             53.09,
-            49.53,
-            51.27,
-            52.88,
-            53.66,
-            54.24
+            49.46,
+            51.3,
+            52.86,
+            53.64,
+            53.91
           ]
         }
       }
@@ -2126,34 +2125,34 @@
       "name": "Mel",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.5503,
-        "bottom": 0.3439,
-        "support": 0.0949,
+        "middle": 0.5488,
+        "bottom": 0.3468,
+        "support": 0.0935,
         "top": 0.0109
       },
       "roles": {
         "middle": {
-          "totalGames": 110892,
-          "overallWinRate": 51.04,
+          "totalGames": 109858,
+          "overallWinRate": 50.98,
           "wr": [
-            51.86,
-            52.48,
-            50.5,
-            50.29,
-            51.05,
-            52.94
+            51.93,
+            52.34,
+            50.43,
+            50.32,
+            50.98,
+            52.76
           ]
         },
         "bottom": {
-          "totalGames": 69309,
-          "overallWinRate": 52.94,
+          "totalGames": 69428,
+          "overallWinRate": 52.95,
           "wr": [
-            60.97,
-            56.86,
-            54.02,
-            50.69,
-            47.58,
-            49.43
+            60.92,
+            56.97,
+            53.94,
+            50.77,
+            47.51,
+            49.48
           ]
         }
       }
@@ -2166,15 +2165,15 @@
       },
       "roles": {
         "support": {
-          "totalGames": 335201,
-          "overallWinRate": 52.19,
+          "totalGames": 333383,
+          "overallWinRate": 52.15,
           "wr": [
-            46.32,
+            46.29,
             48.28,
-            51.84,
-            54.56,
-            56.12,
-            56.1
+            51.81,
+            54.49,
+            56.09,
+            56.17
           ]
         }
       }
@@ -2190,15 +2189,15 @@
       },
       "roles": {
         "bottom": {
-          "totalGames": 397510,
-          "overallWinRate": 52.88,
+          "totalGames": 393655,
+          "overallWinRate": 52.87,
           "wr": [
-            51.82,
-            51.4,
-            52.38,
-            53.27,
-            54.9,
-            54.84
+            51.77,
+            51.31,
+            52.44,
+            53.2,
+            54.83,
+            54.97
           ]
         }
       }
@@ -2207,23 +2206,23 @@
       "name": "Wukong",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8525,
-        "top": 0.1226,
-        "support": 0.011,
-        "middle": 0.0109,
-        "bottom": 0.003
+        "jungle": 0.8509,
+        "top": 0.1236,
+        "support": 0.0113,
+        "middle": 0.0111,
+        "bottom": 0.0031
       },
       "roles": {
         "jungle": {
-          "totalGames": 324959,
-          "overallWinRate": 53.1,
+          "totalGames": 317973,
+          "overallWinRate": 53.08,
           "wr": [
-            49.92,
-            53.94,
-            53.98,
+            49.88,
+            53.88,
+            53.96,
             52.7,
-            53.04,
-            52.79
+            52.97,
+            52.86
           ]
         }
       }
@@ -2232,23 +2231,23 @@
       "name": "Mordekaiser",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9103,
-        "jungle": 0.0559,
-        "middle": 0.0248,
-        "support": 0.0053,
+        "top": 0.91,
+        "jungle": 0.0562,
+        "middle": 0.0249,
+        "support": 0.0052,
         "bottom": 0.0036
       },
       "roles": {
         "top": {
-          "totalGames": 294296,
-          "overallWinRate": 52.3,
+          "totalGames": 292979,
+          "overallWinRate": 52.29,
           "wr": [
-            53.82,
-            52.49,
-            51.89,
+            53.83,
+            52.51,
+            51.88,
             52.28,
-            52.18,
-            52.33
+            52.14,
+            52.14
           ]
         }
       }
@@ -2257,23 +2256,23 @@
       "name": "Morgana",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.8429,
-        "middle": 0.0697,
-        "jungle": 0.0613,
-        "top": 0.018,
+        "support": 0.8424,
+        "middle": 0.0699,
+        "jungle": 0.0612,
+        "top": 0.0183,
         "bottom": 0.0081
       },
       "roles": {
         "support": {
-          "totalGames": 225318,
-          "overallWinRate": 51.77,
+          "totalGames": 223754,
+          "overallWinRate": 51.73,
           "wr": [
-            53.12,
-            52.79,
-            51.53,
-            51.36,
-            51.35,
-            52.16
+            53.09,
+            52.58,
+            51.5,
+            51.41,
+            51.25,
+            52.34
           ]
         }
       }
@@ -2282,23 +2281,23 @@
       "name": "Naafiri",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7694,
-        "middle": 0.1572,
-        "top": 0.0578,
-        "bottom": 0.0099,
+        "jungle": 0.7677,
+        "middle": 0.1586,
+        "top": 0.0579,
+        "bottom": 0.0102,
         "support": 0.0057
       },
       "roles": {
         "jungle": {
-          "totalGames": 253364,
-          "overallWinRate": 52.18,
+          "totalGames": 249960,
+          "overallWinRate": 52.21,
           "wr": [
-            50.16,
+            50.24,
             52.14,
-            53.56,
-            51.75,
-            51.62,
-            50.38
+            53.58,
+            51.73,
+            51.81,
+            50.48
           ]
         }
       }
@@ -2312,14 +2311,14 @@
       },
       "roles": {
         "support": {
-          "totalGames": 656124,
+          "totalGames": 656406,
           "overallWinRate": 52.45,
           "wr": [
-            52.65,
-            52.18,
-            52.52,
-            52.31,
-            52.89,
+            52.71,
+            52.13,
+            52.55,
+            52.3,
+            52.91,
             52.69
           ]
         }
@@ -2329,23 +2328,23 @@
       "name": "Nasus",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8277,
-        "middle": 0.1248,
-        "jungle": 0.0319,
-        "support": 0.0129,
+        "top": 0.8276,
+        "middle": 0.1247,
+        "jungle": 0.0322,
+        "support": 0.0127,
         "bottom": 0.0028
       },
       "roles": {
         "top": {
-          "totalGames": 181716,
-          "overallWinRate": 52.3,
+          "totalGames": 181051,
+          "overallWinRate": 52.32,
           "wr": [
-            54.25,
-            49.22,
-            52.09,
+            54.32,
+            49.41,
+            52.11,
             53.31,
-            53.53,
-            54.08
+            53.42,
+            53.92
           ]
         }
       }
@@ -2354,23 +2353,23 @@
       "name": "Nautilus",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9829,
+        "support": 0.9828,
         "jungle": 0.0077,
-        "top": 0.0063,
+        "top": 0.0064,
         "middle": 0.0025,
         "bottom": 0.0006
       },
       "roles": {
         "support": {
-          "totalGames": 610275,
-          "overallWinRate": 51.01,
+          "totalGames": 605483,
+          "overallWinRate": 51.02,
           "wr": [
-            48.32,
-            48.71,
+            48.35,
+            48.72,
             51.18,
-            52.34,
-            53.03,
-            52.66
+            52.37,
+            52.97,
+            52.73
           ]
         }
       }
@@ -2379,23 +2378,23 @@
       "name": "Neeko",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.7439,
-        "middle": 0.1363,
-        "top": 0.0599,
-        "jungle": 0.042,
-        "bottom": 0.0179
+        "support": 0.7407,
+        "middle": 0.1378,
+        "top": 0.0607,
+        "jungle": 0.0423,
+        "bottom": 0.0184
       },
       "roles": {
         "support": {
-          "totalGames": 115066,
-          "overallWinRate": 51.55,
+          "totalGames": 113472,
+          "overallWinRate": 51.56,
           "wr": [
-            54.95,
-            54.5,
-            51.57,
-            49.95,
-            49.81,
-            48.95
+            54.92,
+            54.6,
+            51.68,
+            49.9,
+            49.67,
+            48.99
           ]
         }
       }
@@ -2404,23 +2403,23 @@
       "name": "Nidalee",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8771,
-        "support": 0.0776,
-        "top": 0.0276,
-        "middle": 0.0135,
-        "bottom": 0.0042
+        "jungle": 0.8767,
+        "support": 0.0779,
+        "top": 0.0275,
+        "middle": 0.0137,
+        "bottom": 0.0043
       },
       "roles": {
         "jungle": {
-          "totalGames": 145040,
+          "totalGames": 144198,
           "overallWinRate": 51.6,
           "wr": [
-            54.26,
-            54.95,
-            51.71,
-            49.01,
-            48.03,
-            50.24
+            54.41,
+            54.89,
+            51.58,
+            49.08,
+            48.11,
+            50.5
           ]
         }
       }
@@ -2429,21 +2428,21 @@
       "name": "Nilah",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9925,
-        "jungle": 0.0042,
+        "bottom": 0.9926,
+        "jungle": 0.0041,
         "middle": 0.0033
       },
       "roles": {
         "bottom": {
-          "totalGames": 68137,
-          "overallWinRate": 53,
+          "totalGames": 68407,
+          "overallWinRate": 52.96,
           "wr": [
-            52.65,
-            50.01,
+            52.64,
+            49.86,
             51.56,
-            55.19,
-            57.13,
-            56.34
+            55.1,
+            57.15,
+            56.48
           ]
         }
       }
@@ -2452,22 +2451,22 @@
       "name": "Nocturne",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9701,
-        "top": 0.0178,
-        "middle": 0.0105,
+        "jungle": 0.9703,
+        "top": 0.0177,
+        "middle": 0.0103,
         "support": 0.0017
       },
       "roles": {
         "jungle": {
-          "totalGames": 264403,
-          "overallWinRate": 52.08,
+          "totalGames": 265179,
+          "overallWinRate": 52.13,
           "wr": [
-            52.9,
-            51.87,
-            52.12,
-            51.98,
-            52.02,
-            51.4
+            52.92,
+            52.04,
+            52.21,
+            51.99,
+            52.01,
+            51.36
           ]
         }
       }
@@ -2476,23 +2475,23 @@
       "name": "Nunu & Willump",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7998,
-        "middle": 0.1303,
-        "support": 0.0563,
+        "jungle": 0.7989,
+        "middle": 0.1304,
+        "support": 0.057,
         "top": 0.0104,
         "bottom": 0.0032
       },
       "roles": {
         "jungle": {
-          "totalGames": 120076,
-          "overallWinRate": 52.28,
+          "totalGames": 119545,
+          "overallWinRate": 52.36,
           "wr": [
-            57.38,
-            56.6,
-            51.84,
-            49.96,
-            48.56,
-            49.7
+            57.49,
+            56.59,
+            51.98,
+            50.09,
+            48.51,
+            49.65
           ]
         }
       }
@@ -2501,23 +2500,23 @@
       "name": "Olaf",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.865,
-        "jungle": 0.0942,
-        "bottom": 0.0203,
-        "middle": 0.0179,
+        "top": 0.8648,
+        "jungle": 0.094,
+        "bottom": 0.0208,
+        "middle": 0.0178,
         "support": 0.0026
       },
       "roles": {
         "top": {
-          "totalGames": 190790,
-          "overallWinRate": 52.2,
+          "totalGames": 189735,
+          "overallWinRate": 52.21,
           "wr": [
-            53.43,
-            52.62,
-            52.31,
-            52,
-            50.92,
-            50.89
+            53.31,
+            52.61,
+            52.37,
+            52.03,
+            51,
+            50.66
           ]
         }
       }
@@ -2526,22 +2525,22 @@
       "name": "Orianna",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.9642,
+        "middle": 0.9641,
         "support": 0.0132,
-        "top": 0.0114,
+        "top": 0.0115,
         "bottom": 0.0112
       },
       "roles": {
         "middle": {
-          "totalGames": 249900,
-          "overallWinRate": 49.58,
+          "totalGames": 248621,
+          "overallWinRate": 49.63,
           "wr": [
-            45.91,
-            48.53,
-            49.83,
-            50.3,
-            51.27,
-            52.07
+            45.88,
+            48.64,
+            49.91,
+            50.33,
+            51.33,
+            51.97
           ]
         }
       }
@@ -2550,23 +2549,23 @@
       "name": "Ornn",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9589,
+        "top": 0.9588,
         "middle": 0.0169,
-        "support": 0.0154,
+        "support": 0.0155,
         "jungle": 0.0074,
-        "bottom": 0.0014
+        "bottom": 0.0015
       },
       "roles": {
         "top": {
-          "totalGames": 204121,
-          "overallWinRate": 52.67,
+          "totalGames": 201988,
+          "overallWinRate": 52.6,
           "wr": [
-            44,
-            45.86,
-            52.57,
+            44.06,
+            45.66,
+            52.44,
             56.76,
-            57.47,
-            54.86
+            57.46,
+            54.69
           ]
         }
       }
@@ -2575,35 +2574,35 @@
       "name": "Pantheon",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.3938,
-        "support": 0.3905,
-        "middle": 0.1083,
-        "jungle": 0.1003,
+        "top": 0.3939,
+        "support": 0.3907,
+        "middle": 0.1087,
+        "jungle": 0.0997,
         "bottom": 0.007
       },
       "roles": {
         "top": {
-          "totalGames": 189548,
-          "overallWinRate": 51.72,
+          "totalGames": 188350,
+          "overallWinRate": 51.74,
           "wr": [
-            51.77,
-            49.94,
-            51.35,
-            52.8,
-            52.26,
-            52.37
+            51.8,
+            49.78,
+            51.45,
+            52.79,
+            52.2,
+            52.65
           ]
         },
         "support": {
-          "totalGames": 187949,
-          "overallWinRate": 49.85,
+          "totalGames": 186817,
+          "overallWinRate": 49.89,
           "wr": [
-            53.62,
-            51.9,
-            49.62,
+            53.65,
+            52.07,
+            49.65,
             48.45,
-            48.08,
-            50.16
+            48.07,
+            50.13
           ]
         }
       }
@@ -2612,35 +2611,35 @@
       "name": "Poppy",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5397,
-        "top": 0.3344,
+        "support": 0.5386,
+        "top": 0.3356,
         "jungle": 0.1163,
-        "middle": 0.0088,
+        "middle": 0.0087,
         "bottom": 0.0008
       },
       "roles": {
         "support": {
-          "totalGames": 101019,
+          "totalGames": 100346,
           "overallWinRate": 52.55,
           "wr": [
+            52.69,
+            53.45,
             52.74,
-            53.4,
-            52.8,
-            52.01,
-            51.83,
-            52.87
+            52.03,
+            51.92,
+            52.85
           ]
         },
         "top": {
-          "totalGames": 62586,
-          "overallWinRate": 52.13,
+          "totalGames": 62525,
+          "overallWinRate": 52.14,
           "wr": [
-            54.3,
-            50.65,
-            51.39,
-            52.6,
-            53.41,
-            52.27
+            54.44,
+            50.49,
+            51.59,
+            52.52,
+            53.38,
+            52.09
           ]
         }
       }
@@ -2649,21 +2648,22 @@
       "name": "Pyke",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9915,
-        "middle": 0.006,
-        "bottom": 0.0025
+        "support": 0.9909,
+        "middle": 0.0061,
+        "bottom": 0.0025,
+        "jungle": 0.0006
       },
       "roles": {
         "support": {
-          "totalGames": 324504,
-          "overallWinRate": 51.16,
+          "totalGames": 322575,
+          "overallWinRate": 51.18,
           "wr": [
-            57.57,
-            51.99,
-            50.8,
-            50.07,
-            49.38,
-            48.59
+            57.49,
+            51.96,
+            50.9,
+            50.01,
+            49.48,
+            48.6
           ]
         }
       }
@@ -2672,23 +2672,23 @@
       "name": "Qiyana",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.6773,
-        "middle": 0.274,
-        "top": 0.0262,
-        "support": 0.0172,
+        "jungle": 0.6764,
+        "middle": 0.2746,
+        "top": 0.0264,
+        "support": 0.0173,
         "bottom": 0.0054
       },
       "roles": {
         "jungle": {
-          "totalGames": 271214,
-          "overallWinRate": 48.85,
+          "totalGames": 268216,
+          "overallWinRate": 48.93,
           "wr": [
-            47.44,
-            46.29,
-            48.16,
-            50.22,
-            51.5,
-            50.4
+            47.48,
+            46.39,
+            48.19,
+            50.36,
+            51.65,
+            50.34
           ]
         }
       }
@@ -2697,35 +2697,35 @@
       "name": "Quinn",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.4518,
-        "jungle": 0.3968,
-        "middle": 0.1089,
-        "support": 0.0246,
-        "bottom": 0.0179
+        "top": 0.4503,
+        "jungle": 0.3983,
+        "middle": 0.1091,
+        "support": 0.0242,
+        "bottom": 0.018
       },
       "roles": {
         "top": {
-          "totalGames": 58132,
-          "overallWinRate": 52.95,
+          "totalGames": 57928,
+          "overallWinRate": 52.98,
           "wr": [
-            52.61,
+            52.7,
             51.31,
-            52.43,
-            53.63,
-            54.8,
-            53.98
+            52.37,
+            53.64,
+            55,
+            54.28
           ]
         },
         "jungle": {
-          "totalGames": 51058,
-          "overallWinRate": 51.56,
+          "totalGames": 51234,
+          "overallWinRate": 51.63,
           "wr": [
-            49.96,
-            48.48,
-            51.04,
+            50.04,
+            48.72,
+            51.02,
             53.49,
-            52.63,
-            52.66
+            52.76,
+            52.96
           ]
         }
       }
@@ -2734,22 +2734,22 @@
       "name": "Rakan",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9882,
-        "middle": 0.0074,
-        "top": 0.0038,
-        "jungle": 0.0006
+        "support": 0.9879,
+        "middle": 0.0075,
+        "top": 0.0039,
+        "jungle": 0.0007
       },
       "roles": {
         "support": {
-          "totalGames": 243517,
+          "totalGames": 239595,
           "overallWinRate": 52.19,
           "wr": [
-            47.45,
-            49.39,
+            47.55,
+            49.33,
             52.72,
-            54.11,
-            54.66,
-            53.78
+            54.13,
+            54.53,
+            54.04
           ]
         }
       }
@@ -2758,22 +2758,22 @@
       "name": "Rammus",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9141,
-        "support": 0.0503,
-        "top": 0.0312,
+        "jungle": 0.9136,
+        "support": 0.0505,
+        "top": 0.0313,
         "middle": 0.0045
       },
       "roles": {
         "jungle": {
-          "totalGames": 81106,
-          "overallWinRate": 54.19,
+          "totalGames": 80855,
+          "overallWinRate": 54.12,
           "wr": [
-            51.75,
-            51.82,
-            53.85,
-            55.74,
+            51.95,
+            51.67,
+            53.79,
+            55.61,
             55.48,
-            56.18
+            55.87
           ]
         }
       }
@@ -2782,23 +2782,23 @@
       "name": "Rek'Sai",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8989,
-        "top": 0.0755,
-        "support": 0.0142,
-        "middle": 0.0104,
-        "bottom": 0.0009
+        "jungle": 0.8992,
+        "top": 0.0754,
+        "support": 0.0141,
+        "middle": 0.0103,
+        "bottom": 0.001
       },
       "roles": {
         "jungle": {
-          "totalGames": 84846,
-          "overallWinRate": 53.25,
+          "totalGames": 84521,
+          "overallWinRate": 53.19,
           "wr": [
-            57.87,
-            55.56,
-            53.07,
-            51.64,
-            51.21,
-            49.72
+            57.73,
+            55.59,
+            52.96,
+            51.61,
+            51.1,
+            49.95
           ]
         }
       }
@@ -2807,22 +2807,22 @@
       "name": "Rell",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9946,
-        "top": 0.0037,
+        "support": 0.9947,
+        "top": 0.0036,
         "middle": 0.001,
         "jungle": 0.0007
       },
       "roles": {
         "support": {
-          "totalGames": 219160,
-          "overallWinRate": 53.08,
+          "totalGames": 217785,
+          "overallWinRate": 53.07,
           "wr": [
-            53.11,
-            53.03,
-            53.14,
-            53.49,
-            52.44,
-            51.78
+            53.02,
+            53,
+            53.07,
+            53.51,
+            52.6,
+            51.75
           ]
         }
       }
@@ -2831,20 +2831,20 @@
       "name": "Renata Glasc",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9961,
-        "bottom": 0.0039
+        "support": 0.9957,
+        "bottom": 0.0043
       },
       "roles": {
         "support": {
-          "totalGames": 101409,
-          "overallWinRate": 51.96,
+          "totalGames": 100438,
+          "overallWinRate": 51.98,
           "wr": [
-            46.72,
-            50.18,
-            52.06,
-            53.67,
-            54.59,
-            54.16
+            46.67,
+            50.25,
+            52.04,
+            53.68,
+            54.77,
+            54.13
           ]
         }
       }
@@ -2853,23 +2853,23 @@
       "name": "Renekton",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9533,
-        "middle": 0.0438,
+        "top": 0.9531,
+        "middle": 0.044,
         "bottom": 0.0012,
         "support": 0.001,
         "jungle": 0.0007
       },
       "roles": {
         "top": {
-          "totalGames": 334084,
+          "totalGames": 330883,
           "overallWinRate": 51.19,
           "wr": [
-            50.91,
-            51.43,
-            51.69,
-            51.03,
-            50.23,
-            49.85
+            51,
+            51.45,
+            51.66,
+            51.05,
+            50.22,
+            49.76
           ]
         }
       }
@@ -2878,22 +2878,22 @@
       "name": "Rengar",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9174,
-        "top": 0.0531,
-        "support": 0.0209,
-        "bottom": 0.0086
+        "jungle": 0.9177,
+        "top": 0.053,
+        "support": 0.0208,
+        "bottom": 0.0085
       },
       "roles": {
         "jungle": {
-          "totalGames": 261263,
-          "overallWinRate": 48.87,
+          "totalGames": 262265,
+          "overallWinRate": 48.79,
           "wr": [
-            47.9,
-            43.14,
-            47.48,
-            51.65,
-            52.94,
-            53.45
+            47.64,
+            42.98,
+            47.33,
+            51.6,
+            53.02,
+            53.52
           ]
         }
       }
@@ -2902,23 +2902,23 @@
       "name": "Riven",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7308,
-        "middle": 0.1858,
-        "jungle": 0.0508,
-        "bottom": 0.0285,
-        "support": 0.0042
+        "top": 0.7299,
+        "middle": 0.1862,
+        "jungle": 0.0506,
+        "bottom": 0.029,
+        "support": 0.0043
       },
       "roles": {
         "top": {
-          "totalGames": 157694,
-          "overallWinRate": 51.08,
+          "totalGames": 157816,
+          "overallWinRate": 51.07,
           "wr": [
-            46.93,
-            47.38,
-            50.77,
-            53.41,
-            54.65,
-            54.08
+            46.81,
+            47.4,
+            50.81,
+            53.36,
+            54.63,
+            54.06
           ]
         }
       }
@@ -2927,23 +2927,23 @@
       "name": "Rumble",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8306,
-        "middle": 0.0819,
-        "jungle": 0.0646,
-        "support": 0.0199,
+        "top": 0.8309,
+        "middle": 0.0817,
+        "jungle": 0.0648,
+        "support": 0.0198,
         "bottom": 0.0029
       },
       "roles": {
         "top": {
-          "totalGames": 85843,
-          "overallWinRate": 49.32,
+          "totalGames": 85329,
+          "overallWinRate": 49.34,
           "wr": [
-            44.89,
-            46.15,
-            48.95,
-            51.86,
-            52.03,
-            49.74
+            45.08,
+            46.13,
+            48.85,
+            51.85,
+            52.3,
+            49.9
           ]
         }
       }
@@ -2952,23 +2952,23 @@
       "name": "Ryze",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.7545,
+        "middle": 0.7541,
         "top": 0.2289,
-        "bottom": 0.013,
+        "bottom": 0.0134,
         "support": 0.002,
         "jungle": 0.0017
       },
       "roles": {
         "middle": {
-          "totalGames": 135772,
-          "overallWinRate": 50.3,
+          "totalGames": 136570,
+          "overallWinRate": 50.41,
           "wr": [
-            40,
-            47.08,
-            51.82,
-            52.63,
-            52.97,
-            52.67
+            40.21,
+            47.22,
+            52.05,
+            52.68,
+            52.76,
+            52.69
           ]
         }
       }
@@ -2977,22 +2977,22 @@
       "name": "Samira",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9905,
-        "middle": 0.0059,
-        "top": 0.003,
+        "bottom": 0.9904,
+        "middle": 0.006,
+        "top": 0.0031,
         "support": 0.0005
       },
       "roles": {
         "bottom": {
-          "totalGames": 214341,
-          "overallWinRate": 51.92,
+          "totalGames": 213372,
+          "overallWinRate": 51.95,
           "wr": [
-            55.08,
-            49.84,
-            51,
-            52.57,
-            53.38,
-            52.68
+            55.11,
+            49.91,
+            51.09,
+            52.47,
+            53.28,
+            52.92
           ]
         }
       }
@@ -3001,21 +3001,21 @@
       "name": "Sejuani",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8355,
-        "top": 0.121,
+        "jungle": 0.8348,
+        "top": 0.1215,
         "support": 0.0263,
         "middle": 0.0173
       },
       "roles": {
         "jungle": {
-          "totalGames": 120747,
-          "overallWinRate": 52.88,
+          "totalGames": 119740,
+          "overallWinRate": 52.83,
           "wr": [
-            53.73,
-            53.39,
-            52.92,
-            52.33,
-            52.66,
+            53.36,
+            53.15,
+            52.94,
+            52.37,
+            52.68,
             52.99
           ]
         }
@@ -3025,22 +3025,22 @@
       "name": "Senna",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9265,
-        "bottom": 0.0655,
+        "support": 0.9267,
+        "bottom": 0.0654,
         "top": 0.0058,
         "middle": 0.0021
       },
       "roles": {
         "support": {
-          "totalGames": 347271,
-          "overallWinRate": 53.25,
+          "totalGames": 346585,
+          "overallWinRate": 53.26,
           "wr": [
-            50.63,
-            55.53,
-            53.89,
-            52.05,
-            52.55,
-            55.33
+            50.66,
+            55.49,
+            53.93,
+            52.04,
+            52.57,
+            55.41
           ]
         }
       }
@@ -3049,22 +3049,22 @@
       "name": "Seraphine",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9131,
-        "bottom": 0.0669,
-        "middle": 0.0186,
-        "top": 0.0013
+        "support": 0.9128,
+        "bottom": 0.0671,
+        "middle": 0.0187,
+        "top": 0.0014
       },
       "roles": {
         "support": {
-          "totalGames": 363638,
-          "overallWinRate": 52.2,
+          "totalGames": 359155,
+          "overallWinRate": 52.15,
           "wr": [
-            52.11,
-            53.16,
-            51.84,
-            51.76,
-            52.32,
-            53.34
+            51.96,
+            53.18,
+            51.78,
+            51.78,
+            52.22,
+            53.15
           ]
         }
       }
@@ -3073,23 +3073,23 @@
       "name": "Sett",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9227,
+        "top": 0.9226,
         "support": 0.033,
         "middle": 0.0307,
-        "jungle": 0.0095,
-        "bottom": 0.0042
+        "jungle": 0.0096,
+        "bottom": 0.0041
       },
       "roles": {
         "top": {
-          "totalGames": 311557,
-          "overallWinRate": 52.49,
+          "totalGames": 309282,
+          "overallWinRate": 52.53,
           "wr": [
-            50.04,
-            51.65,
-            52.29,
-            52.67,
-            54.02,
-            55.52
+            50.08,
+            51.81,
+            52.3,
+            52.73,
+            53.91,
+            55.54
           ]
         }
       }
@@ -3099,22 +3099,22 @@
       "primaryRole": "jungle",
       "roleShares": {
         "jungle": 0.7678,
-        "support": 0.2079,
-        "top": 0.0201,
+        "support": 0.2081,
+        "top": 0.0199,
         "middle": 0.0035,
         "bottom": 0.0007
       },
       "roles": {
         "jungle": {
-          "totalGames": 238885,
-          "overallWinRate": 52.03,
+          "totalGames": 236999,
+          "overallWinRate": 52,
           "wr": [
-            52.45,
+            52.39,
             48.25,
-            50.16,
-            53.03,
-            54.33,
-            57.19
+            50.2,
+            52.98,
+            54.24,
+            57.05
           ]
         }
       }
@@ -3123,23 +3123,23 @@
       "name": "Shen",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7712,
-        "support": 0.1413,
-        "jungle": 0.0679,
-        "middle": 0.0158,
-        "bottom": 0.0038
+        "top": 0.7718,
+        "support": 0.1411,
+        "jungle": 0.0673,
+        "middle": 0.0161,
+        "bottom": 0.0037
       },
       "roles": {
         "top": {
-          "totalGames": 185681,
-          "overallWinRate": 52.6,
+          "totalGames": 184932,
+          "overallWinRate": 52.63,
           "wr": [
-            54.69,
-            50.53,
-            52.46,
-            53.25,
-            52.69,
-            52.58
+            54.71,
+            50.52,
+            52.39,
+            53.4,
+            52.88,
+            52.52
           ]
         }
       }
@@ -3148,21 +3148,21 @@
       "name": "Shyvana",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.9489,
-        "top": 0.0469,
-        "middle": 0.0042
+        "jungle": 0.9491,
+        "top": 0.0467,
+        "middle": 0.0043
       },
       "roles": {
         "jungle": {
-          "totalGames": 201815,
-          "overallWinRate": 53.12,
+          "totalGames": 200221,
+          "overallWinRate": 53.14,
           "wr": [
-            50.54,
-            53.37,
-            53.75,
-            52.86,
-            52.93,
-            54.01
+            50.42,
+            53.36,
+            53.84,
+            52.92,
+            52.84,
+            53.93
           ]
         }
       }
@@ -3171,23 +3171,23 @@
       "name": "Singed",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.8429,
-        "middle": 0.0894,
-        "support": 0.0344,
-        "jungle": 0.0184,
-        "bottom": 0.015
+        "top": 0.8425,
+        "middle": 0.0899,
+        "support": 0.0341,
+        "jungle": 0.0183,
+        "bottom": 0.0152
       },
       "roles": {
         "top": {
-          "totalGames": 126645,
-          "overallWinRate": 53.12,
+          "totalGames": 125841,
+          "overallWinRate": 53.11,
           "wr": [
-            50.59,
-            51.23,
-            53.51,
-            54.43,
-            53.58,
-            52.29
+            50.35,
+            50.95,
+            53.62,
+            54.47,
+            53.62,
+            52.25
           ]
         }
       }
@@ -3196,35 +3196,35 @@
       "name": "Sion",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.4911,
-        "top": 0.3974,
-        "middle": 0.0809,
-        "support": 0.0236,
+        "jungle": 0.499,
+        "top": 0.3913,
+        "middle": 0.0797,
+        "support": 0.0231,
         "bottom": 0.007
       },
       "roles": {
         "jungle": {
-          "totalGames": 250970,
+          "totalGames": 256830,
           "overallWinRate": 56.25,
           "wr": [
-            55.25,
-            59.43,
-            57.48,
-            54.91,
-            54.62,
+            55.18,
+            59.39,
+            57.47,
+            54.9,
+            54.65,
             53.97
           ]
         },
         "top": {
-          "totalGames": 203108,
-          "overallWinRate": 52.09,
+          "totalGames": 201417,
+          "overallWinRate": 52.07,
           "wr": [
-            50.59,
-            53.3,
-            52.96,
-            51.39,
-            51.03,
-            51.36
+            50.74,
+            53.25,
+            52.94,
+            51.33,
+            51.04,
+            51.45
           ]
         }
       }
@@ -3233,23 +3233,23 @@
       "name": "Sivir",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9897,
-        "middle": 0.0077,
-        "top": 0.0018,
+        "bottom": 0.9896,
+        "middle": 0.0078,
+        "top": 0.0019,
         "support": 0.0006,
         "jungle": 0.0002
       },
       "roles": {
         "bottom": {
-          "totalGames": 267298,
-          "overallWinRate": 52.37,
+          "totalGames": 265460,
+          "overallWinRate": 52.34,
           "wr": [
-            48.9,
-            51.25,
-            51.88,
-            53.32,
-            54.61,
-            54.9
+            49.02,
+            51.23,
+            51.87,
+            53.28,
+            54.57,
+            54.75
           ]
         }
       }
@@ -3258,22 +3258,22 @@
       "name": "Skarner",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7414,
-        "support": 0.1345,
-        "top": 0.1185,
-        "middle": 0.0056
+        "jungle": 0.7422,
+        "support": 0.1344,
+        "top": 0.1179,
+        "middle": 0.0054
       },
       "roles": {
         "jungle": {
-          "totalGames": 61320,
-          "overallWinRate": 52.14,
+          "totalGames": 60785,
+          "overallWinRate": 52.09,
           "wr": [
-            53.66,
-            52.05,
-            52.04,
-            51.15,
-            53.19,
-            54.4
+            53.52,
+            52.14,
+            51.95,
+            51.14,
+            52.98,
+            54.3
           ]
         }
       }
@@ -3282,22 +3282,22 @@
       "name": "Smolder",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.8934,
-        "middle": 0.0676,
-        "top": 0.0376,
-        "support": 0.0014
+        "bottom": 0.8944,
+        "middle": 0.067,
+        "top": 0.0372,
+        "support": 0.0013
       },
       "roles": {
         "bottom": {
-          "totalGames": 404682,
+          "totalGames": 406766,
           "overallWinRate": 53.22,
           "wr": [
-            52.02,
-            47.63,
-            51.55,
-            54.77,
-            57.11,
-            58.84
+            51.94,
+            47.68,
+            51.5,
+            54.8,
+            57.16,
+            58.89
           ]
         }
       }
@@ -3311,15 +3311,15 @@
       },
       "roles": {
         "support": {
-          "totalGames": 212336,
-          "overallWinRate": 52.94,
+          "totalGames": 211202,
+          "overallWinRate": 52.92,
           "wr": [
-            45.64,
-            51.22,
-            53.94,
+            45.73,
+            51.23,
+            53.87,
             54.18,
-            54.43,
-            56.23
+            54.42,
+            55.98
           ]
         }
       }
@@ -3329,21 +3329,21 @@
       "primaryRole": "support",
       "roleShares": {
         "support": 0.9804,
-        "top": 0.0125,
-        "middle": 0.005,
+        "top": 0.0126,
+        "middle": 0.0049,
         "bottom": 0.0021
       },
       "roles": {
         "support": {
-          "totalGames": 268955,
-          "overallWinRate": 52.46,
+          "totalGames": 268401,
+          "overallWinRate": 52.48,
           "wr": [
-            53.34,
-            50.73,
+            53.37,
+            50.7,
             51.86,
-            53.1,
-            54.04,
-            54.33
+            53.15,
+            54.21,
+            54.17
           ]
         }
       }
@@ -3352,22 +3352,22 @@
       "name": "Swain",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5567,
-        "bottom": 0.2093,
-        "middle": 0.127,
-        "top": 0.1069
+        "support": 0.5565,
+        "bottom": 0.2094,
+        "middle": 0.1269,
+        "top": 0.1072
       },
       "roles": {
         "support": {
-          "totalGames": 167273,
-          "overallWinRate": 50.54,
+          "totalGames": 165969,
+          "overallWinRate": 50.53,
           "wr": [
-            54.29,
-            53.14,
-            50.05,
-            48.68,
-            49.25,
-            52.18
+            54.28,
+            53.06,
+            50.03,
+            48.73,
+            49.17,
+            52.27
           ]
         }
       }
@@ -3376,35 +3376,35 @@
       "name": "Sylas",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.4329,
-        "jungle": 0.4064,
+        "middle": 0.4325,
+        "jungle": 0.4069,
         "support": 0.083,
-        "top": 0.0737,
+        "top": 0.0736,
         "bottom": 0.0039
       },
       "roles": {
         "middle": {
-          "totalGames": 375137,
-          "overallWinRate": 50.16,
+          "totalGames": 372791,
+          "overallWinRate": 50.15,
           "wr": [
-            52.92,
-            49.14,
-            49.74,
-            50.22,
-            50.07,
-            50.45
+            52.93,
+            49.15,
+            49.73,
+            50.18,
+            50.11,
+            50.46
           ]
         },
         "jungle": {
-          "totalGames": 352150,
-          "overallWinRate": 51.13,
+          "totalGames": 350738,
+          "overallWinRate": 51.15,
           "wr": [
             54.95,
-            53.35,
+            53.31,
             51.3,
-            49.36,
-            48.38,
-            48.84
+            49.41,
+            48.42,
+            49
           ]
         }
       }
@@ -3413,22 +3413,22 @@
       "name": "Syndra",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.87,
-        "bottom": 0.0938,
+        "middle": 0.8692,
+        "bottom": 0.0945,
         "support": 0.0216,
-        "top": 0.0145
+        "top": 0.0146
       },
       "roles": {
         "middle": {
-          "totalGames": 389125,
-          "overallWinRate": 50.31,
+          "totalGames": 385275,
+          "overallWinRate": 50.28,
           "wr": [
-            45.74,
+            45.54,
             49.21,
-            50.65,
-            51.06,
-            51.93,
-            51.61
+            50.62,
+            51.03,
+            51.96,
+            51.64
           ]
         }
       }
@@ -3437,35 +3437,35 @@
       "name": "Tahm Kench",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5187,
-        "top": 0.4251,
-        "bottom": 0.0388,
+        "support": 0.5192,
+        "top": 0.4249,
+        "bottom": 0.0386,
         "middle": 0.0132,
-        "jungle": 0.0041
+        "jungle": 0.0042
       },
       "roles": {
         "support": {
-          "totalGames": 121226,
-          "overallWinRate": 51.7,
+          "totalGames": 120392,
+          "overallWinRate": 51.68,
           "wr": [
-            54.66,
-            53.02,
-            51.56,
-            50.78,
-            50.4,
-            51.04
+            54.4,
+            53.07,
+            51.52,
+            50.71,
+            50.61,
+            51.15
           ]
         },
         "top": {
-          "totalGames": 99349,
-          "overallWinRate": 52.24,
+          "totalGames": 98535,
+          "overallWinRate": 52.19,
           "wr": [
-            52.71,
-            48.43,
-            51.46,
-            53.95,
-            54.51,
-            54.55
+            52.64,
+            48.4,
+            51.3,
+            53.96,
+            54.6,
+            54.57
           ]
         }
       }
@@ -3474,35 +3474,35 @@
       "name": "Taliyah",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.4601,
-        "middle": 0.4027,
-        "bottom": 0.0886,
-        "support": 0.0367,
+        "jungle": 0.4599,
+        "middle": 0.4019,
+        "bottom": 0.0894,
+        "support": 0.0368,
         "top": 0.012
       },
       "roles": {
         "jungle": {
-          "totalGames": 155080,
-          "overallWinRate": 51.86,
+          "totalGames": 153828,
+          "overallWinRate": 51.88,
           "wr": [
-            55.04,
-            56.67,
-            51.88,
-            48.95,
-            49.13,
-            49.45
+            55.08,
+            56.75,
+            51.97,
+            48.93,
+            49.01,
+            49.28
           ]
         },
         "middle": {
-          "totalGames": 135737,
-          "overallWinRate": 51.06,
+          "totalGames": 134455,
+          "overallWinRate": 51.1,
           "wr": [
-            49.1,
-            53.06,
-            51.91,
-            50.26,
-            49.84,
-            49.72
+            48.98,
+            53.07,
+            52,
+            50.35,
+            49.79,
+            49.71
           ]
         }
       }
@@ -3511,23 +3511,23 @@
       "name": "Talon",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7391,
-        "middle": 0.2472,
-        "top": 0.0106,
+        "jungle": 0.7383,
+        "middle": 0.248,
+        "top": 0.0105,
         "support": 0.0018,
         "bottom": 0.0014
       },
       "roles": {
         "jungle": {
-          "totalGames": 296529,
-          "overallWinRate": 51.53,
+          "totalGames": 294386,
+          "overallWinRate": 51.49,
           "wr": [
-            52.5,
-            51.95,
-            51.92,
-            51.77,
-            49.85,
-            49.45
+            52.47,
+            51.9,
+            51.87,
+            51.76,
+            49.8,
+            49.33
           ]
         }
       }
@@ -3536,23 +3536,23 @@
       "name": "Taric",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9613,
-        "jungle": 0.0203,
-        "top": 0.011,
-        "middle": 0.0046,
-        "bottom": 0.0029
+        "support": 0.9609,
+        "jungle": 0.0206,
+        "top": 0.0112,
+        "middle": 0.0043,
+        "bottom": 0.003
       },
       "roles": {
         "support": {
-          "totalGames": 71826,
-          "overallWinRate": 54.39,
+          "totalGames": 71653,
+          "overallWinRate": 54.37,
           "wr": [
-            53.26,
-            54.81,
-            54.4,
-            54.15,
-            54.8,
-            56.66
+            53.3,
+            54.74,
+            54.47,
+            54.05,
+            54.72,
+            56.63
           ]
         }
       }
@@ -3561,23 +3561,23 @@
       "name": "Teemo",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7338,
-        "jungle": 0.1044,
-        "support": 0.0882,
-        "bottom": 0.0486,
-        "middle": 0.025
+        "top": 0.734,
+        "jungle": 0.1043,
+        "support": 0.0878,
+        "bottom": 0.0487,
+        "middle": 0.0251
       },
       "roles": {
         "top": {
-          "totalGames": 220593,
-          "overallWinRate": 52.94,
+          "totalGames": 219631,
+          "overallWinRate": 52.91,
           "wr": [
-            48.76,
-            51.65,
+            48.75,
+            51.56,
             53.15,
-            53.64,
-            54.02,
-            54.14
+            53.56,
+            53.98,
+            54.24
           ]
         }
       }
@@ -3586,7 +3586,7 @@
       "name": "Thresh",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.9968,
+        "support": 0.9969,
         "top": 0.0013,
         "middle": 0.0009,
         "bottom": 0.0006,
@@ -3594,14 +3594,14 @@
       },
       "roles": {
         "support": {
-          "totalGames": 761258,
-          "overallWinRate": 52.68,
+          "totalGames": 756208,
+          "overallWinRate": 52.69,
           "wr": [
-            53.37,
-            52.69,
-            52.54,
-            52.77,
-            52.53,
+            53.4,
+            52.72,
+            52.55,
+            52.79,
+            52.44,
             51.85
           ]
         }
@@ -3611,23 +3611,23 @@
       "name": "Tristana",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.8867,
-        "middle": 0.0881,
-        "top": 0.0229,
+        "bottom": 0.8874,
+        "middle": 0.0876,
+        "top": 0.0227,
         "support": 0.0012,
         "jungle": 0.0011
       },
       "roles": {
         "bottom": {
-          "totalGames": 299680,
-          "overallWinRate": 51.94,
+          "totalGames": 297730,
+          "overallWinRate": 51.93,
           "wr": [
-            50.77,
-            50.7,
-            51.54,
-            52.72,
-            53.42,
-            53.51
+            50.81,
+            50.85,
+            51.47,
+            52.67,
+            53.35,
+            53.39
           ]
         }
       }
@@ -3636,22 +3636,22 @@
       "name": "Trundle",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.6825,
-        "jungle": 0.2668,
-        "support": 0.041,
-        "middle": 0.0098
+        "top": 0.6836,
+        "jungle": 0.2657,
+        "support": 0.0409,
+        "middle": 0.0097
       },
       "roles": {
         "top": {
-          "totalGames": 94430,
-          "overallWinRate": 51.01,
+          "totalGames": 93965,
+          "overallWinRate": 51.03,
           "wr": [
-            51.41,
-            54.58,
-            51.31,
-            48.85,
-            49.37,
-            51.08
+            51.58,
+            54.62,
+            51.38,
+            48.74,
+            49.5,
+            50.75
           ]
         }
       }
@@ -3660,23 +3660,23 @@
       "name": "Tryndamere",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.821,
-        "middle": 0.1036,
-        "jungle": 0.0689,
-        "bottom": 0.0037,
-        "support": 0.0028
+        "top": 0.8203,
+        "middle": 0.104,
+        "jungle": 0.0692,
+        "bottom": 0.0038,
+        "support": 0.0027
       },
       "roles": {
         "top": {
-          "totalGames": 163941,
+          "totalGames": 163047,
           "overallWinRate": 52.12,
           "wr": [
-            56.05,
-            54.56,
+            56.25,
+            54.55,
             51.39,
-            50.49,
-            51.11,
-            50.92
+            50.44,
+            51.13,
+            50.8
           ]
         }
       }
@@ -3685,23 +3685,23 @@
       "name": "Twisted Fate",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8849,
-        "support": 0.044,
-        "top": 0.0389,
+        "middle": 0.8848,
+        "support": 0.0442,
+        "top": 0.0388,
         "bottom": 0.0287,
         "jungle": 0.0035
       },
       "roles": {
         "middle": {
-          "totalGames": 361052,
-          "overallWinRate": 52.33,
+          "totalGames": 356000,
+          "overallWinRate": 52.28,
           "wr": [
-            47.93,
-            52.96,
-            53.34,
-            52.61,
-            51.89,
-            51.11
+            47.87,
+            53,
+            53.22,
+            52.58,
+            51.82,
+            51.25
           ]
         }
       }
@@ -3710,23 +3710,23 @@
       "name": "Twitch",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.8868,
+        "bottom": 0.8874,
         "support": 0.0495,
-        "middle": 0.0383,
+        "middle": 0.0378,
         "jungle": 0.0217,
-        "top": 0.0037
+        "top": 0.0036
       },
       "roles": {
         "bottom": {
-          "totalGames": 341944,
-          "overallWinRate": 53.06,
+          "totalGames": 342309,
+          "overallWinRate": 53.08,
           "wr": [
-            52.88,
-            45.16,
-            50.89,
-            56.34,
-            58.7,
-            59.45
+            52.81,
+            45.2,
+            50.9,
+            56.36,
+            58.71,
+            59.5
           ]
         }
       }
@@ -3735,23 +3735,23 @@
       "name": "Udyr",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7514,
-        "top": 0.2276,
-        "middle": 0.0156,
-        "support": 0.0033,
+        "jungle": 0.7511,
+        "top": 0.2284,
+        "middle": 0.0152,
+        "support": 0.0032,
         "bottom": 0.0022
       },
       "roles": {
         "jungle": {
-          "totalGames": 99974,
-          "overallWinRate": 52.68,
+          "totalGames": 99670,
+          "overallWinRate": 52.72,
           "wr": [
-            51.86,
-            54.4,
-            52.55,
+            51.68,
+            54.56,
+            52.64,
             52.4,
-            51.57,
-            52.9
+            51.55,
+            52.76
           ]
         }
       }
@@ -3761,22 +3761,22 @@
       "primaryRole": "top",
       "roleShares": {
         "top": 0.953,
-        "middle": 0.0207,
+        "middle": 0.0208,
         "jungle": 0.012,
-        "support": 0.0086,
+        "support": 0.0085,
         "bottom": 0.0057
       },
       "roles": {
         "top": {
-          "totalGames": 125207,
-          "overallWinRate": 52.35,
+          "totalGames": 124556,
+          "overallWinRate": 52.39,
           "wr": [
-            51.18,
-            54.36,
-            54.04,
-            51.02,
-            49.95,
-            50
+            51.34,
+            54.27,
+            54.18,
+            50.97,
+            50.01,
+            49.98
           ]
         }
       }
@@ -3785,23 +3785,23 @@
       "name": "Varus",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.8469,
-        "top": 0.1049,
-        "middle": 0.0423,
+        "bottom": 0.8483,
+        "top": 0.104,
+        "middle": 0.0418,
         "support": 0.0056,
         "jungle": 0.0003
       },
       "roles": {
         "bottom": {
-          "totalGames": 253038,
-          "overallWinRate": 51.51,
+          "totalGames": 258181,
+          "overallWinRate": 51.5,
           "wr": [
-            55.11,
-            55.91,
-            52.27,
-            49.25,
-            47.13,
-            46.19
+            55.1,
+            55.95,
+            52.24,
+            49.24,
+            47.19,
+            46.08
           ]
         }
       }
@@ -3810,23 +3810,23 @@
       "name": "Vayne",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.6947,
-        "top": 0.2636,
-        "middle": 0.0239,
+        "bottom": 0.695,
+        "top": 0.2632,
+        "middle": 0.0241,
         "jungle": 0.0146,
         "support": 0.0031
       },
       "roles": {
         "bottom": {
-          "totalGames": 285407,
-          "overallWinRate": 51.86,
+          "totalGames": 287710,
+          "overallWinRate": 51.84,
           "wr": [
-            51.85,
-            47.81,
-            51.77,
-            53.58,
-            53.24,
-            53.24
+            52.1,
+            47.82,
+            51.75,
+            53.54,
+            53.2,
+            53.13
           ]
         }
       }
@@ -3835,22 +3835,22 @@
       "name": "Veigar",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6796,
-        "bottom": 0.2089,
-        "support": 0.0746,
+        "middle": 0.6787,
+        "bottom": 0.2097,
+        "support": 0.0745,
         "top": 0.037
       },
       "roles": {
         "middle": {
-          "totalGames": 182835,
-          "overallWinRate": 52.32,
+          "totalGames": 181515,
+          "overallWinRate": 52.31,
           "wr": [
-            44.92,
-            48.55,
-            51.62,
-            54.33,
-            55.96,
-            55.74
+            44.76,
+            48.64,
+            51.58,
+            54.34,
+            55.88,
+            55.84
           ]
         }
       }
@@ -3859,23 +3859,23 @@
       "name": "Vel'Koz",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5736,
+        "support": 0.5732,
         "middle": 0.2153,
-        "bottom": 0.1847,
-        "top": 0.0257,
-        "jungle": 0.0007
+        "bottom": 0.185,
+        "top": 0.0259,
+        "jungle": 0.0006
       },
       "roles": {
         "support": {
-          "totalGames": 192520,
+          "totalGames": 191096,
           "overallWinRate": 52.7,
           "wr": [
-            58.95,
-            57.78,
-            53.41,
-            50.23,
-            49.16,
-            50.78
+            59.08,
+            57.71,
+            53.37,
+            50.27,
+            49.14,
+            50.84
           ]
         }
       }
@@ -3884,22 +3884,22 @@
       "name": "Vex",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.9393,
-        "support": 0.0255,
-        "top": 0.0238,
-        "bottom": 0.0113
+        "middle": 0.9396,
+        "support": 0.0252,
+        "top": 0.0239,
+        "bottom": 0.0112
       },
       "roles": {
         "middle": {
-          "totalGames": 159026,
-          "overallWinRate": 54.02,
+          "totalGames": 158224,
+          "overallWinRate": 53.96,
           "wr": [
-            54.42,
-            56.07,
-            54.51,
-            53.13,
-            51.82,
-            53.39
+            54.23,
+            56,
+            54.45,
+            53.1,
+            51.84,
+            53.31
           ]
         }
       }
@@ -3909,22 +3909,22 @@
       "primaryRole": "jungle",
       "roleShares": {
         "jungle": 0.958,
-        "support": 0.0175,
+        "support": 0.0176,
         "top": 0.0129,
         "middle": 0.0103,
         "bottom": 0.0013
       },
       "roles": {
         "jungle": {
-          "totalGames": 299651,
-          "overallWinRate": 51.21,
+          "totalGames": 297006,
+          "overallWinRate": 51.24,
           "wr": [
-            46.4,
-            49.81,
+            46.58,
+            49.79,
             51.75,
             52.51,
-            52.38,
-            53.06
+            52.46,
+            53.02
           ]
         }
       }
@@ -3933,23 +3933,23 @@
       "name": "Viego",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.957,
-        "middle": 0.0233,
+        "jungle": 0.9566,
+        "middle": 0.0238,
         "top": 0.0108,
         "bottom": 0.005,
-        "support": 0.0039
+        "support": 0.0038
       },
       "roles": {
         "jungle": {
-          "totalGames": 495647,
-          "overallWinRate": 51.74,
+          "totalGames": 491681,
+          "overallWinRate": 51.69,
           "wr": [
-            53.96,
-            50.18,
-            50.97,
-            52.4,
+            53.79,
+            50.1,
+            50.95,
+            52.34,
             52.91,
-            52.06
+            52.02
           ]
         }
       }
@@ -3958,22 +3958,22 @@
       "name": "Viktor",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.8333,
+        "middle": 0.8331,
         "bottom": 0.1355,
-        "top": 0.0279,
+        "top": 0.028,
         "support": 0.0033
       },
       "roles": {
         "middle": {
-          "totalGames": 435820,
+          "totalGames": 432021,
           "overallWinRate": 51.23,
           "wr": [
             45.69,
-            52.22,
-            52.35,
-            51.44,
-            50.8,
-            51.62
+            52.21,
+            52.38,
+            51.4,
+            50.87,
+            51.6
           ]
         }
       }
@@ -3982,22 +3982,22 @@
       "name": "Vladimir",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.707,
-        "top": 0.2096,
-        "bottom": 0.0825,
+        "middle": 0.7061,
+        "top": 0.2098,
+        "bottom": 0.0832,
         "support": 0.0009
       },
       "roles": {
         "middle": {
-          "totalGames": 245915,
-          "overallWinRate": 53.03,
+          "totalGames": 244255,
+          "overallWinRate": 52.99,
           "wr": [
-            49.56,
-            49.97,
-            52.11,
-            55.17,
-            56.86,
-            57.82
+            49.67,
+            49.84,
+            52.04,
+            55.13,
+            56.84,
+            57.83
           ]
         }
       }
@@ -4006,23 +4006,23 @@
       "name": "Volibear",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7672,
-        "jungle": 0.189,
-        "middle": 0.0376,
+        "top": 0.7671,
+        "jungle": 0.1887,
+        "middle": 0.038,
         "support": 0.0038,
         "bottom": 0.0024
       },
       "roles": {
         "top": {
-          "totalGames": 238220,
-          "overallWinRate": 51.18,
+          "totalGames": 238083,
+          "overallWinRate": 51.19,
           "wr": [
-            50.84,
-            53.45,
-            51.51,
-            49.87,
-            50.17,
-            50.8
+            50.78,
+            53.47,
+            51.45,
+            49.92,
+            50.22,
+            50.95
           ]
         }
       }
@@ -4031,35 +4031,35 @@
       "name": "Warwick",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.6447,
-        "top": 0.3391,
-        "middle": 0.0113,
-        "support": 0.004,
+        "jungle": 0.6448,
+        "top": 0.3393,
+        "middle": 0.0112,
+        "support": 0.0039,
         "bottom": 0.0008
       },
       "roles": {
         "jungle": {
-          "totalGames": 165851,
-          "overallWinRate": 53.76,
+          "totalGames": 165395,
+          "overallWinRate": 53.73,
           "wr": [
-            57.26,
-            56.77,
-            53.87,
-            52.17,
-            51.36,
-            52.23
+            57.49,
+            56.69,
+            53.85,
+            52.04,
+            51.51,
+            52.18
           ]
         },
         "top": {
-          "totalGames": 87240,
-          "overallWinRate": 53.29,
+          "totalGames": 87031,
+          "overallWinRate": 53.24,
           "wr": [
-            57,
-            54.42,
-            53.55,
-            52.09,
-            51.28,
-            50.45
+            56.76,
+            54.26,
+            53.63,
+            52.02,
+            51.1,
+            50.84
           ]
         }
       }
@@ -4074,15 +4074,15 @@
       },
       "roles": {
         "bottom": {
-          "totalGames": 439032,
-          "overallWinRate": 52.78,
+          "totalGames": 427747,
+          "overallWinRate": 52.75,
           "wr": [
-            50.66,
-            52.09,
-            52.45,
+            50.65,
+            52.01,
+            52.42,
             53.33,
-            54.57,
-            54.9
+            54.48,
+            54.99
           ]
         }
       }
@@ -4091,34 +4091,33 @@
       "name": "Xerath",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.5349,
-        "support": 0.3725,
-        "bottom": 0.089,
-        "top": 0.0035,
-        "jungle": 0.0002
+        "middle": 0.5348,
+        "support": 0.3722,
+        "bottom": 0.0895,
+        "top": 0.0035
       },
       "roles": {
         "middle": {
-          "totalGames": 227233,
-          "overallWinRate": 52.89,
+          "totalGames": 225867,
+          "overallWinRate": 52.86,
           "wr": [
-            52.26,
-            52.99,
+            52.16,
+            52.87,
             52.05,
-            52.92,
-            54.59,
-            54.14
+            52.9,
+            54.6,
+            54.1
           ]
         },
         "support": {
-          "totalGames": 158235,
-          "overallWinRate": 50.82,
+          "totalGames": 157202,
+          "overallWinRate": 50.81,
           "wr": [
-            53.28,
-            53.78,
-            50.72,
-            48.88,
-            49.71,
+            53.31,
+            53.66,
+            50.71,
+            48.92,
+            49.67,
             52.59
           ]
         }
@@ -4128,23 +4127,23 @@
       "name": "Xin Zhao",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.8265,
-        "middle": 0.0879,
-        "top": 0.0702,
+        "jungle": 0.8163,
+        "middle": 0.0972,
+        "top": 0.071,
         "support": 0.0095,
-        "bottom": 0.0059
+        "bottom": 0.006
       },
       "roles": {
         "jungle": {
-          "totalGames": 152375,
-          "overallWinRate": 52.04,
+          "totalGames": 151011,
+          "overallWinRate": 51.99,
           "wr": [
-            46.99,
-            51.96,
-            52.68,
-            52.98,
-            52.65,
-            52.84
+            46.84,
+            52,
+            52.69,
+            52.8,
+            52.57,
+            52.91
           ]
         }
       }
@@ -4154,22 +4153,22 @@
       "primaryRole": "middle",
       "roleShares": {
         "middle": 0.6019,
-        "top": 0.227,
-        "bottom": 0.166,
+        "top": 0.2267,
+        "bottom": 0.1664,
         "support": 0.0038,
         "jungle": 0.0013
       },
       "roles": {
         "middle": {
-          "totalGames": 453751,
+          "totalGames": 451861,
           "overallWinRate": 51.57,
           "wr": [
-            50.64,
+            50.67,
             54.02,
-            51.81,
-            50.31,
-            50.73,
-            52.01
+            51.84,
+            50.3,
+            50.68,
+            52.04
           ]
         }
       }
@@ -4178,35 +4177,35 @@
       "name": "Yone",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.4972,
-        "top": 0.4781,
-        "bottom": 0.0188,
+        "middle": 0.498,
+        "top": 0.4772,
+        "bottom": 0.0189,
         "jungle": 0.0046,
         "support": 0.0013
       },
       "roles": {
         "middle": {
-          "totalGames": 416611,
-          "overallWinRate": 51.96,
+          "totalGames": 414650,
+          "overallWinRate": 51.97,
           "wr": [
-            50.81,
-            53.2,
+            50.75,
+            53.12,
             52.1,
-            51.75,
-            51.16,
-            52.42
+            51.81,
+            51.22,
+            52.57
           ]
         },
         "top": {
-          "totalGames": 400624,
-          "overallWinRate": 50.97,
+          "totalGames": 397294,
+          "overallWinRate": 51,
           "wr": [
-            48.9,
-            49.88,
-            50.8,
-            51.76,
-            52.17,
-            53.43
+            48.92,
+            49.81,
+            50.82,
+            51.84,
+            52.21,
+            53.49
           ]
         }
       }
@@ -4215,23 +4214,23 @@
       "name": "Yorick",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.9381,
-        "middle": 0.0367,
-        "jungle": 0.0186,
+        "top": 0.9374,
+        "middle": 0.0373,
+        "jungle": 0.0188,
         "support": 0.0039,
-        "bottom": 0.0027
+        "bottom": 0.0026
       },
       "roles": {
         "top": {
-          "totalGames": 170927,
-          "overallWinRate": 51.06,
+          "totalGames": 170424,
+          "overallWinRate": 51.08,
           "wr": [
-            55.97,
-            56,
-            51.46,
+            56.02,
+            55.96,
+            51.53,
             47.39,
-            47.53,
-            48.97
+            47.56,
+            48.91
           ]
         }
       }
@@ -4240,22 +4239,23 @@
       "name": "Yunara",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.9958,
+        "bottom": 0.9957,
         "middle": 0.0022,
         "top": 0.0015,
-        "support": 0.0005
+        "support": 0.0004,
+        "jungle": 0.0001
       },
       "roles": {
         "bottom": {
-          "totalGames": 573323,
+          "totalGames": 567664,
           "overallWinRate": 51.1,
           "wr": [
-            46.26,
-            49.08,
-            50.72,
+            46.21,
+            49.12,
+            50.71,
             53,
-            54.79,
-            54.66
+            54.77,
+            54.65
           ]
         }
       }
@@ -4264,19 +4264,20 @@
       "name": "Yuumi",
       "primaryRole": "support",
       "roleShares": {
-        "support": 1
+        "support": 0.9998,
+        "middle": 0.0002
       },
       "roles": {
         "support": {
-          "totalGames": 342533,
+          "totalGames": 342024,
           "overallWinRate": 49.99,
           "wr": [
-            48.48,
-            42.38,
-            48.46,
-            54.53,
-            58.59,
-            58.72
+            48.32,
+            42.37,
+            48.52,
+            54.56,
+            58.46,
+            58.77
           ]
         }
       }
@@ -4285,23 +4286,23 @@
       "name": "Zaahen",
       "primaryRole": "top",
       "roleShares": {
-        "top": 0.7055,
-        "jungle": 0.2739,
-        "middle": 0.0128,
+        "top": 0.7073,
+        "jungle": 0.2719,
+        "middle": 0.0129,
         "support": 0.0055,
         "bottom": 0.0023
       },
       "roles": {
         "top": {
-          "totalGames": 224900,
-          "overallWinRate": 52.51,
+          "totalGames": 223472,
+          "overallWinRate": 52.46,
           "wr": [
-            49.21,
-            52.14,
-            52.76,
-            53.34,
-            52.6,
-            54.38
+            49.17,
+            52.18,
+            52.66,
+            53.19,
+            52.75,
+            54.5
           ]
         }
       }
@@ -4310,23 +4311,23 @@
       "name": "Zac",
       "primaryRole": "jungle",
       "roleShares": {
-        "jungle": 0.7293,
-        "top": 0.1499,
-        "support": 0.0812,
-        "middle": 0.0383,
+        "jungle": 0.7282,
+        "top": 0.1508,
+        "support": 0.0811,
+        "middle": 0.0385,
         "bottom": 0.0013
       },
       "roles": {
         "jungle": {
-          "totalGames": 144332,
+          "totalGames": 143392,
           "overallWinRate": 52.83,
           "wr": [
-            53.8,
-            53.67,
-            52.7,
-            52.21,
-            52.98,
-            52.55
+            53.75,
+            53.77,
+            52.73,
+            52.2,
+            52.8,
+            52.52
           ]
         }
       }
@@ -4335,23 +4336,23 @@
       "name": "Zed",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.6772,
-        "jungle": 0.2251,
-        "top": 0.079,
-        "bottom": 0.0095,
+        "middle": 0.6776,
+        "jungle": 0.2241,
+        "top": 0.0795,
+        "bottom": 0.0096,
         "support": 0.0092
       },
       "roles": {
         "middle": {
-          "totalGames": 443149,
-          "overallWinRate": 51,
+          "totalGames": 440688,
+          "overallWinRate": 51.02,
           "wr": [
-            52.56,
-            49.23,
-            50.3,
-            51.66,
-            52.28,
-            51.19
+            52.61,
+            49.21,
+            50.34,
+            51.69,
+            52.3,
+            51.24
           ]
         }
       }
@@ -4361,22 +4362,22 @@
       "primaryRole": "bottom",
       "roleShares": {
         "bottom": 0.9727,
-        "middle": 0.0125,
-        "top": 0.0081,
+        "middle": 0.0126,
+        "top": 0.008,
         "jungle": 0.0063,
         "support": 0.0004
       },
       "roles": {
         "bottom": {
-          "totalGames": 326539,
-          "overallWinRate": 52.82,
+          "totalGames": 327728,
+          "overallWinRate": 52.81,
           "wr": [
-            50.33,
-            50.63,
-            52.58,
-            54.8,
-            55.44,
-            54.59
+            50.18,
+            50.67,
+            52.57,
+            54.79,
+            55.49,
+            54.63
           ]
         }
       }
@@ -4385,22 +4386,22 @@
       "name": "Ziggs",
       "primaryRole": "bottom",
       "roleShares": {
-        "bottom": 0.7371,
-        "middle": 0.2233,
-        "support": 0.032,
-        "top": 0.0076
+        "bottom": 0.7358,
+        "middle": 0.2246,
+        "support": 0.0319,
+        "top": 0.0077
       },
       "roles": {
         "bottom": {
-          "totalGames": 124740,
-          "overallWinRate": 52.29,
+          "totalGames": 122999,
+          "overallWinRate": 52.32,
           "wr": [
-            53.88,
-            58.76,
-            54.48,
-            49.28,
-            48.08,
-            47.92
+            54.06,
+            58.64,
+            54.54,
+            49.26,
+            48.06,
+            48.14
           ]
         }
       }
@@ -4409,22 +4410,22 @@
       "name": "Zilean",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.857,
-        "middle": 0.0678,
-        "top": 0.0668,
+        "support": 0.8567,
+        "middle": 0.0677,
+        "top": 0.0672,
         "bottom": 0.0084
       },
       "roles": {
         "support": {
-          "totalGames": 175739,
-          "overallWinRate": 53.38,
+          "totalGames": 174923,
+          "overallWinRate": 53.37,
           "wr": [
-            49.93,
-            51.41,
-            53.52,
+            49.91,
+            51.42,
+            53.49,
             54.84,
-            55.2,
-            52.93
+            55.26,
+            52.73
           ]
         }
       }
@@ -4433,22 +4434,22 @@
       "name": "Zoe",
       "primaryRole": "middle",
       "roleShares": {
-        "middle": 0.7113,
-        "support": 0.2117,
-        "top": 0.0646,
+        "middle": 0.711,
+        "support": 0.2115,
+        "top": 0.0651,
         "bottom": 0.0124
       },
       "roles": {
         "middle": {
-          "totalGames": 175768,
-          "overallWinRate": 51.68,
+          "totalGames": 174422,
+          "overallWinRate": 51.67,
           "wr": [
-            57.79,
-            52.5,
-            51.34,
-            50.15,
-            51.07,
-            49.71
+            57.83,
+            52.43,
+            51.33,
+            50.18,
+            50.93,
+            49.76
           ]
         }
       }
@@ -4457,35 +4458,35 @@
       "name": "Zyra",
       "primaryRole": "support",
       "roleShares": {
-        "support": 0.5361,
-        "jungle": 0.4104,
-        "bottom": 0.0253,
+        "support": 0.5354,
+        "jungle": 0.4107,
+        "bottom": 0.0256,
         "middle": 0.0235,
         "top": 0.0047
       },
       "roles": {
         "support": {
-          "totalGames": 151413,
-          "overallWinRate": 52.49,
+          "totalGames": 150568,
+          "overallWinRate": 52.5,
           "wr": [
-            52.24,
-            55.19,
-            52.83,
-            51.63,
-            51.49,
-            51.81
+            52.19,
+            55.25,
+            52.79,
+            51.67,
+            51.43,
+            51.97
           ]
         },
         "jungle": {
-          "totalGames": 115911,
-          "overallWinRate": 53.32,
+          "totalGames": 115502,
+          "overallWinRate": 53.29,
           "wr": [
-            54.21,
-            56.16,
-            53.47,
-            52.03,
-            51.99,
-            53.02
+            54.28,
+            56.06,
+            53.57,
+            51.89,
+            51.88,
+            53.07
           ]
         }
       }
